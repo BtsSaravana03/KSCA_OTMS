@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Coach Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Coach.js"></script>
+<link href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/Datatable.js"></script>
+<div ng-controller="CoachReportController" ng-init="PageLoadReport('CH-SessionReport')">
+
+    <div class="d-flex flex-row-reverse mb-5">
+
+        <div>
+            <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+        <div class="me-3">
+            <button class="btn btn-sm" name="ur-btn"><a href="~/Coach/CoachReport" class="text-light">New Session Report</a></button>
+        </div>
+    </div>
+    <form autocomplete="off">
+        <table class="table table-sm mt-5 sotable-table" id="Table">
+            <thead>
+                <tr class="bg-dark text-light table-striped">
+                    <th class="text-center table-style-fixture-header">Session Name</th>
+                    <th class="text-center table-style-fixture-header">Camp Name</th>
+                    <th class="text-center table-style-fixture-header">Session Date</th>
+                    <th class="text-center table-style-fixture-header">Zone</th>
+                    <th class="text-center table-style-fixture-header">Category</th>
+                    <th class="text-center table-style-fixture-header">View</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in reportData">
+                    <td class="text-center table-style-fixture-view">{{m.Session_Name}}</td>
+                    <td class="text-center table-style-fixture-view">{{m.Camp_Name}}</td>
+                    <td class="text-center table-style-fixture-view" data-order="{{m.sortdate}}">{{m.DisplayDate}}</td>
+                    <td class="text-center table-style-fixture-view">{{m.Name}}</td>
+                    <td class="text-center table-style-fixture-view">{{m.AgeCategory}}</td>
+                    <td class="text-center table-style-fixture-view"><a href="~/Coach/CoachReport?c={{m.Camp_ID}}&s={{m.SessionId}}&t=Report"><i class="fa-solid fa-eye"></i></a></td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
+<script>
+
+</script>

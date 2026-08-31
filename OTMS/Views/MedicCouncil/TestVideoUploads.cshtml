@@ -1,0 +1,198 @@
+﻿
+@{
+    ViewBag.Title = "Video Uploads";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Progress.css" rel="stylesheet" />
+<style>
+    .select2-container .select2-selection--single {
+        height: 40px !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 0px !important;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #444 !important;
+            line-height: 40px !important;
+            background-color: #f5f8fa !important;
+            height: 100% !important;
+            font-weight: 500;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 100% !important;
+            top: 0px !important;
+        }
+
+    #videofile {
+        width: 350px;
+        max-width: 100%;
+        color: #444;
+        padding: 2px;
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid rgba(8, 8, 8, 0.288);
+    }
+
+    #videofile::file-selector-button {
+        margin-right: 20px;
+        border: none;
+        background: #084cdf;
+        padding: 5px 10px;
+        border-radius: 10px;
+        color: #fff;
+        cursor: pointer;
+        transition: background .2s ease-in-out;
+    }
+
+        #videofile::file-selector-button:hover {
+            background: #0d45a5;
+        }
+</style>
+<div ng-controller="TestVideoUploadController" ng-init="pageLoad()">
+    <div class="app-card mb-4">
+        <div class="row">
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Select Player</label>
+                    <select id="playerSelect" class="form-select">
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Select Camp</label>
+                    <select class="form-select" id="CoachCamp" ng-model="campselect" ng-change="onCampNameChange()">
+                        <option value="{{camp.CampId}}" ng-repeat="camp in CampName">{{camp.Camp_Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Select Session</label>
+                    <select class="form-select" id="CoachSession" ng-model="Sessionselect">
+                        <option value="{{m.SessionID}}" ng-repeat="m in Session">{{m.Session_Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Select Test</label>
+                    <select class="form-select" ng-model="Test" ng-change="onTestChange()">
+                        <option value="{{m.FormId}}" ng-repeat="m in TestDD">{{m.Formname}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Select Param</label>
+                    <select class="form-select" ng-model="Parameter" ng-change="onParamChange()" name="ParamModal">
+                        <option value="{{m}}" ng-repeat="m in ParamDD track by $index" ng-hide="$index===0">{{m}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4" ng-show="ParamsContainGroup">
+                <div class="from-group">
+                    <label class="form-label">Select Group</label>
+                    <select class="form-select" ng-model="Group">
+                        <option value="{{m}}" ng-repeat="m in GroupList">{{m}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <div class="from-group">
+                    <label class="form-label">Upload Video</label><br />
+                    <input type="file" accept=".mp4" required="" id="videofile">
+                </div>
+
+
+            </div>
+
+
+        </div>
+        <div class="row mt-4">
+            <div class="col-lg-2">
+                <button class="btn btn-sm" name="ur-btn" ng-click="savevideo()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+            </div>
+
+        </div>
+        <div class="loader mt-5" ng-class="!loaderState ? 'hidden' : ''">
+            <div class="progressa">
+                <div class="progressab" style="background-color: rgb(178, 222, 75); text-align: center; color: #fff;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4" ng-show="vidDatas">
+        <h5 class="fw-600 text-primary">Previously Uploaded Videos</h5>
+        <div class="mt-4">
+            <div class="grid-container cursor-pointer" >
+                <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas">
+                    <div class="thumb-image-new" ng-click="ScorecardPlay(m.Id)" style="height: 100%;position:relative">
+                        <div class="d-flex gap-3 folder-icon">
+                            <div class="fs-7" style="color: #fff; white-space: nowrap; width: 250px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                {{m.PlayerName}} ({{m.Parameter}})
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="videoModalnew" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" ng-click="CloseVideonew()" style="background-color: #eb631b"> </button>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12 pr-1">
+                            @*<div class="modal-title  videotitle" style="">
+                                <div class="" style="font-weight:bold;float:left;padding-left:5px;">Batsman: {{PlayingVideolist[VideoPlayingIndex].UID}}</div>
+                                <div class="" style="font-weight:bold; float:left;padding-left:30px;">Test: {{PlayingVideolist[VideoPlayingIndex].Parameter}}</div>
+                                <div class="" style="font-weight:bold; float:left;padding-left:30px;">Group: {{PlayingVideolist[VideoPlayingIndex].GroupName}}</div>
+                                <div class="" style="font-weight:bold; float:right;padding-right:5px;">Camp (Session): {{PlayingVideolist[VideoPlayingIndex].Camp_Name}} ({{PlayingVideolist[VideoPlayingIndex].Session_Name}})</div>
+                            </div>*@
+                            <div class="mb-0 p-0 mission-statement">
+
+                                <video id="VideoPlayernew" style="width:100%" src="" type="video/mp4" poster="~/Content/images/PalayerBackground.png" uploadfile class="video-fluid z-depth-1" controls autoplay onended="angular.element(this).scope().VideoNextorPreviousnew('Next')"></video>
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 pl-0" style="padding-right: 13px;">
+                            <div class="table-responsive " style="height: 505px; overflow-x: auto;">
+                                <table class="table  table-hover videoTable">
+                                    <thead>
+                                        <tr class="HeaderFont">
+                                            <th scope="col">VIDEO NAME</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody ng-repeat="m in PlayingVideolist | orderBy : 'MatchDate' | limitTo:50 : (VideoPlayingIndex <10?0:VideoPlayingIndex-10)  ">
+                                        <tr class="" ng-class="{'currentvideo': CurrentVideoPlay.Id==m.Id}" ng-click="ScorecardPlay(m.Id)">
+                                            <td scope="row" class="">{{m.PlayerName}} ({{m.Parameter}})</td>
+
+                                        </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+<script src="~/Scripts/main/Physio.js?v=0.1"></script>

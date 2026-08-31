@@ -1,0 +1,1458 @@
+﻿<!DOCTYPE html>
+<html data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="~/Content/images/kscalogo.png">
+    <title>@ViewBag.Title</title>
+    <!--BOOTSTRAP-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link href="~/Content/BootstrapMultiselect.css" rel="stylesheet" />
+    <!--ALERTIFY-->
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/alertify.min.js"></script>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/alertify.min.css" />
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/themes/default.min.css" />
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/themes/bootstrap.min.css" />
+    <!--TIPPY.JS-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/tippy.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/animations/scale.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/svg-arrow.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tippy.js/6.3.7/backdrop.min.css" />
+    <!--FONT AWESOME-->
+    <link href="https://kit-pro.fontawesome.com/releases/v6.5.1/css/pro.min.css" rel="stylesheet">
+    <!--RATE-YO-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.2.0/jquery.rateyo.min.css" />
+    <!--EASY AUTOCOMPLETE-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/easy-autocomplete/1.3.5/easy-autocomplete.min.css" />
+    <!--EVO CALENDAR-->
+    <link href="~/Content/evocalendar.min.css" rel="stylesheet">
+    <!--SELECT2-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <!--SELECTIZE CSS-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/css/selectize.default.min.css" />
+    <!--LOADING CSS-->
+    <link href="~/Content/Loader.css" rel="stylesheet" />
+    <!--DATA TABLE-->
+    <link href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" rel="stylesheet" />
+    @*@Styles.Render("~/Content/css")*@
+    <link href="~/Content/CSS/navyblue.css" rel="stylesheet" />
+    <link href="~/Content/site.css?v=0.1" rel="stylesheet" />
+    @*<link href="~/Content/Navbar.css" rel="stylesheet" />
+    <link href="~/Content/darkmode.css" rel="stylesheet" />*@
+    @Scripts.Render("~/bundles/modernizr")
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <!--JQUERY-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.2/jquery-ui.js"></script>
+    <!--EASY AUTOCOMPLETE-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/easy-autocomplete/1.3.5/jquery.easy-autocomplete.min.js"></script>
+    <!--FORM BUILDER & RENDER-->
+    <script src="~/Scripts/FormBuilder.js"></script>
+    <script src="https://formbuilder.online/assets/js/form-render.min.js"></script>
+    <!--BOOTSTRAP JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/BootstrapMultiselect.js"></script>
+    <!--ANGULARJS-->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="~/Scripts/angular-linq.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ngStorage/0.3.11/ngStorage.min.js"></script>
+    <script src="~/Scripts/checklist-modal.js"></script>
+    <!--RATE-YO-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.2.0/jquery.rateyo.min.js"></script>
+    <!--STAR RATING-->
+    <script src="~/Scripts/starRating.js"></script>
+    <!--EVO CALENDAR JS-->
+    <script src="~/Scripts/evocalendar.min.js"></script>
+    <!--SELECT2 JS-->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <!--NERDAMER JS-->
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.min.js"></script>
+    <!--DATA TABLE-->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <!--XLSX.JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!--APPLICATION SCRIPTS-->
+    <script src="~/Scripts/main/App.js?v=0.7"></script>
+    <script src="~/Scripts/main/Master.js?v=1.7"></script>
+
+</head>
+<body ng-app="myApp" class="fixed-page-footer" ng-controller="MasterController" ng-init="LoadMaster()" ng-cloak>
+
+    <div class="loading" ng-show="loaderCss">Loading&#8230;</div>
+    <div class="d-flex" id="page-container">
+        <div class="app-side-menu offcanvas-start nav_main_bg" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+            <div class="px-lg-3 px-3" ng-show="MasterLayout=='Admin'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Admin/AllCategory">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="A-DashBoard" ng-click="toggleActiveAdmin = 'A-DashBoard'" ng-class="{'active':toggleActiveAdmin =='A-DashBoard'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/Formbuilder">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-FormBuilder" ng-click="toggleActiveAdmin = 'A-FormBuilder'" ng-class="{'active':toggleActiveAdmin =='A-FormBuilder'}" data-bs-toggle="collapse" data-bs-target="#menu-3" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-table-layout fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Form Builder</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="toggleActiveAdmin =='A-FormBuilder'">
+                            <h2 class="accordion-header" id="menu-heading-2">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-2" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    <div>
+                                        <i class="fa-duotone fa-floppy-disk fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">Saved Forms</span>
+                                </div>
+                            </h2>
+                            <div id="menu-2" class="accordion-collapse collapse" aria-labelledby="menu-heading-2" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li ng-repeat="m in AdminUserForms">
+                                            <a href="#" class="app-submenu" ng-click="openForm(m.NAME,m.FORMDATA,m.AUTOID,m.ASSIGN_TO,m.Category)" title="{{m.NAME}}">
+                                                <span class="menu-bullet">
+                                                    @*<span class="bullet-dot"></span>*@
+                                                    <i class="fa-brands fa-wpforms fa-xs"></i>
+                                                </span>
+                                                <span class="text-truncate">{{m.NAME}}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/TestBuilder">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-FormBuilder" ng-click="toggleActiveAdmin = 'A-TestBuilder'" ng-class="{'active':toggleActiveAdmin =='A-TestBuilder'}" data-bs-toggle="collapse" data-bs-target="#menu-3" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-square-poll-horizontal fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Test Builder</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        @*<div class="accordion-item">
+            <h2 class="accordion-header" id="menu-heading-3">
+                <a href="~/Admin/CreateUser">
+                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateUser" ng-click="toggleActiveAdmin = 'A-CreateUser'" ng-class="{'active':toggleActiveAdmin =='A-CreateUser'}" data-bs-toggle="collapse" data-bs-target="#A-CreateUser" aria-expanded="false" aria-controls="flush-collapseOne">
+                        <div>
+                            <i class="fa-duotone fa-user fa-lg"></i>
+                        </div>
+                        <span class="menu-name">User</span>
+
+                    </div>
+                </a>
+            </h2>
+        </div>*@
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-new-4" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActiveAdmin =='A-CreateUser'}">
+                                    <div>
+                                        <i class="fa-duotone fa-user fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">User</span>
+                                </div>
+                            </h2>
+                            <div id="menu-new-4" class="accordion-collapse collapse" aria-labelledby="menu-heading-3" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>
+                                            <a href="~/Admin/CreateUser" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-phoenix-squadron fa-xs"></i>
+                                                </span>
+                                                <span>Add User</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/InactiveUsers" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-skull-crossbones fa-xs"></i>
+                                                </span>
+                                                <span>Inactive Users</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/CreateEvent">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-CreateEvent'" ng-class="{'active':toggleActiveAdmin =='A-CreateEvent'}" data-bs-toggle="collapse" data-bs-target="#A-CreateEvent" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-hard-drive fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Event</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/CreateCamp">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-CreateCamp'" ng-class="{'active':toggleActiveAdmin =='A-CreateCamp'}">
+                                        <div>
+                                            <i class="fa-duotone fa-tent fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Camp</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/SessionCreation">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-SessionCreation'" ng-class="{'active':toggleActiveAdmin =='A-SessionCreation'}" data-bs-toggle="collapse" data-bs-target="#A-CreateEvent" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-calendar-days fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Session</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/Fixtures">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-CreateTournament'" ng-class="{'active':toggleActiveAdmin =='A-CreateTournament'}" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-cricket-bat-ball fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Tournament</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/RegisterPlayers">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-RegisterPlayers'" ng-class="{'active':toggleActiveAdmin =='A-RegisterPlayers'}" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-user-plus fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Player Master</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/InsertFixtures">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-InsertFixtures'" ng-class="{'active':toggleActiveAdmin =='A-InsertFixtures'}" data-bs-toggle="collapse" data-bs-target="#A-CreateEvent" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-fax fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Tournament Master</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Admin/TFReport">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="A-DashBoard" ng-click="toggleActiveAdmin = 'A-TFR'" ng-class="{'active':toggleActiveAdmin =='A-TFR'}" type="button">
+                                        <div>
+                                            <i class="fa-duotone fa-file-chart-pie fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Talent Filtering Report</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Admin/CoachManagement">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="A-DashBoard" ng-click="toggleActiveAdmin = 'CoachM'" ng-class="{'active':toggleActiveAdmin =='CoachM'}" type="button">
+                                        <div>
+                                            <i class="fa-solid fa-circle-user"></i>
+                                        </div>
+                                        <span class="menu-name">Coach Management</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-new-1" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActiveAdmin =='A-Master'}">
+                                    <div>
+                                        <i class="fa-solid fa-square-kanban fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">Master</span>
+                                </div>
+                            </h2>
+                            <div id="menu-new-1" class="accordion-collapse collapse" aria-labelledby="menu-heading-3" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>
+                                            <a href="~/Admin/CreateCompetition" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-phoenix-squadron fa-xs"></i>
+                                                </span>
+                                                <span>Competition</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/CompetitionTeam" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-people-group fa-xs"></i>
+                                                </span>
+                                                <span>Competition Teams</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/CompetitionSquad" class="app-submenu ">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-people-group fa-xs"></i>
+                                                </span>
+                                                <span>Competition Squad</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/InsertFixtures" class="app-submenu ">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-duotone fa-fax fa-xs"></i>
+                                                </span>
+                                                <span>Fixtures</span>
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="~/Admin/CreateVenues" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-castle fa-xs"></i>
+                                                </span>
+                                                <span>Create Venue</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/CreateTeams" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-castle fa-xs"></i>
+                                                </span>
+                                                <span>Create Team</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/FSAPlayerList" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-castle fa-xs"></i>
+                                                </span>
+                                                <span>Add Player From FSA</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/ZoneMaster" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-duotone fa-distribute-spacing-horizontal fa-xs"></i>
+                                                </span>
+                                                <span>Zone Master</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-new-Reports" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActiveAdmin =='A-Master'}">
+                                    <div>
+                                        <i class="fa-solid fa-flag-swallowtail fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">Reports</span>
+                                </div>
+                            </h2>
+                            <div id="menu-new-Reports" class="accordion-collapse collapse" aria-labelledby="menu-heading-3" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li class="d-none">
+                                            <a href="~/Admin/ReportSelector" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-phoenix-squadron fa-xs"></i>
+                                                </span>
+                                                <span>Selector Report</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/Admin/InjuryReport" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-phoenix-squadron fa-xs"></i>
+                                                </span>
+                                                <span>Injury Report</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*</div>*@
+
+            <!--PLAYER LAYOUT-->
+            @*<div class="app-side-menu offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">*@
+            <div class="px-lg-3 px-3" ng-show="MasterLayout=='Player'">
+                <div class="app-menu" @*ng-show="AccordianView=='P-Performance'"*@>
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <a href="~/Player/Dashboard">
+                                <h2 class="accordion-header" id="menu-heading-1">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActivePlayer ='P-Dashboard';toggleActivePlayer ='P-Dashboard'" ng-class="{'active':toggleActivePlayer =='P-Dashboard'}">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+                                    </div>
+                                </h2>
+                            </a>
+                        </div>
+
+
+                        <div class="accordion-item">
+                            <a href="~/Player/PlayerTestReport">
+                                <h2 class="accordion-header" id="menu-heading-3">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" ng-click="toggleActivePlayer ='P-TestReport';toggleActivePlayer ='P-TestReport'" ng-class="{'active':toggleActivePlayer =='P-TestReport'}">
+                                        <div>
+                                            <i class="fa-duotone fa-flag-swallowtail"></i>
+                                        </div>
+                                        <span class="menu-name">Fitness Report</span>
+                                    </div>
+                                </h2>
+                            </a>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Player/PlayerVideoAnalysis">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" data-bs-toggle="collapse" data-bs-target="#menu-5" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActivePlayer =='PlayerView-Ch2'}">
+                                        <div>
+                                            <i class="fa-duotone fa-video-arrow-up-right"></i>
+
+                                        </div>
+                                        <span class="menu-name">View Videos</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <a href="~/Player/DietPlanner">
+                                <h2 class="accordion-header" id="menu-heading-4">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" ng-click="toggleActivePlayer ='P-MealPlanner'" ng-class="{'active':toggleActivePlayer =='P-MealPlanner'}">
+                                        <div>
+                                            <i class="fa-solid fa-salad"></i>
+                                        </div>
+                                        <span class="menu-name">Meal Planner</span>
+                                    </div>
+                                </h2>
+                            </a>
+                        </div>
+                        <div class="accordion-item">
+                            <a href="~/Player/Rehab">
+                                <h2 class="accordion-header" id="menu-heading-1">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActivePlayer ='P-Rehab';toggleActivePlayer ='P-Rehab'" ng-class="{'active':toggleActivePlayer =='P-Rehab'}">
+                                        <div>
+                                            <i class="fa-solid fa-suitcase-medical fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Rehab</span>
+                                    </div>
+                                </h2>
+                            </a>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-2">
+                                <div class="accordion-button navi_item_btns collapsed " type="button" data-bs-toggle="collapse" data-bs-target="#menu-2" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActivePlayer =='P-CoachComments'}">
+                                    <div>
+                                        <svg>
+                                            <use xlink:href="~/Content/images/icon.svg#addnote"></use>
+                                        </svg>
+                                    </div>
+                                    <span class="menu-name">Coach Comments</span>
+                                </div>
+                            </h2>
+                            <div id="menu-2" class="accordion-collapse collapse" aria-labelledby="menu-heading-2" data-bs-parent="#appmenu">
+                                <div class="accordion-body" ng-click="toggleActivePlayer ='P-CoachComments';CurrPageInPlayer ='P-CoachComments'">
+                                    <ul>
+                                        <li ng-repeat="m in PlayerReport">
+                                            <a href="#" class="app-submenu" ng-click="OpenReport_Player(m.formid)">
+                                                <span class="menu-bullet">
+                                                    <span class="bullet-dot"></span>
+                                                </span>
+                                                <span>{{m.NAME}}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*</div>*@
+
+            <!--SELECTOR LAYOUT-->
+            @*<div  class="app-side-menu offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">*@
+            <div class="px-lg-3 px-3" ng-show="MasterLayout=='Selector'|| MasterLayout=='SuperSelector'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/SelectorInterface">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveSelector = 'CH-Schedule'" ng-class="{'active':toggleActiveSelector =='CH-Schedule'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-calendar fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/ViewPlayers">
+                                    @*<a href="#">*@
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveSelector = 'SE-ViewPlayers'" ng-class="{'active':toggleActiveSelector =='SE-ViewPlayers'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-face-viewfinder fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">View Players</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+
+                                <a href="~/Selector/EvaluatePlayers">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveSelector = 'CH-EvaluatePlayer'" ng-class="{'active':toggleActiveSelector =='CH-EvaluatePlayer'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-floppy-disk fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Evaluate Players</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/ComparePlayers">
+                                    @*<a href="#">*@
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveSelector = 'SE-ComparePlayers'" ng-class="{'active':toggleActiveSelector =='SE-ComparePlayers'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-code-compare fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Compare Players</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="#">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-message-dots fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Coach Feedback</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" @*ng-show="MasterLayout=='SuperSelector'"*@>
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/FavoritesList">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne" ng-click="toggleActiveSelector = 'SE-favorites'" ng-class="{'active':toggleActiveSelector =='SE-favorites'}">
+                                        <div>
+                                            <i class="fa-duotone fa-hexagon-plus fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">My Selection</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Player/Profile">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-PlayerProfile'" ng-class="{'active':toggleActiveCoach =='CH-PlayerProfile'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-solid fa-cricket-bat-ball fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">View By Player</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*</div>*@
+
+
+            <!--COACH LAYOUT-->
+            <div class="px-lg-3 px-3" ng-show="MasterLayout =='Coach'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Coach/CoachCalendar">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-Schedule'" ng-class="{'active':toggleActiveCoach =='CH-Schedule'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Coach/VideosPage">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-VideosPage'" ng-class="{'active':toggleActiveCoach =='CH-VideosPage'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-solid fa-file-video"></i>
+                                        </div>
+                                        <span class="menu-name">Videos</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Coach/VideoAnalysis">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-VideoAnalysis'" ng-class="{'active':toggleActiveCoach =='CH-VideoAnalysis'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-solid fa-user-vneck-hair fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Video Analysis</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/MedicCouncil/ViewCoachReport">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-SessionReport'" ng-class="{'active':toggleActiveCoach =='CH-SessionReport'}" type="button">
+                                        <div>
+                                            <i class="fa-sharp fa-solid fa-file-chart-column fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Session Report</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Coach/SessionCreation">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-SessionCreation'" ng-class="{'active':toggleActiveCoach =='CH-SessionCreation'}" type="button">
+                                        <div>
+                                            <i class="fa-sharp fa-solid fa-file-chart-column fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Session</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+
+                        <div class="accordion-item d-none">
+                            <a href="~/MedicCouncil/WellnessReport">
+                                <h2 class="accordion-header" id="menu-heading-4">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-WellnessReport'" ng-class="{'active':toggleActiveMedic =='MD-WellnessReport'}">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#fitness"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Workload Management</span>
+                                    </div>
+                                </h2>
+                            </a>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Admin/CalendarView">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveAdmin = 'MS-Calendar'" ng-class="{'active':toggleActiveAdmin =='MS-Calendar'}" type="button">
+                                        <div>
+                                            <i class="fa-solid fa-calendar fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Calendar</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Player/Profile">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-PlayerProfile'" ng-class="{'active':toggleActiveCoach =='CH-PlayerProfile'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-solid fa-cricket-bat-ball fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">View By Player</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!--CHIEF SELECTOR & MANAGEMENT-->
+
+            <div class="px-lg-3 px-3" ng-show="MasterLayout=='CheifSelector' || MasterLayout=='Management'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/SelectorCategories">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="A-DashBoard" ng-click="toggleActiveChiefSelector = 'CS-DashBoard'" ng-class="{'active':toggleActiveChiefSelector =='CS-DashBoard'}" type="button">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item d-none">
+                            <h2 class="accordion-header" id="menu-heading-1">
+
+                                <a href="~/Selector/SelectorInterface">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveChiefSelector = 'CH-Schedule'" ng-class="{'active':toggleActiveChiefSelector =='CH-Schedule'}" type="button" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-floppy-disk fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Selector</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/Admin/Fixtures">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" id="A-CreateEvent" ng-click="toggleActiveAdmin = 'A-CreateTournament'" ng-class="{'active':toggleActiveAdmin =='A-CreateTournament'}" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-cricket-bat-ball fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Tournament</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="MasterLayout=='CheifSelector'">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Selector/FavoritesList">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne" ng-click="toggleActiveSelector = 'SE-favorites'" ng-class="{'active':toggleActiveSelector =='SE-favorites'}">
+                                        <div>
+                                            <i class="fa-duotone fa-hexagon-plus fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">My Selection</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+
+                                <a href="~/Selector/SelectorFeedback">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveChiefSelector = 'CH-Feedback'" ng-class="{'active':toggleActiveChiefSelector =='CH-Feedback'}" type="button" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-duotone fa-message-plus fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Feedback</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!--MEDIC COUNCIL-->
+            <div class="px-lg-3 px-3" ng-show="MasterLayout=='Medic'||MasterLayout=='S&CCoach'||MasterLayout=='Physio'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/MedicCouncil/Dashboard">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop " type="button" ng-click="toggleActiveMedic = 'MD-Dashboard'" ng-class="{'active':toggleActiveMedic =='MD-Dashboard'}">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='10'">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <a href="~/MedicCouncil/FormGenerator">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-Forms'" ng-class="{'active':toggleActiveMedic =='MD-Forms'}">
+                                        <div>
+                                            <i class="fa-brands fa-wpforms fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name text-truncate">Assessment & Fitness Testing</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='11'">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/MedicCouncil/PhysioEvaluate">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-Assessment'" ng-class="{'active':toggleActiveMedic =='MD-Assessment'}">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Assessment</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='11'">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/MedicCouncil/DailyOutputForm?d={{todayDate}}">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-DailyOutputForm'" ng-class="{'active':toggleActiveMedic =='MD-DailyOutputForm'}">
+                                        <div>
+                                            <i class="fa-solid fa-indent fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name text-truncate">Daily Output Form</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        @*<div class="accordion-item" ng-show="RoleID=='10'||RoleID=='11'">
+                                <a href="~/MedicCouncil/WellnessReport">
+                                    <h2 class="accordion-header" id="menu-heading-4">
+                                        <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-WellnessReport'" ng-class="{'active':toggleActiveMedic =='MD-WellnessReport'}">
+                                            <div>
+                                                <svg>
+                                                    <use xlink:href="~/Content/images/icon.svg#fitness"></use>
+                                                </svg>
+                                            </div>
+                                            <span class="menu-name text-truncate">Wellness &amp; Workload Form</span>
+                                        </div>
+                                    </h2>
+                                </a>
+                            </div>*@
+
+                        <div class="accordion-item" ng-show="RoleID=='10'">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/MedicCouncil/DailyOutputForm?d={{todayDate}}">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-DailyOutputForm'" ng-class="{'active':toggleActiveMedic =='MD-DailyOutputForm'}">
+                                        <div>
+                                            <i class="fa-solid fa-indent fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name text-truncate">Daily Output Form</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='9'">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <a href="~/MedicCouncil/Assessment">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-Assessment'" ng-class="{'active':toggleActiveMedic =='MD-Assessment'}">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Assessment</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+
+                        @*<div class="accordion-item" ng-show="RoleID=='10'">
+                                <h2 class="accordion-header" id="menu-heading-2">
+                                    <a href="~/MedicCouncil/Report">
+                                        <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveMedic = 'MD-Report'" ng-class="{'active':toggleActiveMedic =='MD-Report'}">
+                                            <div>
+                                                <i class="fa-solid fa-flag-swallowtail fa-lg"></i>
+                                            </div>
+                                            <span class="menu-name">Reports</span>
+                                        </div>
+                                    </a>
+                                </h2>
+                            </div>*@
+                        <div class="accordion-item d-none" ng-show="RoleID=='10'">
+                            <h2 class="accordion-header" id="menu-heading-2">
+                                <a href="~/Admin/TestBuilder">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" type="button" ng-click="toggleActiveAdmin = 'A-TestBuilder'" ng-class="{'active':toggleActiveAdmin =='A-TestBuilder'}">
+                                        <div>
+                                            <i class="fa-solid fa-square-poll-horizontal fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Test Builder</span>
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+
+                        <div class="accordion-item d-none" ng-show="RoleID=='10'||RoleID=='11'">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/MedicCouncil/ViewCoachReport">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-SessionReport'" ng-class="{'active':toggleActiveCoach =='CH-SessionReport'}" type="button">
+                                        <div>
+                                            <i class="fa-sharp fa-solid fa-file-chart-column fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Session Report</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='10'||RoleID=='11'">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Admin/CalendarView">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveAdmin = 'MS-Calendar'" ng-class="{'active':toggleActiveAdmin =='MS-Calendar'}" type="button">
+                                        <div>
+                                            <i class="fa-solid fa-calendar fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Calendar</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/Player/Profile">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveCoach = 'CH-PlayerProfile'" ng-class="{'active':toggleActiveCoach =='CH-PlayerProfile'}" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                        <div>
+                                            <i class="fa-solid fa-cricket-bat-ball fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">View By Player</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item" ng-show="RoleID=='10'||RoleID=='11'">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/MedicCouncil/InjuryProne">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveAdmin = 'MS-INJURYPRONE'" ng-class="{'active':toggleActiveAdmin =='MS-INJURYPRONE'}" type="button">
+                                        <div>
+                                            <i class="fa-solid fa-face-head-bandage fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Injury Prone</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-new-Reports" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActiveAdmin =='A-Master'}">
+                                    <div>
+                                        <i class="fa-solid fa-flag-swallowtail fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">Reports</span>
+                                </div>
+                            </h2>
+                            <div id="menu-new-Reports" class="accordion-collapse collapse" aria-labelledby="menu-heading-3" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li ng-show="RoleID=='11'">
+                                            <a href="~/Admin/InjuryReport" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-phoenix-squadron fa-xs"></i>
+                                                </span>
+                                                <span>Injury Report</span>
+                                            </a>
+                                        </li>
+                                        <li ng-show="RoleID=='10'">
+                                            <a href="~/MedicCouncil/Report" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-person-running-fast fa-xs"></i>
+                                                </span>
+                                                <span class="menu-name">Assessment &amp; Fitness</span>
+                                            </a>
+                                        </li>
+                                        <li ng-show="RoleID=='10'||RoleID=='11'">
+                                            <a href="~/MedicCouncil/WellnessReport" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-sharp fa-solid fa-monitor-waveform fa-xs"></i>
+                                                </span>
+                                                <span class="menu-name text-truncate">Wellness &amp; Workload</span>
+                                            </a>
+                                        </li>
+                                        <li ng-show="RoleID=='10'||RoleID=='11'">
+                                            <a href="~/MedicCouncil/NutritionReport" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-brands fa-nutritionix fa-xs"></i>
+                                                </span>
+                                                <span class="menu-name text-truncate">Diet &amp; Nutrition</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" ng-show="(RoleID=='11'||RoleID=='10') && !isMobile">
+                            <h2 class="accordion-header" id="menu-heading-4">
+                                <div class="accordion-button navi_item_btns collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu-new-Uploads" aria-expanded="false" aria-controls="flush-collapseOne" ng-class="{'active':toggleActivePhysio =='P-Uploads'}">
+                                    <div>
+                                        <i class="fa-solid fa-cloud-arrow-up fa-lg"></i>
+                                    </div>
+                                    <span class="menu-name">Uploads</span>
+                                </div>
+                            </h2>
+                            <div id="menu-new-Uploads" class="accordion-collapse collapse" aria-labelledby="menu-heading-3" data-bs-parent="#appmenu">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>
+                                            <a href="~/MedicCouncil/RehabUploads" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-duotone fa-person-military-to-person fa-xs"></i>
+                                                </span>
+                                                <span>Rehab</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="~/MedicCouncil/TestVideoUploads" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-sharp fa-solid fa-clapperboard-play fa-xs"></i>
+                                                </span>
+                                                <span>Test Videos</span>
+                                            </a>
+                                        </li>
+                                        <li class="d-none">
+                                            <a href="~/MedicCouncil/PlayerDietPlan" class="app-submenu">
+                                                <span class="menu-bullet">
+                                                    <i class="fa-solid fa-salad fa-xs"></i>
+                                                </span>
+                                                <span>Diet Plan</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--VIDEO ANALYST LAYOUT-->
+            <div class="px-lg-3 px-3" ng-show="MasterLayout =='V-Analyst'">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/VideoAnalyst/Index">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveVidAnalyst = 'VA-DASHBOARD'" ng-class="{'active':toggleActiveVidAnalyst =='VA-DASHBOARD'}" type="button">
+                                        <div>
+                                            <svg>
+                                                <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                                            </svg>
+                                        </div>
+                                        <span class="menu-name">Dashboard</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/VideoAnalyst/PreviousUploads">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveVidAnalyst = 'VA-VIDEOPREVIOUSUPLOAD'" ng-class="{'active':toggleActiveVidAnalyst =='VA-VIDEOPREVIOUSUPLOAD'}" type="button">
+                                        <div>
+                                            <i class="fa-sharp fa-solid fa-clapperboard-play fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Previous Uploads</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <a href="~/VideoAnalyst/UploadVideo">
+                                    <div class="accordion-button navi_item_btns collapsed no-drop" id="CH-Schedule" ng-click="toggleActiveVidAnalyst = 'VA-VIDEOUPLOAD'" ng-class="{'active':toggleActiveVidAnalyst =='VA-VIDEOUPLOAD'}" type="button">
+                                        <div>
+                                            <i class="fa-solid fa-cloud-arrow-up fa-lg"></i>
+                                        </div>
+                                        <span class="menu-name">Upload</span>
+
+                                    </div>
+                                </a>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <!--app wrapper-->
+        <div class="app-wrapper">
+            <!--app header-->
+            <div class="app-header sticky-top" id="appHeader">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-none d-lg-block">
+                        <button type="button" class="menu-toggle-btn menu-slide custom_toggle">
+                            <svg>
+                                <use xlink:href="~/Content/images/icon.svg#toggle-arrow"></use>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="d-lg-none d-block">
+                        <button class="mob-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                    @*<div class="d-lg-block d-none ms-lg-2">
+                    <h5 class="fw-600 text-uppercase" style="margin: 0px 0px 0px 20px; color: var(--rd-app-color)">Welcome {{USERNAME}}</h5>
+                    <small style="margin: 0px 0px 0px 20px; color: #7e7a7a ">{{dateString}}</small>
+                </div>*@
+                    @*<div class="d-lg-block d-none ms-lg-2">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-box" autocomplete="off" placeholder="Search players, competitions, reports...">
+                    </div>
+                </div>*@
+                    <div class="ms-lg-4 me-3" ng-hide="MasterLayout==='Player'">
+                        <form autocomplete="off">
+                            <input type="text" class="form-control header-search search-box" placeholder="Player Search..." id="provider-remote">
+                        </form>
+                    </div>
+                    <div class="d-flex">
+
+                        @*<div><img src="~/Content/images/kadambalogo.png" class="me-3" width="42" alt="Alternate Text" /></div>*@
+                        <div class="notification-icon">
+                            <button class="avatar-img  me-2" type="button">
+                                <i class="fa-solid fa-bell fa-lg" style="color: #C0D6FD "></i>
+                                <span class="pulse" ng-show="newNotification"></span>
+                            </button>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="avatar-img" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="~/Content/images/vs.jpg">
+                                <span class="badge-logdot"></span>
+                            </button>
+                            <ul class="dropdown-menu" style="z-index:1200">
+                                <li>
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <div class="avatar-img">
+                                            <img src="~/Content/images/vs.jpg">
+                                        </div>
+                                        <div>
+                                            <p class="profile-name text-uppercase fw-600">{{USERNAME}}</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <hr>
+                                <li><a class="dropdown-item" href="~/Player/Profile?uid={{PlayerUID_New}}" ng-show="MasterLayout=='Player'">My Profile</a></li>
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#ChangePasswordModal">Change Password</a></li>
+                                <li><a class="dropdown-item" href="~/Login/Index">Sign Out</a></li>
+                                @*<li>
+                                <div class="dropdown-item squares-parent">
+                                    <div class="squares" style="display: flex; gap: 5px;flex-wrap:wrap">
+                                        <div class="blue-square child-square" ng-click="setNavbar('blue')"></div>
+                                        <div class="yellow-square child-square" ng-click="setNavbar('yellow')"></div>
+                                        <div class="pink-square child-square" ng-click="setNavbar('pink')"></div>
+                                        <div class="green-square child-square" ng-click="setNavbar('green')"></div>
+                                        <div class="primary-square child-square" ng-click="setNavbar('primary')">
+                                            <div class="sub-blue"></div>
+                                            <div class="sub-white"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+
+                                <div class="dropdown-item dark-light" style="display: flex; justify-content: center; background: #fff; color: #000 !important; border-radius: 5px;">
+                                    <p style="padding-top: 7px; margin-right: 10px;">Dark</p>
+                                    <label class="switch">
+                                        <input type="checkbox" ng-model="darkTheme" ng-change="onthemeChange()" ng-false-value="'dark'" ng-true-value="'light'">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <p style="padding-top: 8px; margin-left: 10px;">Light</p>
+                                </div>
+
+                            </li>*@
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--app cotent-->
+            <div class="app-cotent">
+                <form autocomplete="off">
+                    @RenderBody()
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer text-light" id="appFooter" name="ur-btn" style="height:20px;padding: 0;">
+        <div class="row" style="padding:0px;">
+            <div class=" text-center">
+                <span style="display: inline-block; vertical-align: middle; line-height: normal;font-size:smaller;" class="txt-color-white">Powered By<span class="hidden-xs"> - Kadamba </span>©</span>
+
+            </div>
+        </div>
+    </div>
+
+    @*NOTIFICATION SIDEBAR*@
+    <div id="drawerWrapper" class="drawer-wrapper">
+        <div class="overlay" id="overlay"></div>
+        <div class="drawer" id="drawer">
+            <div class="close-drawer">
+                <div class="icon-close">&#x2715;</div>
+            </div>
+            <div class="drawer-header">
+                <h4 class="drawer-heading">Notifications</h4>
+                <button class="mark-read" ng-show="notifications.length>0" ng-click="redirectToLink('#',0,'true')">Mark all as read</button>
+            </div>
+            <div class="notifications-container">
+                <div ng-repeat="notification in notifications"
+                     class="notification"
+                     ng-class="{'unread': !notification.Read}"
+                     ng-click="redirectToLink(notification.Link,notification.ID,'false')">
+                    <div>
+                        <div class="notification-heading">{{ notification.Title }}</div>
+                        <p class="notification-content">{{ notification.Description }}</p>
+                        <div class="notification-date">{{ notification.DateFormatted }}</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="ChangePasswordModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Change Password</h5>
+                    <button type="button" class="btn-close" id="ChangePasswordModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Old Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" autocomplete="off" aria-describedby="inputGroup-sizing-sm" ng-model="OldPassword">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">New Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" autocomplete="off" aria-describedby="inputGroup-sizing-sm" ng-model="NewPassword">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Confirm Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" autocomplete="off" aria-describedby="inputGroup-sizing-sm" ng-model="NewConfirmPassword">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="ChangePassword_Layout()">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    @RenderSection("scripts", required: false)
+    <script>
+        $(document).ready(function () {
+            $(".menu-slide").click(function () {
+
+                $(".app-wrapper").toggleClass("app-wrapper-padd");
+                $(".app-side-menu").toggleClass("side-w");
+                $(".menu-slide").toggleClass("menu-active");
+            });
+        });
+        jQuery(document).ready(function ($) {
+            var alterClass = function () {
+                var ww = document.body.clientWidth;
+                if (ww < 991) {
+                    $('.app-side-menu').addClass('offcanvas');
+                } else if (ww >= 992) {
+                    $('.app-side-menu').removeClass('offcanvas');
+                };
+            };
+            $(window).resize(function () {
+                alterClass();
+            });
+            //Fire it when the page first loads:
+            alterClass();
+        });
+
+        var tableToExcel = (function () {
+
+            var uri = 'data:application/vnd.ms-excel;base64,'
+                , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+                , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+                , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                debugger;
+                var el = $('.ng-hide');
+                el.addClass('ignore-cell');
+                let tableClone = $('#' + table).clone();
+                tableClone
+                    .find(".ignore-cell")
+                    .each(function () {
+                        $(this).remove();
+                    });
+                if (!table.nodeType) table = tableClone[0];
+                //console.log(table);
+                el.removeClass('ignore-cell');
+                var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+                //window.location.href = uri + base64(format(template, ctx))
+                var a = document.createElement('a');
+                a.href = uri + base64(format(template, ctx))
+                a.download = name + '.xls';
+                a.click();
+
+            }
+
+        })()
+        ///For Multiple Tables to Seperate Sheets Pass ID's as Array
+        function ExportExcel(tableIds) {
+            const wb = XLSX.utils.book_new();
+            if (tableIds && tableIds.length > 0) {
+                tableIds.forEach(id => {
+                    let table = document.getElementById(id);
+                    if (table) {
+                        let ws = XLSX.utils.table_to_sheet(table);
+                        var range = XLSX.utils.decode_range(ws['!ref']);
+                        for (var C = range.s.c; C <= range.e.c; ++C) {
+                            var maxWidth = 0;
+                            for (var R = range.s.r; R <= range.e.r; ++R) {
+                                var cell = ws[XLSX.utils.encode_cell({ r: R, c: C })];
+                                if (cell && cell.v) {
+                                    var contentWidth = cell.v.toString().length;
+                                    if (contentWidth > maxWidth) {
+                                        maxWidth = contentWidth;
+                                    }
+                                }
+                            }
+                            ws['!cols'][C] = { wch: maxWidth + 1 };
+                        }
+                        XLSX.utils.book_append_sheet(wb, ws, id);
+                    } else {
+                        console.error(`Table with ID ${id} not found.`);
+                    }
+                });
+                XLSX.writeFile(wb, 'Report.xlsx');
+            } else {
+                console.warn('No table IDs provided.');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const drawerWrapper = document.getElementById("drawerWrapper");
+            const notificationBell = document.querySelector(".notification-icon");
+            const closeDrawer = document.querySelector(".close-drawer");
+            const notificationsContainer = document.querySelector(
+                ".notifications-container"
+            );
+            const overlay = document.getElementById("overlay");
+
+            //function renderNotifications() {
+            //    notifications.forEach((notification) => {
+            //        const notificationElement = document.createElement("div");
+            //        notificationElement.className =
+            //            "notification" + (!notification.read ? " unread" : "");
+            //        notificationElement.innerHTML = `
+            //        <div>
+            //            <div class="notification-heading">${notification.title}</div>
+            //            <p class="notification-content">${notification.description}</p>
+            //            <div class="notification-date">${notification.date}</div>
+            //        </div>
+            //    `;
+            //        notificationsContainer.appendChild(notificationElement);
+            //    });
+            //}
+
+            notificationBell.addEventListener("click", function () {
+                drawerWrapper.style.display = "flex";
+            });
+
+            closeDrawer.addEventListener("click", function () {
+                drawerWrapper.style.display = "none";
+            });
+
+            overlay.addEventListener("click", function () {
+                drawerWrapper.style.display = "none";
+            });
+
+            // renderNotifications();
+        });
+
+
+        function downloadExcel(id1, id2, sheetname) {
+            var wb = XLSX.utils.book_new();
+            var table1 = document.getElementById(id1);
+            var ws1 = XLSX.utils.table_to_sheet(table1);
+            XLSX.utils.book_append_sheet(wb, ws1, "Summary Worload Report");
+            if (id2) {
+                var table2 = document.getElementById(id2);
+                var ws2 = XLSX.utils.table_to_sheet(table2);
+                XLSX.utils.book_append_sheet(wb, ws2, "Summary Wellness Report");
+            }
+            XLSX.writeFile(wb, "" + sheetname +".xlsx");
+        }
+
+    </script>
+</body>
+</html>

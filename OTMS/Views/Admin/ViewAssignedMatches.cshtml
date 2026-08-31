@@ -1,0 +1,216 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="PageloadAssignedMatches()">
+    <div class="d-flex flex-wrap gap-2">
+        <div class="select-dd mb-3 px-4" name="ur-btn">
+            <select class="form-select-sm select-form" ng-model="seasonSelected">
+                <option value="{{undefined}}">Seasons(All)</option>
+                <option ng-repeat="m in Seasons" value="{{m.Id}}">{{m.Name}}</option>
+            </select>
+        </div>
+        <div class="select-dd mb-3 px-4" name="ur-btn">
+            <select class="form-select-sm select-form" ng-model="fullname_assignedfixture" ng-change="getDahboardStats()">
+                <option value="{{undefined}}">User Assigned(All)</option>
+                <option ng-repeat="m in fullnamedd" value="{{m.assignid}}">{{m.FULLNAME}}</option>
+            </select>
+        </div>
+        <div class="select-dd mb-3 px-4" name="ur-btn">
+            <select class="form-select-sm select-form" ng-model="compname_assignedfixture">
+                <option value="{{undefined}}">Competition(All)</option>
+                <option ng-repeat="m in compnamedd|filter:(!!seasonSelected|| undefined)&&({Season:seasonSelected})" value="{{m.CompId}}">{{m.COMPNAME}}</option>
+            </select>
+        </div>
+        <div class="select-dd mb-3 px-4"name="ur-btn">
+            <select class="form-select-sm select-form" ng-model="matchname_assignedfixture">
+                <option value="{{undefined}}">Match Name(All)</option>
+                <option ng-repeat="m in matchNamedd|filter:(!!compname_assignedfixture||!!seasonSelected|| undefined)&&({Season:seasonSelected,CompId:compname_assignedfixture})" value="{{m.Matchid}}">{{m.MatchName}}</option>
+            </select>
+        </div>
+    </div>
+    <br /><br />
+    <div ng-show="filterData.length>0 && fullname_assignedfixture">
+        <div class="app-card mb-4 padding-app-card">
+            <div class="d-flex justify-content-between gap-2 align-items-center appcard-flex">
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Staff Name</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Name}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Matches Covered</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Matches}}</div>
+                </div>
+
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Tournaments Covered</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Tournaments}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Forms Submitted</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Forms}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Players Evaluated</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Players}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav nav-pills mb-3 mt-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+        <div class="d-flex plr-tab" name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link " id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-2" type="button" role="tab" aria-controls="pills-home" aria-selected="true">ONGOING</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link active" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-closed-2" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">CLOSED</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+    </ul>
+
+    <div class="tab-content mb-4" id="pills-tabContent" ng-show="UserAssignedToDetails_Admin">
+        <div class="tab-pane fade " id="pills-ongoing-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="overflow-auto">
+                <table class="table table-sm">
+                    <tr class="bg-dark text-light table-striped">
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FULLNAME'; reverseSort = !reverseSort">Assigned To &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='ROLE'; reverseSort = !reverseSort">Role &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='MatchName'; reverseSort = !reverseSort">Match Name &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='MatchDateN'; reverseSort = !reverseSort">Match Date &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='Ground'; reverseSort = !reverseSort">Ground &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='COMPNAME'; reverseSort = !reverseSort">Competition Name &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FORMCOUNT'; reverseSort = !reverseSort">Forms Submitted &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FORMCOUNTSAVED'; reverseSort = !reverseSort">Forms Saved &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='LASTSUBMITTEDN'; reverseSort = !reverseSort">Last Submitted &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header">Status</th>
+                        @*<th class="text-center table-style-fixture-header">Edit</th>*@
+                        @*<th class="text-center table-style-fixture-header">Delete</th>*@
+                    </tr>
+
+
+                    <tr ng-repeat="m in UserAssignedToDetails_Admin|orderBy:orderByField:reverseSort|filter:(!!matchNamedd|| !!fullnamedd ||!!compname_assignedfixture||!!seasonSelected|| undefined)&&({Matchid:matchname_assignedfixture,assignid:fullname_assignedfixture,Season:seasonSelected,CompId:compname_assignedfixture})" class="table-bordered" ng-show="!m.CloseStatus">
+                        <td class="text-center table-style-fixture">{{m.FULLNAME}}</td>
+                        <td class="text-center table-style-fixture">{{m.ROLE}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchName}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchDate}}</td>
+                        <td class="text-center table-style-fixture">{{m.Ground}}</td>
+                        <td class="text-center table-style-fixture">{{m.COMPNAME}}</td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}&status=SUBMITTED">{{m.FORMCOUNT}}</a></td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}&status=SAVED">{{m.FORMCOUNTSAVED}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                        <td class="text-center table-style-fixture" ng-click="SetFixturetoLockForSelector(m.AUTOID,m.Matchid,'1',m.assignid)"><i class="fa-solid fa-lock-open"></i></td>
+                        @*<td class="text-center table-style-fixture" data-bs-toggle="modal" data-bs-target="#AssignUserViewModal" ng-click="editAssignedUserDetailsAdmin(m.MatchName,m.assignid,m.roleid,m.AUTOID)"><i class="fa-duotone fa-pen"></i></td>*@
+                        @*<td class="text-center table-style-fixture" ng-click="DeleteUserAssignedFixture(m.AUTOID)"><i class="fa-duotone fa-trash"></i></td>*@
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade show active" id="pills-closed-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="overflow-auto">
+                <table class="table table-sm">
+                    <tr class="bg-dark text-light table-striped">
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FULLNAME'; reverseSort = !reverseSort">Assigned To &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='ROLE'; reverseSort = !reverseSort">Role &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='MatchName'; reverseSort = !reverseSort">Match Name &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='MatchDateN'; reverseSort = !reverseSort">Match Date &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='Ground'; reverseSort = !reverseSort">Ground &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='COMPNAME'; reverseSort = !reverseSort">Competition Name &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FORMCOUNT'; reverseSort = !reverseSort">Forms Submitted &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='FORMCOUNTSAVED'; reverseSort = !reverseSort">Forms Saved &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header" ng-click="orderByField='LASTSUBMITTEDN'; reverseSort = !reverseSort">Last Submitted &nbsp;<i class="fa-solid fa-sort"></i></th>
+                        <th class="text-center table-style-fixture-header">Status</th>
+                        @*<th class="text-center table-style-fixture-header">Edit</th>*@
+                        @*<th class="text-center table-style-fixture-header">Delete</th>*@
+                    </tr>
+
+
+                    <tr ng-repeat="m in UserAssignedToDetails_Admin|orderBy:orderByField:reverseSort|filter:(!!matchNamedd|| !!fullnamedd ||!!compname_assignedfixture||!!seasonSelected|| undefined)&&({Matchid:matchname_assignedfixture,assignid:fullname_assignedfixture,Season:seasonSelected,CompId:compname_assignedfixture})" class="table-bordered" ng-show="m.CloseStatus">
+                        <td class="text-center table-style-fixture">{{m.FULLNAME}}</td>
+                        <td class="text-center table-style-fixture">{{m.ROLE}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchName}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchDate}}</td>
+                        <td class="text-center table-style-fixture">{{m.Ground}}</td>
+                        <td class="text-center table-style-fixture">{{m.COMPNAME}}</td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}&status=SUBMITTED">{{m.FORMCOUNT}}</a></td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}&status=SAVED">{{m.FORMCOUNTSAVED}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                        <td class="text-center table-style-fixture" ng-click="SetFixturetoLockForSelector(m.AUTOID,m.Matchid,'0',m.assignid)"><i class="fa-solid fa-lock"></i></td>
+                        @*<td class="text-center table-style-fixture" data-bs-toggle="modal" data-bs-target="#AssignUserViewModal" ng-click="editAssignedUserDetailsAdmin(m.MatchName,m.assignid,m.roleid,m.AUTOID)"><i class="fa-duotone fa-pen"></i></td>*@
+                        @*<td class="text-center table-style-fixture" ng-click="DeleteUserAssignedFixture(m.AUTOID)"><i class="fa-duotone fa-trash"></i></td>*@
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<div class="modal fade" id="AssignUserViewModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Edit Assign</h5>
+                <button type="button" class="btn-close" id="AssignUserViewModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group input-group-sm mb-3 col-lg-1">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Match Name</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" disabled aria-describedby="inputGroup-sizing-sm" ng-model="EditAssignedMatchName_Admin">
+                </div>
+                <div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="AssignRoleSelect_fixtures">Role</label>
+                        <select class="form-select" id="AssignRoleSelect_fixtures" ng-model="EditAssignToRole">
+                            <option value="5">TRDO</option>
+                            <option value="6">Selector</option>
+                        </select>
+                    </div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="inputGroupSelect01">UserName</label>
+                        <select class="form-select" id="AssignUserSelect_fixtures" ng-model="EditAssignTo_Fixture">
+                            <option value="{{m.USERID}}" ng-repeat="m in AdminTrdoData">{{m.USERNAME}}</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" name="ur-btn" ng-click="EdituserAssignFixture_Admin()">Assign User</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    //var getCellValue = function (tr, idx) { return tr.children[idx].innerText || tr.children[idx].textContent; }
+
+    //var comparer = function (idx, asc) {
+    //    return function (a, b) {
+    //        return function (v1, v2) {
+    //            return v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2);
+    //        }(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
+    //    }
+    //};
+
+    //// do the work...
+    //Array.prototype.slice.call(document.querySelectorAll('th')).forEach(function (th) {
+    //    th.addEventListener('click', function () {
+    //        var table = th.parentNode
+    //        while (table.tagName.toUpperCase() != 'TABLE') table = table.parentNode;
+    //        Array.prototype.slice.call(table.querySelectorAll('tr:nth-child(n+2)'))
+    //            .sort(comparer(Array.prototype.slice.call(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+    //            .forEach(function (tr) { table.appendChild(tr) });
+    //    })
+    //});
+
+</script>

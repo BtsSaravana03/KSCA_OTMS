@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewBag.Title = "Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="MedicalCouncellor" ng-init="PageLoadPlayerReport()">
+    <div class="d-flex gap-2" style="flex-direction:row-reverse">
+        <div><button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button></div>
+        <div ng-show="data7 && !$parent.isMobile" ><button class="btn btn-sm" name="ur-btn" ng-click="$parent.printPdf('Report-export',{autoHide:false,header:data7.PlayerName.toUpperCase()+ ' COUNSELLING TEST REPORT'})">EXPORT TO PDF</button></div>
+    </div>
+    <div ng-show="data7" id="Report-export">
+        <h3 class="text-primary fw-600 text-uppercase text-center ignore">{{data7.PlayerName}} COUNSELLING TESTS SCORE</h3>
+        <h5 class="text-primary fw-600 text-uppercase text-left mt-5">date - {{data7.Submitted}}</h5>
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data1.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data1.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data1.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data1.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data1.Role_of_a_coach}}</P>
+
+
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data2.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data2.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data2.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data2.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data2.Role_of_a_coach}}</P>
+
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data3.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data3.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data3.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data3.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data3.Role_of_a_coach}}</P>
+
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data4.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data4.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data4.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data4.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data4.Role_of_a_coach}}</P>
+
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data5.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data5.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data5.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data5.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data5.Role_of_a_coach}}</P>
+
+        <br />
+        <h4 class="text-primary fw-600 text-uppercase text-left mt-3">{{data6.Name}}</h4><br />
+        <h5 class="text-success fw-600 text-uppercase text-left mt-3">Your score {{data6.Value}}</h5><br />
+        <P class="text-dark fw-500 fs-6">{{data6.Scoredesc}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">REMEDIAL MEASURES:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data6.Remedial_Measures}}</P>
+        <br />
+        <h5 class="text-dark fw-600" style="text-decoration:underline">ROLE OF A COACH:</h5>
+        <br />
+        <P class="text-dark fw-500 fs-6">{{data6.Role_of_a_coach}}</P>
+    </div>
+</div>
+

@@ -1,0 +1,343 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .table{
+        border:1px solid #000;
+    }
+</style>
+<link href="~/Content/Fixtures.css" rel="stylesheet" />
+<div ng-init="PageLoadSelector('CH-Schedule')" ng-show="CurrPageSelector=='CH-Schedule'">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading" ng-show="RoleID == '5'">TRDO</h5>
+            <h5 class="page-heading" ng-show="RoleID == '6'">Selector</h5>
+            <h5 class="page-heading" ng-show="RoleID == '7'">Chief Selector</h5>
+            <h5 class="page-heading" ng-show="RoleID == '8'">Management</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    @*<li class="breadcrumb-item">G Kirsten</li>*@
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="row pb-5">
+        <div class="col-lg-3 col-md-4 mb-4" ng-hide="RoleID == '7'||RoleID == '8'">
+            <a href="~/Selector/ViewPlayers">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">View Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-hide="RoleID == '7'||RoleID == '8'">
+            <a href="~/Selector/EvaluatePlayers">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#profile"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Evaluate Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-hide="RoleID == '7'||RoleID == '8'">
+            <a href="~/Selector/ComparePlayers">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addnote"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Compare Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID == '5'||RoleID == '6'">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addreports"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Coach Feedback</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID == '7'||RoleID=='8'">
+            <a href="~/Selector/SelectorFeedback">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addreports"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Selector/TRDO Feedback</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="app-card mb-4 d-none">
+        <div id='calendar'></div>
+    </div>
+
+    <ul class="nav nav-pills mb-3 mt-3 justify-content-center mb-5" id="pills-tab" role="tablist" ng-show="TrdoFixturesData && (RoleID == '5'||RoleID == '6')">
+        <div class="d-flex plr-tab" name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing" type="button" role="tab" aria-controls="pills-home" aria-selected="true">ONGOING</button>
+        </li>
+        <li class="nav-item" role="presentation" ng-show="RoleID == '5'||RoleID == '6'">
+            <!-- original -->
+            <button class="nav-link" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-closed" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">CLOSED</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+
+    </ul>
+
+
+
+    <div ng-show="TrdoFixturesData">
+        <div ng-show="RoleID == '5'||RoleID == '6'">
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-ongoing" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <div class="kadai kadai-widget-theme kadai-blue-bg">
+                        <div class="kadai-container">
+                            <!--card-box-->
+                            <div class="kadai-card-box">
+
+                                <div class="match-schedule-box" ng-repeat="m in TrdoFixturesData track by $index" ng-show="!m.CloseStatus">
+
+
+                                    <div>
+                                        <a href="~/Selector/EvaluatePlayers?mid={{m.Matchid}}&cid={{m.Competitionid}}">
+                                            <div class="list-team-box">
+                                                <div class="team-score-box">
+                                                    <div>
+                                                        <div class="team-scoreboard-box">
+
+
+                                                        </div>
+                                                        <div class="team-name kadai-text-center">{{m.TeamA}}</div>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="vs-circle">VS</div>
+                                                </div>
+                                                <div class="team-score-box">
+                                                    <div>
+                                                        <div class="team-scoreboard-box">
+
+                                                        </div>
+                                                        <div class="team-name kadai-text-center">{{m.TeamB}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="kadai-md-flex kadai-text-center">
+                                        <div>
+                                            <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                            <div class="m-Stadium kadai-py-1">{{m.Ground}}</div>
+                                        </div>
+                                        <div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!---->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="pills-closed" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <div class="kadai kadai-widget-theme kadai-blue-bg">
+                        <div class="kadai-container">
+                            <!--card-box-->
+                            <div class="kadai-card-box">
+
+                                <div class="match-schedule-box" ng-repeat="m in TrdoFixturesData track by $index" ng-show="m.CloseStatus">
+                                    <div>
+                                        <a href="#">
+                                            <div class="list-team-box">
+                                                <div class="team-score-box">
+                                                    <div>
+                                                        <div class="team-scoreboard-box">
+
+
+                                                        </div>
+                                                        <div class="team-name kadai-text-center">{{m.TeamA}}</div>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="vs-circle">VS</div>
+                                                </div>
+                                                <div class="team-score-box">
+                                                    <div>
+                                                        <div class="team-scoreboard-box">
+                                                        </div>
+                                                        <div class="team-name kadai-text-center">{{m.TeamB}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="kadai-md-flex kadai-text-center">
+                                        <div>
+                                            <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                            <div class="m-Stadium kadai-py-1">{{m.Ground}}</div>
+                                        </div>
+                                        <div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!---->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <ul class="nav nav-pills mb-3 mt-3 justify-content-center mb-5" id="pills-tab" role="tablist" ng-show="(RoleID == '7'||RoleID == '8')">
+        <div class="d-flex plr-tab" name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-2" type="button" role="tab" aria-controls="pills-home" aria-selected="true">ONGOING</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-closed-2" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">CLOSED</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+
+    </ul>
+
+    <div class="tab-content mb-4" id="pills-tabContent" ng-show="(RoleID == '7'|| RoleID == '8') && UserAssignedToDetails_Admin">
+        <div class="tab-pane fade show active" id="pills-ongoing-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="overflow-auto">
+                <table class="table table-sm">
+                    <tr class="text-light table-striped table-bg-row" name="ur-btn">
+                        <th class="text-center table-style-fixture-header ">Assigned To</th>
+                        <th class="text-center table-style-fixture-header">Role</th>
+                        <th class="text-center table-style-fixture-header">Match Name</th>
+                        <th class="text-center table-style-fixture-header">Match Date</th>
+                        <th class="text-center table-style-fixture-header">Ground</th>
+                        @*<th class="text-center table-style-fixture-header">Match Time</th>*@
+                        <th class="text-center table-style-fixture-header">Competition Name </th>
+                        <th class="text-center table-style-fixture-header">Players Evaluated</th>
+                        <th class="text-center table-style-fixture-header">Matches Attended</th>
+                        <th class="text-center table-style-fixture-header">Forms Submitted</th>
+                        <th class="text-center table-style-fixture-header">Last Submitted</th>
+                        @*<th class="text-center table-style-fixture-header">Edit</th>
+        <th class="text-center table-style-fixture-header">Delete</th>*@
+                    </tr>
+
+
+                    <tr ng-repeat="m in UserAssignedToDetails_Admin" class="table-bordered" ng-show="!m.CloseStatus">
+                        <td class="text-center table-style-fixture"><a href="~/Selector/SelectorProfile?uid={{m.assignid}}">{{m.FULLNAME}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.ROLE}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchName}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchDate}}</td>
+                        <td class="text-center table-style-fixture">{{m.Ground}}</td>
+                        @*<td class="text-center table-style-fixture">{{m.MatchTime}}</td>*@
+                        <td class="text-center table-style-fixture">{{m.COMPNAME}}</td>
+                        <td class="text-center table-style-fixture">{{m.SUBMITTED_PLAYER}}</td>
+                        <td class="text-center table-style-fixture">{{m.MATCH_ATTENDED}}</td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}">{{m.FORMCOUNT}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                        @*<td class="text-center table-style-fixture" data-bs-toggle="modal" data-bs-target="#AssignUserViewModal" ng-click="editAssignedUserDetailsAdmin(m.MatchName,m.assignid,m.roleid,m.AUTOID)"><i class="fa-duotone fa-pen"></i></td>
+        <td class="text-center table-style-fixture" ng-click="DeleteUserAssignedFixture(m.AUTOID)"><i class="fa-duotone fa-trash"></i></td>*@
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="pills-closed-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="overflow-auto">
+                <table class="table table-sm">
+                    <tr class="text-light table-striped table-bg-row" name="ur-btn">
+                        <th class="text-center table-style-fixture-header ">Assigned To</th>
+                        <th class="text-center table-style-fixture-header">Role</th>
+                        <th class="text-center table-style-fixture-header">Match Name</th>
+                        <th class="text-center table-style-fixture-header">Match Date</th>
+                        <th class="text-center table-style-fixture-header">Ground</th>
+                        @*<th class="text-center table-style-fixture-header">Match Time</th>*@
+                        <th class="text-center table-style-fixture-header">Competition Name </th>
+                        <th class="text-center table-style-fixture-header">Players Evaluated</th>
+                        <th class="text-center table-style-fixture-header">Matches Attended</th>
+                        <th class="text-center table-style-fixture-header">Forms Submitted</th>
+                        <th class="text-center table-style-fixture-header">Last Submitted</th>
+                        @*<th class="text-center table-style-fixture-header">Edit</th>
+        <th class="text-center table-style-fixture-header">Delete</th>*@
+                    </tr>
+
+
+                    <tr ng-repeat="m in UserAssignedToDetails_Admin" class="table-bordered" ng-show="m.CloseStatus">
+                        <td class="text-center table-style-fixture"><a href="~/Selector/SelectorProfile?uid={{m.assignid}}">{{m.FULLNAME}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.ROLE}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchName}}</td>
+                        <td class="text-center table-style-fixture">{{m.MatchDate}}</td>
+                        <td class="text-center table-style-fixture">{{m.Ground}}</td>
+                        @*<td class="text-center table-style-fixture">{{m.MatchTime}}</td>*@
+                        <td class="text-center table-style-fixture">{{m.COMPNAME}}</td>
+                        <td class="text-center table-style-fixture">{{m.SUBMITTED_PLAYER}}</td>
+                        <td class="text-center table-style-fixture">{{m.MATCH_ATTENDED}}</td>
+                        <td class="text-center table-style-fixture"><a href="~/Admin/ViewFormsSelector?mid={{m.Matchid}}&uid={{m.assignid}}">{{m.FORMCOUNT}}</a></td>
+                        <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                        @*<td class="text-center table-style-fixture" data-bs-toggle="modal" data-bs-target="#AssignUserViewModal" ng-click="editAssignedUserDetailsAdmin(m.MatchName,m.assignid,m.roleid,m.AUTOID)"><i class="fa-duotone fa-pen"></i></td>
+        <td class="text-center table-style-fixture" ng-click="DeleteUserAssignedFixture(m.AUTOID)"><i class="fa-duotone fa-trash"></i></td>*@
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    var getCellValue = function (tr, idx) { return tr.children[idx].innerText || tr.children[idx].textContent; }
+
+    var comparer = function (idx, asc) {
+        return function (a, b) {
+            return function (v1, v2) {
+                return v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2);
+            }(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
+        }
+    };
+
+    // do the work...
+    Array.prototype.slice.call(document.querySelectorAll('th')).forEach(function (th) {
+        th.addEventListener('click', function () {
+            var table = th.parentNode
+            while (table.tagName.toUpperCase() != 'TABLE') table = table.parentNode;
+            Array.prototype.slice.call(table.querySelectorAll('tr:nth-child(n+2)'))
+                .sort(comparer(Array.prototype.slice.call(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+                .forEach(function (tr) { table.appendChild(tr) });
+        })
+    });
+</script>
+
+
+

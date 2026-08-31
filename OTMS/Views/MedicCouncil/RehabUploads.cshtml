@@ -1,0 +1,107 @@
+﻿
+@{
+    ViewBag.Title = "Rehab";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<style>
+    .parent-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card {
+        width: 700px;
+        margin: 0 auto;
+    }
+
+    @@media(max-width:701px) {
+        .card {
+            width: 100%;
+        }
+    }
+
+    .card-header {
+        background: #f0f8ff;
+        color: #0948b3;
+        font-weight: 600;
+        border: none;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .file-container {
+        display: flex;
+        gap: 10px;
+        margin-left: 5px;
+        margin-top: 10px;
+        margin-bottom: 10px
+    }
+</style>
+<div ng-controller="RehabUploadController" ng-init="pageLoad()">
+    <div class="card">
+        <h5 class="card-header font-lora h3">Rehab Upload</h5>
+        <div class="card-body">
+            <div class="parent-card">
+                <div>
+                    <div class="form-group">
+                        <label class="fw-600">Player</label>
+                        <select id="playerSelect" class="form-select js-example-basic-single mt-2">
+                            <option value="">Choose Player..</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label class="fw-600">Comments</label>
+                        <textarea class="form-control mt-2" rows="3" ng-model="playerComments"></textarea>
+                    </div>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" ng-model="notify">
+                    <label class="form-check-label" for="flexCheckDefault">
+                        Notify Player
+                    </label>
+                </div>
+                <div ng-show="showLoader">
+                    <i class="fa-sharp fa-solid fa-circle-notch fa-spin" style="color: #1a63e0;"></i>
+                </div>
+                <div onclick="document.getElementById('files').click(); angular.element(this).scope().showLoader = true;" class="file-container" ng-show="!showLoader">
+                    <i class="fa-sharp fa-solid fa-file-circle-plus" style="color: #0948b3; font-size: 20px;"></i> <p class="fw-600">{{selectedFileName}}</p>
+                    <input type="file" class="d-none" value="" id="files" onchange="angular.element(this).scope().onFileSelect(this.files)">
+                </div>
+                <div>
+                    <button class="btn btn-sm w-100" name="ur-btn" ng-click="submitRehab()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mt-5 mb-3">
+        <h4 class="font-lora">Previous Uploads</h4>
+        <table class="table table-bordered text-center" ng-show="data">
+            <tr class="table-primary">
+                <th>UID</th>
+                <th>Player</th>
+                <th>Comments</th>
+                <th>Uploaded on</th>
+                <th></th>
+            </tr>
+            <tr ng-repeat="m in data">
+                <td>{{m.UID}}</td>
+                <td>{{m.PlayerName}}</td>
+                <td>{{m.Description}}</td>
+                <td>{{m.Date}}</td>
+                @*<td ng-click="openfile(m.Files)"><i class="fa-sharp fa-solid fa-download"></i></td>*@
+                <td ng-click="getTimelineData(m.ID,m.UploadedBy,m.PlayerID)" id="Rehab-Link-{{m.ID}}" title="View Timeline"><i class="fa-solid fa-swap"></i></td>
+            </tr>
+        </table>
+    </div>
+    @Html.Partial("~/Views/MedicCouncil/PartialView/TimeLineModal.cshtml")
+</div>
+
+
+<script src="~/Scripts/main/Physio.js?v=0.1"></script>

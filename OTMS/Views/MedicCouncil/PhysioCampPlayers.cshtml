@@ -1,0 +1,72 @@
+﻿
+@{ ViewBag.Title = "Physio Module";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+<link href="~/Content/FormGenerator.css" rel="stylesheet" />
+<script src="~/Scripts/main/Physio.js"></script>
+<div ng-controller="PhysioController" ng-init="PageLoad()">
+    <div ng-show="!ShowInjury">
+        <div class="d-flex gap-4 align-items-center">
+            <div style="width:300px">
+                <select class="player-select">
+                </select>
+            </div>
+            <div>
+                <div class="input-group input-group-sm">
+                    <label class="input-group-text">Season Filter</label>
+                    <select class="form-select" ng-model="seasonSelected">
+                        <option value="{{undefined}}">All Seasons</option>
+                        <option value="{{m.Id}}" ng-repeat="m in Season">{{m.Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex-fill" style="text-align:right">
+                <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="btn-custom-grid" ng-show="PlayerSelected">
+        <div ng-repeat="m in Camp|filter:(!!seasonSelected|| undefined)&&({SeasonId:seasonSelected})">
+            <div>
+                <button class="btn btn-sm text-uppercase test-class btn-primary btn-custom" ng-click="onCampClick(m.CampId)">{{m.Camp_Name}}</button>
+            </div>
+        </div>
+    </div>
+    @*<div ng-show="!ShowInjury">
+            <div class="row">
+
+                <div class="col-lg-3">
+                    <div class="input-group input-group-sm">
+                            <label class="input-group-text"><i class="fa-duotone fa-tents fa-lg"></i></label>
+                            <select class="form-select form-select-sm" aria-label=".form-select-sm example" ng-model="selectedCamp" ng-change="getPlayers()">
+                                <option ng-repeat="m in Camp" value="{{m.ID}}">{{m.NAME}}</option>
+                            </select>
+                        </div>
+
+                </div>
+            </div>
+
+            <div ng-show="PlayerList">
+                <table class="table table-bordered text-center w-50 mt-5">
+                    <thead>
+                        <tr>
+                            <th class="playertable" scope="col">Player Name</th>
+                            <th class="playertable" scope="col">UID</th>
+                            <th class="playertable" scope="col">Evaluate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in PlayerList">
+                            <td>{{m.PlayerName}}</td>
+                            <td>{{m.Player_UID}}</td>
+                            <td><a href="~/MedicCouncil/PhysioForm?uid={{m.Player_UID}}&pn={{m.PlayerName}}&c={{CategoryName}}&camp={{selectedCamp}}"><i class="fa-solid fa-paper-plane-top"></i></a></td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>*@
+    <div ng-show="ShowInjury">
+        @Html.Partial("~/Views/MedicCouncil/PartialView/Landing_Injury.cshtml")
+    </div>
+</div>
+

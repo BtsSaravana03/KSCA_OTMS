@@ -1,0 +1,452 @@
+﻿
+@{
+    ViewBag.Title = "Player Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-controller="SelectorViewPlayers" ng-init="PageLoadViewPlayer()">
+    <div class="d-flex justify-content-end mb-4">
+        <div>
+            <div class="d-flex gap-2 justify-content-end flex-wrap">
+                <button class="btn btn-sm" name="ur-btn" onclick="tableToExcel('pills-tabContent-' + document.getElementById('CtabB').value, document.getElementById('inputGroupSelectCompidHeader').value+'-'+document.getElementById('CtabB').value)" ng-show="ViewPlayerStatsFiltered.Teams && !$parent.isMobile">EXPORT TO EXCEL</button>
+                <button class="btn btn-sm" name="ur-btn" @*ng-click="generatePDF(ctab,compid+'-'+ctab)"*@ ng-click="$parent.printPdf('pills-tabContent-'+ctab,{autoHide:false,printLayout: 'landscape',header:ctab})" ng-show="ViewPlayerStatsFiltered.Teams && !$parent.isMobile">EXPORT TO PDF</button>
+                <button class="btn btn-sm btn-primary"><a class="text-light" href="~/Selector/SelectorInterface"><i class="fa-solid fa-chevron-left fa-xl"></i></a></button>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+
+        <div class="col-lg-3">
+            <div class="input-group mb-3">
+                <label class="input-group-text">Format</label>
+                <select class="form-select" aria-label="Default select example" ng-change="onChangeFormat()" ng-model="Formatid">
+                    <option value="{{undefined}}">Select Format</option>
+                    <option value="2">T20 Match</option>
+                    <option value="3">One Day</option>
+                    <option value="7">Multi Day</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="input-group mb-3">
+                <label class="input-group-text">Gender</label>
+                <select class="form-select" aria-label="Default select example" ng-change="onChangeGender()" ng-model="Gender">
+                    <option value="{{undefined}}">Select Gender</option>
+                    <option value="1">Male</option>
+                    <option value="2">Female</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="input-group mb-3">
+                <label class="input-group-text">Season</label>
+                <select class="form-select" ng-model="seasonSelect">
+                    <option value="{{undefined}}">All Season</option>
+                    <option ng-repeat="m in $parent.Seasons" value="{{m.Id}}">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="input-group mb-3">
+                <label class="input-group-text" for="inputGroupSelect01">Tournament Name</label>
+                <select class="form-select" aria-label="Default select example" id="inputGroupSelectCompidHeader" ng-change="changecompetition()" ng-model="compid">
+                    <option value="{{m.CompId}}" ng-repeat="m in CompetitionNames_Trdo|filter:{Matchtypeid: Formatid,Gender:Gender,Season:seasonSelect}">{{m.Name}}</option>
+
+                </select>
+            </div>
+        </div>
+
+
+    </div>
+    <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+        <div class="d-flex plr-tab"name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true" ng-click="ctab='Teams'">BATTING</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ng-click="ctab='Bowling'">BOWLING</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="ctab='Fielding'">WK</button>
+            <!-- added for not to click on feilding -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button>*@
+        </li>
+    </ul>
+
+    <div class="row mt-4 mb-4" ng-show="ViewPlayerStats">
+        <div class="col-lg-3 col-md-6 col-sm-6 mt-4">
+            <select ng-model="selectOptionPlayer" ng-change="selectOptionPlayerChange(selectOptionPlayer,true)" style="height:40px;width:250px" class="form-select">
+                <option value="1">Graded Players</option>
+                <option value="2">Evaluated Players</option>
+                <option value="3">All Players</option>
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 mt-4" ng-show="ctab=='Teams'">
+            <select ng-model="BattingFilter" ng-change="BattingFilterChange(BattingFilter,true)"  style="height:40px;width:250px" class="form-select">
+                <option value="None">Choose Position</option>
+                <option value="Opener">Opener</option>
+                <option value="Top Order">Top Order</option>
+                <option value="Middle Order">Middle Order</option>
+                <option value="Lower Order">Lower Order</option>
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 mt-4" ng-show="ctab=='Bowling'">
+            <select ng-model="BowlingFilter" ng-change="BowlingFilterChange(BowlingFilter,true)" style="height:40px;width:250px" class="form-select">
+                <option value="None">Choose Bowl Type</option>
+                <option value="LAP,RAP">Fast Bowler</option>
+                <option value="RAOS">OS</option>
+                <option value="RALB">LS</option>
+                <option value="SLAO">LAO</option>
+                <option value="LAC">LCH</option>
+            </select>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-6 mt-4">
+            <select ng-model="AgeCategoryFilter" ng-change="AgeCategoryFilterChange(AgeCategoryFilter)" style="height:40px;width:250px" class="form-select">
+                <option value="None">Choose Age Category</option>
+                <option value="U-16">U-16</option>
+                <option value="U-19">U-19</option>
+                <option value="U-23">U-23</option>
+                <option value="Senior">Senior</option>
+            </select>
+        </div>
+        <div class="col-lg-3" ng-show="ctab=='Fielding'"></div>
+        <div class="col-lg-2 col-md-3 col-sm-12 mt-4">
+            <div class="text-primary" style="margin-left:10px;margin-top:10px" ng-show="ctab=='Teams'">
+                <h6>Players-Count: <strong>{{ViewPlayerStatsFiltered.Teams.length}}</strong></h6>
+            </div>
+            <div class="text-primary" style="margin-left:10px;margin-top:10px" ng-show="ctab=='Bowling'">
+                <h6>Players-Count: <strong>{{ViewPlayerStatsFiltered.Bowling.length}}</strong></h6>
+            </div>
+            <div class="text-primary" style="margin-left:10px;margin-top:10px" ng-show="ctab=='Fielding'">
+                <h6>Players-Count: <strong>{{ViewPlayerStatsFiltered.Fielding.length}}</strong></h6>
+            </div>
+        </div>
+
+
+
+
+    </div>
+    <div class="row">
+        <div class="col-lg-4"></div>
+        <div class="d-flex col-lg-4 col-md-12 col-sm-12 justify-content-between mt-4" ng-show="filter">
+            <div>
+                <label class="container-inp mt-2 mb-4">
+                    <div class="d-flex">
+                        <div>
+                            <input class="" type="checkbox" id="A+" ng-change="selectOptionPlayerChange()" ng-model="A1">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>A+</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+            <div>
+                <label class="container-inp mt-2 mb-4">
+                    <div class="d-flex">
+                        <div>
+                            <input value="" type="checkbox" id="A" ng-change="selectOptionPlayerChange()" ng-model="A">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>A</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+            <div>
+                <label class="container-inp mt-2 mb-4">
+                    <div class="d-flex">
+                        <div>
+                            <input value="" type="checkbox" id="B+" ng-change="selectOptionPlayerChange()" ng-model="B1">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>B+</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+            <div>
+                <label class="container-inp mt-2 mb-4">
+                    <div class="d-flex">
+                        <div>
+                            <input value="" type="checkbox" id="B" ng-change="selectOptionPlayerChange()" ng-model="B">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>B</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+
+            <div class="d-none">
+                <label class="container-inp mt-2 mb-4 ">
+                    <div class="d-flex">
+                        <div>
+                            <input value="" type="checkbox" id="C+" ng-change="selectOptionPlayerChange()" ng-model="C1">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>C+</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+            <div class="d-none">
+                <label class="container-inp mt-2 mb-4">
+                    <div class="d-flex">
+                        <div>
+                            <input value="C" type="checkbox" id="C" ng-change="selectOptionPlayerChange()" ng-model="C">
+                            <div class="checkmark"></div>
+                        </div>
+                        <div class="text-primary fw-600" style="margin-left:10px;margin-top:6px">
+                            <label>C</label>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+        </div>
+        <div class="col-lg-4"></div>
+    </div>
+    <div class="tab-content">
+
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div style="overflow:auto" ng-show="ViewPlayerStats">
+                <table class="table" id="pills-tabContent-Teams">
+                    <thead>
+                        @*<tr><th colspan="20">{{compid}}-{{ctab}}</th></tr>*@
+                        <tr>
+
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Player Name" ng-click="orderByField='Player'; reverseSort = !reverseSort">Player</th>
+
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Matches" ng-click="orderByField='Match'; reverseSort = !reverseSort">Mts</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Innings" ng-click="orderByField='Innings'; reverseSort = !reverseSort">Inn</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Runs" ng-click="orderByField='Runs'; reverseSort = !reverseSort">Runs</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Balls" ng-click="orderByField='Balls'; reverseSort = !reverseSort">Balls</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Average" ng-click="orderByField='Average'; reverseSort = !reverseSort">Avg</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Strike Rate" ng-click="orderByField='StrikeRate'; reverseSort = !reverseSort">SR</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Not Out" ng-click="orderByField='NotOut'; reverseSort = !reverseSort">NO</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="High Score" ng-click="orderByField='HighScore'; reverseSort = !reverseSort">HS</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="50s" ng-click="orderByField='_50s'; reverseSort = !reverseSort">50s</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="100s" ng-click="orderByField='_100s'; reverseSort = !reverseSort">100s</th>
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="Ducks">Ducks</th>*@
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Fours" ng-click="orderByField='_4s'; reverseSort = !reverseSort">4s</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Sixes" ng-click="orderByField='_6s'; reverseSort = !reverseSort">6s</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Boundary" ng-click="orderByField='Boundaries'; reverseSort = !reverseSort">Bdry</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Balls Per Dismissal" ng-click="orderByField='BallsPerDismissal'; reverseSort = !reverseSort">BPD</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Balls Per Boundary" ng-click="orderByField='BallsPerBoundary'; reverseSort = !reverseSort">BPB</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Balls Per Sixes" ng-click="orderByField='BallsPerSixes'; reverseSort = !reverseSort">BPS</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Boundary percentage" ng-click="orderByField='BoundaryPer'; reverseSort = !reverseSort">Bdry%</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Fours and Sixes Percentage" ng-click="orderByField='FourSixPer'; reverseSort = !reverseSort">4&6%</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Form Count" ng-click="orderByField='Forms'; reverseSort = !reverseSort">Forms</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Grade" ng-click="orderByField='GRADE_NO'; reverseSort = !reverseSort">Grade</th>
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="UID">UID</th>*@
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="Coach Rating">Coach Rating</th>*@
+                            <th ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" class="playertable ignore ignore-cell" scope="col" data-toggle="tooltip" title="Add to List">Add</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in ViewPlayerStatsFiltered.Teams|orderBy:orderByField:reverseSort">
+
+                            <td ng-show="view=='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}&view=mobile">{{m.Player}}</a></td>
+                            <td ng-show="view!='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}">{{m.Player}}</a></td>
+                            <td>{{m.Match}}</td>
+                            <td>{{m.Innings}}</td>
+                            <td>{{m.Runs}}</td>
+                            <td>{{m.Balls}}</td>
+                            <td>{{m.Average}}</td>
+                            <td>{{m.StrikeRate}}</td>
+                            <td>{{m.NotOut}}</td>
+                            <td>{{m.HighScore}}</td>
+                            <td>{{m._50s}}</td>
+                            <td>{{m._100s}}</td>
+
+                            @*<td>{{m.Ducks}}</td>*@
+                            <td class="ignore">{{m._4s}}</td>
+                            <td class="ignore">{{m._6s}}</td>
+                            <td class="ignore">{{m.Boundaries}}</td>
+                            <td class="ignore">{{m.BallsPerDismissal}}</td>
+                            <td class="ignore">{{m.BallsPerBoundary}}</td>
+                            <td class="ignore">{{m.BallsPerSixes}}</td>
+                            <td class="ignore">{{m.BoundaryPer}}</td>
+                            <td class="ignore">{{m.FourSixPer}}</td>
+                            <td>{{m.Forms}}</td>
+                            <td>{{m.GRADE}}</td>
+                            @*<td>{{m.UID}}</td>*@
+                            @*<td><img style="width: 110px;" src="~/Content/images/star{{m.CoachRating}}.png" /></td>*@
+                            <td ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" data-bs-toggle="modal" data-bs-target="#AddListEditModal" class="text-center ignore ignore-cell" ng-click="AddPlayersToList_ModelSelector(m.PlayerID,m.Player)"><i style="cursor:pointer" class="fa-regular fa-circle-plus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+            <div style="overflow:auto" ng-show="ViewbowlerStats">
+                <table class="table" id="pills-tabContent-Bowling">
+                    <thead>
+                        <tr>
+
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Player Name" ng-click="orderByField='Bowler'; reverseSort = !reverseSort">Player</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Matches" ng-click="orderByField='Mts'; reverseSort = !reverseSort">Mts</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Innings" ng-click="orderByField='Inns'; reverseSort = !reverseSort">Inn</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Overs" ng-click="orderByField='Overs'; reverseSort = !reverseSort">Overs</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Balls" ng-click="orderByField='Runs'; reverseSort = !reverseSort">Runs</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Wickets" ng-click="orderByField='Wkts'; reverseSort = !reverseSort">Wkts</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Extras" ng-click="orderByField='Extras'; reverseSort = !reverseSort">Extras</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Wides" ng-click="orderByField='Wides'; reverseSort = !reverseSort">Wides</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Maiden" ng-click="orderByField='Maiden'; reverseSort = !reverseSort">Maiden</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="4 wickets" ng-click="orderByField='_4w'; reverseSort = !reverseSort">4w</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="5 wickets" ng-click="orderByField='_5w'; reverseSort = !reverseSort">5w</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="100s" ng-click="orderByField='BBI'; reverseSort = !reverseSort">BBI</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Average" ng-click="orderByField='Avg'; reverseSort = !reverseSort">Avg</th>
+                            <th class="playertable ignore" scope="col" data-toggle="tooltip" title="Econonmy" ng-click="orderByField='Econ'; reverseSort = !reverseSort">Econ</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="StrikeRate" ng-click="orderByField='SR'; reverseSort = !reverseSort">SR</th>
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="UID">UID</th>*@
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="Coach Rating">Coach Rating</th>*@
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Form Count" ng-click="orderByField='Forms'; reverseSort = !reverseSort">Forms</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Grade" ng-click="orderByField='GRADE_NO'; reverseSort = !reverseSort">Grade</th>
+                            <th ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" class="playertable ignore ignore-cell" scope="col" data-toggle="tooltip" title="Add to List">Add</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in ViewPlayerStatsFiltered.Bowling|orderBy:orderByField:reverseSort">
+
+                            <td ng-show="view!='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}">{{m.Bowler}}</a></td>
+                            <td ng-show="view=='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}&view=mobile">{{m.Bowler}}</a></td>
+                            <td>{{m.Mts}}</td>
+                            <td>{{m.Inns}}</td>
+                            <td>{{m.Overs}}</td>
+                            <td>{{m.Runs}}</td>
+                            <td>{{m.Wkts}}</td>
+                            <td>{{m.Extras}}</td>
+                            <td class="ignore">{{m.Wides}}</td>
+                            <td>{{m.Maiden}}</td>
+                            <td class="ignore">{{m._4w}}</td>
+                            <td>{{m._5w}}</td>
+                            <td>{{m.BBI}}</td>
+                            <td>{{m.Avg}}</td>
+                            <td class="ignore">{{m.Econ}}</td>
+                            <td>{{m.SR}}</td>
+                            <td>{{m.Forms}}</td>
+                            <td>{{m.GRADE}}</td>
+                            @*<td>{{m.UID}}</td>*@
+                            @*<td><img style="width: 110px;" src="~/Content/images/star{{m.CoachRating}}.png" /></td>*@
+                            <td ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" data-bs-toggle="modal" data-bs-target="#AddListEditModal" class="text-center ignore ignore-cell" ng-click="AddPlayersToList_ModelSelector(m.BowlerID,m.Bowler)"><i style="cursor:pointer" class="fa-regular fa-circle-plus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
+            <div style="overflow:auto" ng-show="ViewfielderStats">
+                <table class="table" id="pills-tabContent-Fielding">
+                    <thead>
+                        <tr>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Player Name" ng-click="orderByField='Player'; reverseSort = !reverseSort">Player</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Matches" ng-click="orderByField='Mts'; reverseSort = !reverseSort">Matches</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Innings" ng-click="orderByField='Innings'; reverseSort = !reverseSort">Inn</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Runs" ng-click="orderByField='Runs'; reverseSort = !reverseSort">Runs</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Balls" ng-click="orderByField='Balls'; reverseSort = !reverseSort">Balls</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Average" ng-click="orderByField='Average'; reverseSort = !reverseSort">Avg</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Strike Rate" ng-click="orderByField='StrikeRate'; reverseSort = !reverseSort">SR</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Not Out" ng-click="orderByField='NotOut'; reverseSort = !reverseSort">NO</th>
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="High Score" ng-click="orderByField='HighScore'; reverseSort = !reverseSort">HS</th>
+                                <th class="playertable" scope="col" data-toggle="tooltip" title="50s" ng-click="orderByField='_50s'; reverseSort = !reverseSort">50s</th>
+                                <th class="playertable" scope="col" data-toggle="tooltip" title="100s" ng-click="orderByField='_100s'; reverseSort = !reverseSort">100s</th>*@
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Catch" ng-click="orderByField='Catch'; reverseSort = !reverseSort">Catch</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Stumping" ng-click="orderByField='Stumping'; reverseSort = !reverseSort">Stumping</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Stumping" ng-click="orderByField='Rating'; reverseSort = !reverseSort">Rating</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Form Count" ng-click="orderByField='Forms'; reverseSort = !reverseSort">Forms</th>
+                            <th class="playertable" scope="col" data-toggle="tooltip" title="Grade" ng-click="orderByField='GRADE_NO'; reverseSort = !reverseSort">Grade</th>
+
+                            @*<th class="playertable" scope="col" data-toggle="tooltip" title="Coach Rating">Coach Rating</th>*@
+                            <th ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" class="playertable ignore-cell" scope="col" data-toggle="tooltip" title="Add to List">Add</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in ViewPlayerStatsFiltered.Fielding|orderBy:orderByField:reverseSort">
+
+                            <td ng-show="view!='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}">{{m.Player}}</a></td>
+                            <td ng-show="view=='mobile'"><a href="~/Selector/PlayerProfile?pid={{m.UID}}&view=mobile">{{m.Player}}</a></td>
+                            <td>{{m.Mts}}</td>
+                            <td>{{m.Innings}}</td>
+                            <td>{{m.Runs}}</td>
+                            <td>{{m.Balls}}</td>
+                            <td>{{m.Average}}</td>
+                            <td>{{m.StrikeRate}}</td>
+                            <td>{{m.NotOut}}</td>
+                            @*<td>{{m.HighScore}}</td>
+                                <td>{{m._50s}}</td>
+                                <td>{{m._100s}}</td>*@
+                            <td>{{m.Catch}}</td>
+                            <td>{{m.Stumping}}</td>
+                            <td>{{m.Rating}}</td>
+                            <td>{{m.Forms}}</td>
+                            <td>{{m.GRADE}}</td>
+
+                            @*<td><img style="width: 110px;" src="~/Content/images/star{{m.CoachRating}}.png" /></td>*@
+                            <td ng-show="$parent.RoleID == '5'||$parent.RoleID == '6'||$parent.RoleID == '7'" class="text-center ignore-cell" data-bs-toggle="modal" data-bs-target="#AddListEditModal" ng-click="AddPlayersToList_ModelSelector(m.Playerid,m.Player)"><i style="cursor:pointer" class="fa-regular fa-circle-plus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <div class="d-none">
+        <input type="text" id="CtabB" name="name" value="{{ctab}}" />
+    </div>
+
+    <div class="modal fade" id="AddListEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Add To Selection</h5>
+                    <button type="button" class="btn-close" id="AddListEdit_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form autocomplete="off">
+                        <div class="input-group input-group-sm mb-3">
+                            <label class="input-group-text" for="inputGroupSelect01">Player Name</label>
+                            <input type="text" class="form-control" name="name" disabled ng-model="SuperSelectorPlayerName" />
+                        </div>
+                        <div class="input-group input-group-sm mb-3">
+                            <label class="input-group-text" for="inputGroupSelect01">Selection Name</label>
+                            <select class="form-select" aria-label="Default select example" id="SelectionNameDD_Value" ng-model="SelectionNameDD_Value">
+                                <option value="{{m.SelectionName}}" ng-repeat="m in SelectionNameDD_SuperSelector">{{m.SelectionName}}</option>
+
+                            </select>
+                        </div>
+                        <div class="input-group input-group-sm mb-3">
+                            <label class="input-group-text" for="inputGroupSelect01">Create New Selection</label>
+                            <input type="text" class="form-control" name="name" value="" ng-model="CreateNewSelectionSuperselector_Value" ng-change="onKeyupSelection()" />
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="AddPlayersToList()">Add To List</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/Scripts/TableToHTML.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.0.10/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/table-to-json@1.0.0/lib/jquery.tabletojson.min.js"></script>
+<script src="~/Scripts/main/Selector.js"></script>

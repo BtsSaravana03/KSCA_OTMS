@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div ng-controller="inactiveUsersController" ng-init="pageLoad()">
+    <h6 class="text-dark mb-3"><span class="text-danger">NOTE: </span>The users whose last login date is older than sixty days or whose last login is not found are listed below.</h6>
+    <div class="overflow-auto">
+        <table class="table table-bordered">
+            <thead class="table-primary">
+                <tr>
+                    <th>Username</th>
+                    <th>Fullname</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <th>Last Login</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in data">
+                    <td>{{m.USERNAME}}</td>
+                    <td>{{m.FULLNAME}}</td>
+                    <td>{{m.RoleName}}</td>
+                    <td>{{m.EMAIL}}</td>
+                    <td>{{m.LastLoginDate}}</td>
+                </tr>
+            </tbody>
+            
+        </table>
+
+    </div>
+</div>
+<script src="~/Scripts/main/Admin.js"></script>

@@ -1,0 +1,312 @@
+﻿
+@{
+    ViewBag.Title = "UploadVideo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Progress.css" rel="stylesheet" />
+<div ng-controller="VideoAnalystController" ng-init="PageLoadCampdetails('VA-VIDEOUPLOAD')">
+    <div class="modal-header">
+        <h4 class="text-primary w-100 fw-600"> Video Upload </h4>
+    </div>
+    <br />
+
+    <div class="row">
+        <div class="mb-3 col-lg-3 col-md-6 col-sm-12">
+            <div class="form-group">
+                <label class="fw-600">Player</label>
+                <select id="mySelect" class="form-select js-example-basic-single">
+                    <option value="">Choose Player..</option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3 col-lg-3 col-md-6 col-sm-12">
+            <div class="form-group">
+                <label class="fw-600">Camp</label>
+                <select class="form-select form-select-sm" ng-model="campselect" ng-change="onCampNameChange()">
+                    <option value="{{m.CampId}}" ng-repeat="m in CampName">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3 col-lg-3 col-md-6 col-sm-12">
+            <div class="form-group">
+                <label class="fw-600">Session</label>
+                <select class="form-select form-select-sm" ng-model="Sessionselect" ng-change="onSessionNameChange()">
+                    <option value="{{m.SessionID}}" ng-repeat="m in SessionName">{{m.Session_Name}}</option>
+                </select>
+            </div>
+
+        </div>
+        <div class="mb-3 col-lg-3 col-md-6 col-sm-12 ">
+            <div class="form-group">
+                <label class="fw-600">Category</label>
+                <select class="form-select form-select-sm" ng-model="Category" ng-change="onPlayerChange()">
+                    <option value="Batting">Batting</option>
+                    <option value="Bowling">Bowling</option>
+                    <option value="WicketKeeper">WicketKeeper</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="margin-top-25" ng-show="PlayerSelected">
+        <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab" name="ur-btn"> 
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-net-session" type="button" role="tab" aria-controls="pills-home" aria-selected="true" ng-click="VidCategory_Change('NET SESSION')">NET SESSION</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-match-video" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ng-click="VidCategory_Change('MATCH VIDEO')">MATCH VIDEO</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-analysed-video" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="VidCategory_Change('ANALYSED VIDEO')">ANALYSED VIDEO</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-analysed-video" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="VidCategory_Change('WRC SESSION')">WRC SESSION</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-other" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="VidCategory_Change('OTHER')">OTHER VIDEO</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-book" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="VidCategory_Change('BOOKMARK')">BOOKMARKS</button>
+            </li>
+        </ul>
+
+        <div class="tab-content text-end" id="pills-tabContent">
+            <button data-bs-toggle="modal" data-bs-target="#VideoModal" class="btn btn-sm btn-primary" ng-hide="VidCategory=='BOOKMARK'" ng-show="campselect && Sessionselect && Category">ADD VIDEO <i class="fa-solid fa-plus"></i></button>
+            <div class="tab-pane fade show active" id="pills-net-session" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0" ng-show="VidCategory=='NET SESSION'">
+
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered">
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%;position:relative">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                            <div style="position: absolute; right: 15px; bottom: -15px" ng-click="deleteUploadedVideo(m.Videoid)">
+                                <i class="fa-solid fa-trash fa-lg text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-match-video" role="tabpanel" aria-labelledby="pills-match-video" tabindex="0" ng-show="VidCategory=='MATCH VIDEO'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered" @*ng-show="m.VideoCategory=='MATCH VIDEO'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                            <div style="position: absolute; right: 15px; bottom: -15px" ng-click="deleteUploadedVideo(m.Videoid)">
+                                <i class="fa-solid fa-trash fa-lg text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-analysed-video" role="tabpanel" aria-labelledby="pills-analysed-video" tabindex="0" ng-show="VidCategory=='ANALYSED VIDEO'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered" @*ng-show="m.VideoCategory=='ANALYSED VIDEO'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                            <div style="position: absolute; right: 15px; bottom: -15px" ng-click="deleteUploadedVideo(m.Videoid)">
+                                <i class="fa-solid fa-trash fa-lg text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-analysed-video" role="tabpanel" aria-labelledby="pills-analysed-video" tabindex="0" ng-show="VidCategory=='WRC SESSION'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered" @*ng-show="m.VideoCategory=='ANALYSED VIDEO'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                            <div style="position: absolute; right: 15px; bottom: -15px" ng-click="deleteUploadedVideo(m.Videoid)">
+                                <i class="fa-solid fa-trash fa-lg text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-other" role="tabpanel" aria-labelledby="pills-other" tabindex="0" ng-show="VidCategory=='OTHER'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered" @*ng-show="m.VideoCategory=='OTHER'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                            <div style="position: absolute; right: 15px; bottom: -15px" ng-click="deleteUploadedVideo(m.Videoid)">
+                                <i class="fa-solid fa-trash fa-lg text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-bookmark" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0" ng-show="VidCategory=='BOOKMARK'">
+                <div ng-repeat="n in BookmarkVideos|unique: 'BMColour'">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <i class="fa fa-star myicon" style="color:{{n.BMColour}}" data-placement="top"></i>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="getColor(n.BMColour)">Share To Coach <i class="fa-solid fa-share"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="grid-container cursor-pointer">
+                        <div class="pt-2 grid-item-index" ng-repeat="m in BookmarkVideos" ng-show="n.BMColour==m.BMColour">
+                            <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,m.BMColour,m.trim)" style="height: 100%;position:relative">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis;text-align:left">
+                                        {{m.DisplayName}}
+                                    </div>
+                                </div>
+                                <div style="position: absolute;top: 0;right: 7px;color:#fff;z-index:1000" ng-click="removeBookmark(m.Videoid,m.BMColour)"><i class="fa-solid fa-x"></i></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="VideoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button type="button" class="btn-close" id="EditModal_close" data-bs-dismiss="modal" aria-label="Close" ng-click="DisplayName=''"></button>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-4 input-group input-group-sm">
+                            <input type="file" class="form-control" id="videofile" ng-model="video1select" multiple accept="video/mp4" />
+                        </div>
+                        <div class="mb-4">
+                            <div class="input-group input-group-sm">
+                                <label class="input-group-text">View</label>
+                                <select class="form-select js-example-basic-single " ng-model="Viewselect">
+                                    <option value="1">Top</option>
+                                    <option value="2">Front</option>
+                                    <option value="3">Back</option>
+                                    <option value="4">Side</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4 input-group input-group-sm">
+                            <label class="input-group-text">Video Name</label>
+                            <input type="text" name="name" value="" class="form-control" ng-model="DisplayName" />
+                        </div>
+                    </form>
+                    <div class="loader mt-5" ng-class="!loaderState ? 'hidden' : ''">
+                        <div class="progressa">
+                            <div class="progressab" style="background-color: rgb(178, 222, 75); text-align: center; color: #fff;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="savevideo()">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Share User</h5>
+                    <button type="button" class="btn-close" id="sharePopup" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text" for="inputGroupSelect01">User</label>
+                        <select class="form-select" id="user_coach" ng-model="Select_User">
+                            <option value="{{u.USERID}}" class="text-uppercase" ng-repeat="u in Assignusers">{{u.USERNAME}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="ShareToCoach(Select_User)">Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--modal Popup-->
+    <div class="modal fade" id="videoModalnew" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" ng-click="CloseVideonew()" style="background-color: #eb631b"> </button>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12 pr-1">
+                            <div class="modal-title  videotitle" style="">
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:5px;">Batsman: {{PlayingVideolist[VideoPlayingIndex].UID}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:30px;">Bowler: {{PlayingVideolist[VideoPlayingIndex].BowlerName}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:30px;">Innings: {{PlayingVideolist[VideoPlayingIndex].InningsID}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:right;padding-right:5px;">Runs: {{PlayingVideolist[VideoPlayingIndex].Runs}}</div>
+                            </div>
+                            <div class="mb-0 p-0 mission-statement">
+
+                                <video id="VideoPlayernew" style="width:100%" src="" type="video/mp4" poster="~/Content/images/PalayerBackground.png" onpause="Pause()" onload="OnLoad()" onplay="Play()" uploadfile class="video-fluid z-depth-1" controls autoplay onended="angular.element(this).scope().clickNextVideonew()"></video>
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 pl-0" style="padding-right: 13px;">
+                            <div class="table-responsive " style="height: 505px; overflow-x: auto;">
+                                <table class="table  table-hover videoTable">
+                                    <thead>
+                                        <tr class="HeaderFont">
+                                            <th scope="col">VIDEO NAME</th>
+                                            @*<th scope="col" class="tcenter">Overs</th>
+                                                <th scope="col" class="tcenter">Runs</th>*@
+                                        </tr>
+                                    </thead>
+
+                                    <tbody ng-repeat="m in PlayingVideolist | orderBy : 'MatchDate' | limitTo:50 : (VideoPlayingIndex <10?0:VideoPlayingIndex-10)  ">
+                                        <tr class="" ng-class="{'currentvideo': CurrentVideoPlay.Videoid==m.Videoid}" ng-click="VideoPlayIndexnew(m.Videoid)">
+                                            <td scope="row" class="">{{m.DisplayName}}</td>
+                                            @*<td class="tcenter ">{{m.Overs}}</td>
+                                                <td class="tcenter" ng-show="m.Dismissal != 1">{{m.Runs}}</td>
+                                                <td class="tcenter" ng-show="m.Dismissal == 1">W</td>*@
+
+                                        </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-4 bookmark_star" ng-show="VidCategory != 'BOOKMARK'">
+                        <div class="row" style="padding-top: 0px;">
+                            <a href="#" class="col-sm-1" ng-click="BookMarkUpdate(m.ColorCode.trim())" ng-repeat="m in Bookmarkcolorlist">
+                                <i class="fa fa-star myicon" ng-class="{'myicon2':CurrentVideoPlay.WebCode.trim()==m.ColorCode.trim()}" style="color:{{m.ColorCode}}" data-toggle="tooltip" title="{{m.Legend}}" data-placement="top"></i>
+                                @*<i class="fa fa-star myicon" ng-class="{'myicon2':CurrentVideoPlay.WebCode.includes(m.ColorCode.trim())}" style="color:{{m.ColorCode}}" data-toggle="tooltip" title="{{m.Legend}}" data-placement="top"></i>*@
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+<script src="~/Scripts/main/VideoAnalyst.js?v=0.1"></script>

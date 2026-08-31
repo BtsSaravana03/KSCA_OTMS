@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="PageLoadForms()" ng-show="SuccessPage_TRDO==false">
+    <div class="mb-4">
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item"><a href="~/Selector/EvaluatePlayers" style="font-size:17px">Home</a></li>
+                <li class="breadcrumb-item"><a href="~/Selector/categoryWisePlayer?Category={{CategoryForHeader}}" style="font-size:17px">Players Selection</a></li>
+                <li class="breadcrumb-item" style="font-size:17px">{{CategoryForHeader}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="dropdown">
+        <button style="min-width:fit-content;max-width:300px" class="btn btn-secondary dropdown-toggle mb-4" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            {{FormNameDD}}
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li ng-repeat="m in FormsById_TRDO" class="dropdown-item">
+                <a class="app-submenu" ng-click="RenderForm(m.NAME,m.FORMDATA,m.AUTOID)">
+                    <span class="menu-bullet">
+                        <span class="bullet-dot"></span>
+                    </span>
+                    <span>{{m.NAME}}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="input-group mb-4 mt-3" ng-show="FormNameCoach.length>0">
+                <span class="input-group-text" id="basic-addon1">KSCA UID</span>
+                <input type="text" class="form-control form-control-sm text-uppercase" placeholder="KSCA UID" autocomplete="off" aria-label="Username" aria-describedby="basic-addon1" ng-model="KSCAIdForPlayer_Selector">
+            </div>
+        </div>
+       
+    </div>
+   
+    <div id="form-render"></div>
+    <hr />
+    <button class="btn btn-primary" ng-click="UploadData('Save')">Save</button>
+    <button class="btn btn-danger" ng-show="FormNameCoach.length>0" ng-click="UploadData('Submit')">Submit</button>
+</div>
+<div ng-show="SuccessPage_TRDO==true" class="text-center">
+    <i ng-click="SuccessPage_TRDO=false" style="margin-left:90%" class="fa-sharp fa-solid fa-xmark fa-lg"></i>
+    <h4 class="text-success text-center pt-5 mb-4">FORM {{FormType_Trdo}} SUCCESSFULLY. {{Extended_Message}}</h4>
+    @*<button class="btn btn-sm btn-primary" ng-show="RoleID=='5'" ng-click="SetShowStatus()">Save</button>*@
+    <button class="btn btn-sm btn-primary"><a href="~/Selector/SelectorInterface" class="text-light">Go To Dashboard</a></button>
+    @*<button class="btn btn-sm btn-primary"><a href="~/Selector/CategoryWisePlayer?Category={{CategoryForHeader}}" class="text-light">Fill Another Form</a></button>*@
+    <button class="btn btn-sm btn-primary"><a href="~/Selector/EvaluatePlayers?mid={{matchid_Trdo}}&cid={{TourneyID}}" class="text-light">View Filled Forms</a></button>
+
+</div>
+

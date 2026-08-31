@@ -1,0 +1,450 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .list-style {
+        list-style: none;
+        padding-left: 10px;
+        margin: 0;
+    }
+
+        .list-style li {
+            display: inline;
+            padding-right: 10px;
+        }
+    /*@@media (min-width: 576px) {
+        .modal-dialog {
+            max-width: 1000px;
+        }
+    }
+
+    .modal {
+        z-index: 10001;
+    }
+
+    .modal-backdrop {
+        z-index: 10000;
+    }*/
+</style>
+<div ng-init="PageLoadBuilder('A-TestBuilder')">
+    <div class="d-flex flex-row-reverse">
+        <button class="btn btn-sm" name="ur-btn" data-bs-toggle="modal" data-bs-target="#createNewTestModal">Create New Test</button>
+    </div>
+
+
+    <h5 class="text-primary fw-600 mt-5 mb-4">PREVIOUSLY CREATED TESTS</h5>
+    <div class="overflow-auto">
+        <div ng-show="TestEntry.length==0" class="mt-5 text-center">
+            <h6>No Records To Show</h6>
+        </div>
+
+        <table class="table table-lg table-hover table-border" ng-show="TestEntry.length>0">
+            <thead>
+                <tr class="table-primary">
+                    <th>Test Name</th>
+                    @*<th>Created By</th>*@
+                    @*<th>Assigned</th>*@
+                    <th>Parameters</th>
+                    @*<th>Derivative</th>
+                    <th>Formula</th>*@
+                    <th>Edit</th>
+                    <th>Add</th>
+                    <th>Copy</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in TestEntry">
+                    <td>{{m.Formname}}</td>
+                    @*<td>{{m.USERNAME}}</td>*@
+                    @*<td>{{m.ROLE_NAME}}</td>*@
+                    <td>{{m.Parameters.replaceAll(',','-')}}</td>
+                    @*<td>{{m.DerivativeColumns.replaceAll(',','-')}}</td>
+                    <td>{{m.Formula}}</td>*@
+                    <td ng-click="EditTest(m)" data-bs-toggle="modal" data-bs-target="#UserEditModal"><i class="fa-solid fa-pen-to-square"></i></td>
+                    <td ng-click="AddTrials(m)" data-bs-toggle="modal" data-bs-target="#UserAddModal"><i class="fa-solid fa-circle-plus"></i></td>
+                    <td ng-click="CopyTest(m)"><i class="fa-sharp fa-solid fa-copy"></i></td>
+                    <td ng-click="deleteTest(m)"><i class="fa-sharp fa-solid fa-trash"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade custom-modal" id="UserAddModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary fw-600" id="ModalLabel">{{modalItem.Formname}}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="modalClose"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="input-group">
+                                <label class="input-group-text">Parameters</label>
+                                <select class="form-select" aria-label="Default select example" ng-model="ParamsSelectedModal" name="ParamModal" ng-change="getGroups()">
+                                    <option value="{{m}}" ng-disabled="$index==0" ng-repeat="m in ParamsList">{{m}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" ng-hide="GroupList.length==0">
+                            <div class="input-group">
+                                <label class="input-group-text">Group</label>
+                                <select class="form-select" aria-label="Default select example" ng-model="GroupSelectedModal" ng-change="bindDataTestModal()">
+                                    <option value="{{m}}" ng-repeat="m in GroupList">{{m}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-lg-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="TrialIncluded" ng-model="TrialIncluded" ng-true-value="true" ng-false-value="false" ng-change="ActionModal='';LapIncluded=false" ng-disabled="LapIncluded">
+                                <label class="form-check-label" for="TrialIncluded">
+                                    Trials Included
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="CheckboxIncluded" ng-model="CheckboxIncluded" ng-true-value="true" ng-false-value="false">
+                                <label class="form-check-label" for="CheckboxIncluded">
+                                    Checkbox Included
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="LapIncluded" ng-model="LapIncluded" ng-true-value="true" ng-false-value="false" ng-change="ActionModal='';TrialIncluded=false" ng-disabled="TrialIncluded">
+                                <label class="form-check-label" for="LapIncluded">
+                                    Lap Included
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="DisableColumn" ng-model="DisableColumn" ng-true-value="true" ng-false-value="false">
+                                <label class="form-check-label" for="DisableColumn">
+                                    Disable Column
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-9 mt-5" ng-show="TrialIncluded||LapIncluded">
+                            <div class="d-flex">
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="Action" id="MIN" value="MIN" ng-model="ActionModal">
+                                    <label class="form-check-label" for="Min">
+                                        MIN
+                                    </label>
+                                </div>
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="Action" id="MAX" value="MAX" ng-model="ActionModal">
+                                    <label class="form-check-label" for="MAX">
+                                        MAX
+                                    </label>
+                                </div>
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="Action" id="AVG" value="AVG" ng-model="ActionModal">
+                                    <label class="form-check-label" for="AVG">
+                                        AVG
+                                    </label>
+                                </div>
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="Action" id="OVERALL" value="OVERALL" ng-model="ActionModal">
+                                    <label class="form-check-label" for="OVERALL">
+                                        OVERALL
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-3 mt-5" ng-show="TrialIncluded||LapIncluded">
+                            <div>
+                                <input type="number" class="form-control input-sm" name="TrialsCount" value="" placeholder="No. Of Trials Or Lap" ng-model="TrialsCount" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12 mt-4" ng-show="CheckboxIncluded">
+                            <textarea class="form-control" placeholder="Checkbox Values (Use Comma ',' to seperate each Value)" ng-model="CheckValues"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4" ng-show="Trialsdata.length>0">
+                        <table class="table table-bordered table-responsive">
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Checkbox Values</th>
+                                <th>Trials</th>
+                            </tr>
+                            <tr ng-repeat="m in Trialsdata">
+                                <td>{{m.ColumnName}} <span ng-show="m.GroupName">({{m.GroupName}})</span></td>
+                                <td>{{m.Value}}</td>
+                                <td>{{m.Trials}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="saveTrail()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal custom-modal" id="createNewTestModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Test</h5>
+                    <button type="button" class="btn-close" id="UserEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    @Html.Partial("~/Views/Admin/PartialView/CreateNewTestPartial.cshtml")
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-secondary" ng-click="clearTest()">Reset</button>
+                    <button class="btn btn-sm btn-primary" ng-click="GenerateNewTest()">Create Test</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div class="modal fade" id="UserEditModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{FormName_Selected}}</h5>
+                <button type="button" class="btn-close" id="UserEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form autocomplete="off">
+                    <span class="mt-3">Parameter</span>
+                    <div class="input-group input-group-sm mb-3">
+                        <input type="text" class="form-control" id="input-tags" value="" ng-model="Editparameter">
+                        <button class="btn btn-outline-secondary" type="button" ng-click="EditaddParameter()">Add</button>
+                    </div>
+                    <ul class="list-style" style="background-color: #f0f8ffb3">
+                        <li ng-repeat="m in SelectedParams track by $index"> <span ng-show="$index==0">{{m}}</span><a ng-show="$index!=0" style="text-decoration:none;cursor:pointer" data-bs-toggle="modal" data-bs-target="#UpdateParamsModal" data-bs-dismiss="modal" ng-click="setUpdateParam(m,$index)">{{m}}</a> <i ng-hide="$index==0" class="fa-regular fa-trash text-danger" ng-click="EditremoveParameter($index)"></i> <i ng-hide="$last" class="fa-regular fa-plus text-primary" data-bs-toggle="modal" data-bs-target="#AddnewParamsModal" data-bs-dismiss="modal" ng-click="getIndexOnAdd($index+1)"></i>
+                    </ul>
+                    <div class="input-group input-group-sm mt-3 mb-3 d-none">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Summary Field</span>
+                        <input type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="EditSummaryField">
+                    </div>
+                    <div class="input-group input-group-sm mt-3 mb-3 d-none">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Report Field</span>
+                        <input type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="EditReportField">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="mt-4">
+                                <span class="fw-600">Derivative</span>
+                                @*<input type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Derivative_Selected" ng-change="EditDerivativeNameNewCh()">*@
+                                <textarea class="form-control" rows="4" ng-model="Derivative_Selected" ng-change="EditDerivativeNameNewCh()"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="mt-4">
+                                <span class="fw-600">Formula</span>
+                                @*<input type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Formula_Selected">*@
+                                <textarea class="form-control" rows="4" ng-model="Formula_Selected"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="fw-600 text-center text-primary mt-4 text-decoration-underline">Group</h5>
+                    <div class="row mt-4">
+                        <div class="col-lg-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="EditGroupContain" id="EditGroupContain">
+                                <label class="form-check-label" for="EditGroupContain">
+                                    Contain Group Columns
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3" ng-show="UserID=='1'">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="EditOrder" id="EditOrder">
+                                <label class="form-check-label" for="EditOrder">
+                                    Include Order
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                   
+                   
+                    <div class="col-lg-12 mt-2">
+                        <div ng-show="ParamsGroup.length>0">
+                            <table class="table table-responsive table-bordered w-100">
+                                <thead class="table-primary fw-600">
+                                    <tr>
+                                        <td>Sl No</td>
+                                        <td>Parameters</td>
+                                        <td style="width:300px" ng-show="EditGroupContain">Group</td>
+                                        <td style="width:300px" ng-show="EditOrder && UserID=='1'">Order</td>
+                                        <td class="d-none">BenchMark Title</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="m in ParamsGroup track by $index" ng-class="{'set-pointer-none':$index===0}">
+                                        <td>{{$index+1}}</td>
+                                        <td>{{m.Params}}</td>
+                                        <td ng-show="EditGroupContain" ng-click="changeSpanToInput($event,$index,'EG')">{{m.Group}}</td>
+                                        <td ng-click="changeSpanToInput($event,$index,'OI')" ng-show="EditOrder && UserID=='1'">{{m.Orderid}}</td>
+                                        <td class="d-none" ng-click="changeSpanToInput($event,$index,'EB')">{{m.Benchmark}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4" ng-show="DerivativeParamsGroup.length>0 && UserID=='1'">
+                            <table class="table table-responsive table-bordered">
+                                <thead class="table-primary fw-600">
+                                    <tr>
+                                        <td>Sl No</td>
+                                        <td>Derivative</td>
+                                        <td class="d-none" style="width:300px" ng-show="EditGroupContain">Group</td>
+                                        <td style="width:300px" ng-show="EditOrder">Order</td>
+                                        <td class="d-none">BenchMark Title</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="m in DerivativeParamsGroup track by $index">
+                                        <td>{{$index+1}}</td>
+                                        <td>{{m.Params}}</td>
+                                        <td class="d-none" ng-show="EditGroupContain" ng-click="changeSpanToInput($event,$index,'EDG')">{{m.Group}}</td>
+                                        <td ng-show="EditOrder" ng-click="changeSpanToInput($event,$index,'EDO')">{{m.Orderid}}</td>
+                                        <td class="d-none" ng-click="changeSpanToInput($event,$index,'EDB')">{{m.Benchmark}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="UpdateTest()" data-bs-dismiss="modal">Update</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="UpdateParamsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <form autocomplete="off">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" ng-model="currItemParam">
+                        <button class="btn btn-outline-success" ng-click="updateParam(currItemParam)" data-bs-target="#UserEditModal" data-bs-toggle="modal" data-bs-dismiss="modal">Update</button>
+                        <button class="btn btn-outline-danger" data-bs-target="#UserEditModal" data-bs-toggle="modal" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="AddnewParamsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <form autocomplete="off">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" ng-model="NewParamTest">
+                        <button class="btn btn-outline-success" ng-click="addNewItem(NewParamTest)" data-bs-target="#UserEditModal" data-bs-toggle="modal" data-bs-dismiss="modal">Add</button>
+                        <button class="btn btn-outline-danger" data-bs-target="#UserEditModal" data-bs-toggle="modal" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal custom-modal" id="GroupColumns" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Group/Benchmark Title</h5>
+                <button type="button" class="btn-close" id="UserEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form autocomplete="off">
+                    <div>
+                        <table class="table table-responsive table-bordered">
+                            <thead>
+                                <tr>
+                                    <td>Sl No</td>
+                                    <td>Parameters</td>
+                                    <td>Group</td>
+                                    <td>BenchMark Title</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="m in NewParamsGroup track by $index" ng-hide="$index==0">
+                                    <td>{{$index}}</td>
+                                    <td>{{m.Params}}</td>
+                                    <td ng-click="changeSpanToInput($event,$index,'G')">{{m.Group}}</td>
+                                    <td ng-click="changeSpanToInput($event,$index,'B')">{{m.Benchmark}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h5 class="fw-600 text-primary mt-4">Derivatives</h5>
+                    <div>
+                        <table class="table table-responsive table-bordered">
+                            <thead>
+                                <tr>
+                                    <td>Sl No</td>
+                                    <td>Parameters</td>
+                                    <td class="d-none">Group</td>
+                                    <td>BenchMark Title</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="m in NewDerivativeParamsGroup track by $index">
+                                    <td>{{$index+1}}</td>
+                                    <td>{{m.Params}}</td>
+                                    <td class="d-none" ng-click="changeSpanToInput($event,$index,'DG')">{{m.Group}}</td>
+                                    <td ng-click="changeSpanToInput($event,$index,'DB')">{{m.Benchmark}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    Array.from(document.getElementsByClassName('showmodal')).forEach((e) => {
+        e.addEventListener('click', function (element) {
+            element.preventDefault();
+            if (e.hasAttribute('data-show-modal')) {
+                showModal(e.getAttribute('data-show-modal'));
+            }
+        });
+    });
+    // Show modal dialog
+    function showModal(modal) {
+        const mid = document.getElementById(modal);
+        let myModal = new bootstrap.Modal(mid);
+        myModal.show();
+    }
+
+    $(document).keypress(
+        function (event) {
+            if (event.which == '13') {
+                event.preventDefault();
+            }
+
+        });
+
+
+</script>

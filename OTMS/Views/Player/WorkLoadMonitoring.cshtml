@@ -1,0 +1,1198 @@
+﻿
+@{ ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml"; }
+<script src="~/Scripts/main/Player.js?v=0.7"></script>
+<style>
+    #thumbwrap {
+        position: relative;
+    }
+
+    .thumb span {
+        position: absolute;
+        visibility: hidden;
+    }
+
+    .thumb:hover, .thumb:hover span {
+        visibility: visible;
+        top: 0;
+        right: 50px;
+        z-index: 1000;
+    }
+
+    .decorated {
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .decorated > span {
+            position: relative;
+            display: inline-block;
+        }
+
+            .decorated > span:before, .decorated > span:after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                border-bottom: 2px solid;
+                width: 100vw;
+                margin: 0 20px;
+            }
+
+            .decorated > span:before {
+                right: 100%;
+            }
+
+            .decorated > span:after {
+                left: 100%;
+            }
+
+    .sts {
+        text-align: center;
+        padding: 40px 0;
+        background: #EBF0F5;
+    }
+
+    h1 {
+        color: #88B04B;
+        font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+        font-weight: 900;
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #404F5E;
+        font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .checkmark {
+        color: #9ABC66;
+        font-size: 100px;
+        line-height: 200px;
+        margin-left: -15px;
+    }
+
+    .card {
+        background: white;
+        padding: 60px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+    }
+
+    @@media(max-width:700px) {
+        .Rpeimg {
+            width: 100%;
+        }
+    }
+</style>
+<div ng-controller="PlayerController" ng-init="PageLoadWorkLoad()">
+    <div class="d-flex mt-3 mb-3 justify-content-end">
+        <button class="btn btn-sm btn-primary" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+    </div>
+
+    <div ng-show="Gender =='2'">
+        <form class="needs-validation" name="WorkloadWomen" novalidate>
+            <div class="row g-3">
+                <div class="col-lg-3">
+                    <div>
+                        <label for="validationDefault01" class="form-label fw-600 text-primary h6">User</label>
+                        <input type="text" class="form-control" id="validationDefault01" value="" readonly ng-model="FullName" required>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div>
+                        <label for="validationDefault01" class="form-label fw-600 text-primary h6">Date</label>
+                        <input type="date" class="form-control" id="Date" value="" disabled>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <label for="validationDefault01" class="form-label fw-600 text-primary h6">Gender</label>
+                    <div class="d-flex">
+                        <div class="form-check me-3">
+                            <input class="form-check-input" type="radio" name="Gender" id="Gender-Male" ng-model="Gender" value="1" ng-disabled="ShowGender" required>
+                            <label class="form-check-label" for="Gender">
+                                Male
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Gender" id="Gender-Female" ng-model="Gender" value="2" ng-disabled="ShowGender" required>
+                            <label class="form-check-label" for="Gender-Female">
+                                Female
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-1 mt-4" ng-show="!SubmitSts">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" ng-model="RestDay" ng-true-value="true" ng-false-value="false">
+                        <label class="form-check-label" for="flexSwitchCheckDefault">Rest Day</label>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="!SubmitSts">
+                <div class="row mt-5">
+                    <div class="col-lg-4 col-md-6 mt-4">
+                        <h6 class="fw-600 text-dark">Soreness Level</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="SorenessLevel" id="SorenessLevel1" ng-model="SorenessLevel" value="Very Bad Soreness - Can't Move" required>
+                            <label class="form-check-label" for="flexRadioDefault1">
+                                Very Bad Soreness - Can't Move
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="SorenessLevel" id="SorenessLevel2" ng-model="SorenessLevel" value="Heavy Soreness (Movement uncomfortable)" required>
+                            <label class="form-check-label" for="SorenessLevel2">
+                                Heavy Soreness (Movement uncomfortable)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="SorenessLevel" id="SorenessLevel3" ng-model="SorenessLevel" value="Moderate Soreness (Just a bit uncomfortable)" required>
+                            <label class="form-check-label" for="SorenessLevel3">
+                                Moderate Soreness (Just a bit uncomfortable)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="SorenessLevel" id="SorenessLevel4" ng-model="SorenessLevel" value="Little to No Soreness (Good, Sweet Feeling :p)" required>
+                            <label class="form-check-label" for="SorenessLevel4">
+                                Little to No Soreness (Good, Sweet Feeling :p)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="SorenessLevel" id="SorenessLevel5" ng-model="SorenessLevel" value="No Soreness" required>
+                            <label class="form-check-label" for="SorenessLevel5">
+                                No Soreness
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-4">
+                        <h6 class="fw-600 text-dark">Fatigue</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Fatigue" id="Fatigue1" required ng-model="Fatigue" value="Very Tired (Can't Get out of Bed)">
+                            <label class="form-check-label" for="Fatigue1">
+                                Very Tired (Can't Get out of Bed)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Fatigue" id="Fatgue2" required ng-model="Fatigue" value="Little Tired (Feels like Resting a Bit)">
+                            <label class="form-check-label" for="Fatgue2">
+                                Little Tired (Feels like Resting a Bit)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Fatigue" id="Fatigue3" required ng-model="Fatigue" value="Normal">
+                            <label class="form-check-label" for="Fatigue3">
+                                Normal
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Fatigue" id="Fatigue4" required ng-model="Fatigue" value="Not Tired. Feeling Good">
+                            <label class="form-check-label" for="Fatigue4">
+                                Not Tired. Feeling Good
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Fatigue" id="Fatigue5" required ng-model="Fatigue" value="Ready to Rock">
+                            <label class="form-check-label" for="Fatigue5">
+                                Ready to Rock
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-4">
+                        <h6 class="fw-600 text-dark">Motivation Levels</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Motivation" id="Motivation1" required ng-model="Motivation" value="Extremely Lethargic">
+                            <label class="form-check-label" for="Motivation1">
+                                Extremely Lethargic
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Motivation" id="Motivation2" required ng-model="Motivation" value="Need to Push Myself">
+                            <label class="form-check-label" for="Motivation2">
+                                Need to Push Myself
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Motivation" id="Motivation3" required ng-model="Motivation" value="Normal">
+                            <label class="form-check-label" for="Motivation3">
+                                Normal
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Motivation" id="Motivation4" required ng-model="Motivation" value="Feeling Good">
+                            <label class="form-check-label" for="Motivation4">
+                                Feeling Good
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Motivation" id="Motivation5" ng-model="Motivation" value="Feeling Great" required>
+                            <label class="form-check-label" for="Motivation5">
+                                Feeling Great
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mt-5">
+
+                    <div class="col-lg-4 col-md-6 mt-4" ng-show="Gender=='2'">
+                        <h6 class="fw-600 text-dark">Menstrual Data</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Menstrual" id="Menstrual1" ng-model="Menstrual" value="Pre-Period Signs Have Started" ng-required="Gender=='2'">
+                            <label class="form-check-label" for="Menstrual1">
+                                Pre-Period Signs Have Started
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Menstrual" id="Menstrual2" value="Periods are ON" ng-model="Menstrual" ng-required="Gender=='2'">
+                            <label class="form-check-label" for="Menstrual2">
+                                Periods are ON
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Menstrual" id="Menstrual3" ng-model="Menstrual" value="No Periods (I am Fresh)" ng-required="Gender=='2'">
+                            <label class="form-check-label" for="Menstrual3">
+                                No Periods (I am Fresh)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-4">
+                        <div class="w-75">
+                            <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Sleep Hours</label>
+                            @*<input type="number" min="0" max="10" class="form-control" id="SleepHours" placeholder="Numeric Input" ng-model="SleepHours" required>
+                                <div class="invalid-feedback">
+                                    Sleeping Hours Must be Greater than 0 and Less than 10
+                                </div>*@
+                            <div>
+                                <div class="form-check form-check-inline" ng-repeat="m in PainRating">
+                                    <input class="form-check-input" type="radio" name="SleepHours" id="SleepHours-{{$index}}" ng-model="SleepHours" value="{{m.value}}">
+                                    <label class="form-check-label" for="SleepHours-{{$index}}">
+                                        {{m.id}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-4">
+                        <div>
+                            <label for="AchesPains" class="form-label fw-600 text-dark">Any Aches/Pains/Niggles (Remarks)</label>
+                            <input type="text" class="form-control w-75" id="AchesPains" ng-model="AchesPains" placeholder="Describe Here.." required>
+                            <div class="invalid-feedback">
+                                This is a required question
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row mt-5" ng-show="AchesPains.length>0">
+                    <div class="col-lg-6 col-md-12 mt-4">
+                        <div>
+                            <label for="AchesPainsScale" class="form-label fw-600 text-dark">if yes, Any Aches/Pains/Niggles</label>
+                            @*<input type="number" min="0" max="10" class="form-control w-75" id="AchesPainsScale" ng-model="AchesPainsScale" placeholder="Numeric Input">
+                                <div class="invalid-feedback">
+                                    Field Must be Greater than 0 and Less than 10
+                                </div>*@
+                            <div>
+                                <div class="form-check form-check-inline" ng-repeat="m in PainRating">
+                                    <input class="form-check-input" type="radio" name="AchesPainsScale" id="AchesPainScale-{{$index}}" ng-model="AchesPainsScale" value="{{m.value}}">
+                                    <label class="form-check-label" for="AchesPainScale-{{$index}}">
+                                        {{m.id}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5" @*onmouseover="document.getElementById('Urinediv').classList.remove('d-none');" onmouseout="document.getElementById('Urinediv').classList.add('d-none')"*@>
+                    <div class="col-lg-4 col-md-6 mt-4">
+
+                        <h6 class="fw-600 text-dark">Urine Color</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor1" ng-model="UrineColor" value="Very Good" required>
+                            <label class="form-check-label" for="UrineColor1">
+                                Very Good
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor2" ng-model="UrineColor" value="Good" required>
+                            <label class="form-check-label" for="UrineColor2">
+                                Good
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor3" ng-model="UrineColor" value="Fair" required>
+                            <label class="form-check-label" for="UrineColor3">
+                                Fair
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor4" ng-model="UrineColor" value="Light Dehydrated" required>
+                            <label class="form-check-label" for="UrineColor4">
+                                Light Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor5" ng-model="UrineColor" value="Dehydrated" required>
+                            <label class="form-check-label" for="UrineColor5">
+                                Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor6" ng-model="UrineColor" value="Very Dehydrated" required>
+                            <label class="form-check-label" for="UrineColor6">
+                                Very Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="UrineColor" id="UrineColor7" ng-model="UrineColor" value="Severe Dehydrated" required>
+                            <label class="form-check-label" for="UrineColor7">
+                                Severe Dehydrated
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-3" id="Urinediv">
+                        <img src="~/Content/images/urine.png" width="280px" alt="Alternate Text" />
+                    </div>
+                </div>
+
+                <div class="row mt-5" ng-show="!RestDay">
+                    <div class="col-1g-8 text-center">
+                        <div id="thumbwrap">
+                            <img src="~/Content/images/RpeDesc.jpg" width="300px" alt="Rpe Description">
+                            @*<a class="thumb" href="#" onmouseover="document.getElementById('Rpedesc').classList.remove('d-none')" onmouseout="document.getElementById('Rpedesc').classList.add('d-none')">
+                                    <img src="~/Content/images/RpeScale.jpg" alt="Rpe Scale" class="Rpeimg" />
+                                    <span id="Rpedesc">
+                                        <img src="~/Content/images/RpeDesc.jpg" width="300px" alt="Rpe Description">
+                                    </span>
+                                </a>*@
+                        </div>
+                    </div>
+                </div>
+
+                <div ng-show="!RestDay">
+                    <h5 class="decorated mt-5 text-primary fw-600"><span>STRENGTH</span></h5>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Strength Session RPE</label>
+                                @*<input type="number" min="0" max="10" class="form-control w-75" id="StrengthSession" placeholder="Numeric Input" ng-model="StrengthSession" required>*@
+                                <div>
+                                    <div class="form-check form-check-inline" ng-repeat="m in RpeRating track by $index">
+                                        <input class="form-check-input" type="radio" name="StrengthSession" id="StrengthSession-{{$index}}" ng-model="StrengthSession" value="{{m.value}}" ng-click="SetValuesToZero('STRENGTH',$index)">
+                                        <label class="form-check-label" for="StrengthSession-{{$index}}">
+                                            {{m.id}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    RPE Must be Greater than 0 and Less than 10
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Training Duration (in minutes)</label>
+                                <input type="number" class="form-control w-75" id="StrengthSessionDuration" placeholder="Numeric Input" ng-model="StrengthSessionDuration" required>
+                                <div class="invalid-feedback">
+                                    Training Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="decorated mt-5 text-primary fw-600"><span>RUNNING</span></h5>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Running Session RPE</label>
+                                @*<input type="number" min="0" max="10" class="form-control w-75" id="RunningSession" placeholder="Numeric Input" ng-model="RunningSession" required>*@
+                                <div>
+                                    <div class="form-check form-check-inline" ng-repeat="m in RpeRating track by $index">
+                                        <input class="form-check-input" type="radio" name="RunningSession" id="RunningSession-{{$index}}" ng-model="RunningSession" value="{{m.value}}" ng-click="SetValuesToZero('RUNNING',$index)">
+                                        <label class="form-check-label" for="RunningSession-{{$index}}">
+                                            {{m.id}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    RPE Must be Greater than 0 and Less than 10
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Training Duration (in minutes)</label>
+                                <input type="number" class="form-control w-75" id="RunningSessionDuration" placeholder="Numeric Input" ng-model="RunningSessionDuration" required>
+                                <div class="invalid-feedback">
+                                    Training Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="decorated mt-5 text-primary fw-600"><span>BATTING</span></h5>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Batting Session RPE</label>
+                                @*<input type="number" min="0" max="10" class="form-control w-75" id="BattingSession" placeholder="Numeric Input" ng-model="BattingSession" required>*@
+                                <div>
+                                    <div class="form-check form-check-inline" ng-repeat="m in RpeRating track by $index">
+                                        <input class="form-check-input" type="radio" name="BattingSession" id="BattingSession-{{$index}}" ng-model="BattingSession" value="{{m.value}}" ng-click="SetValuesToZero('BATTING',$index)">
+                                        <label class="form-check-label" for="BattingSession-{{$index}}">
+                                            {{m.id}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    RPE Must be Greater than 0 and Less than 10
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Number of Balls Played</label>
+                                <input type="number" class="form-control w-75" id="BattingSessionBalls" placeholder="Numeric Input" ng-model="BattingSessionBalls" required>
+                                <div class="invalid-feedback">
+                                    Balls Played Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Training Duration (in minutes)</label>
+                                <input type="number" class="form-control w-75" id="BattingSessionDuration" placeholder="Numeric Input" ng-model="BattingSessionDuration" required>
+                                <div class="invalid-feedback">
+                                    Training Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <h5 class="decorated mt-5 text-primary fw-600"><span>BOWLING</span></h5>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Bowling Session RPE</label>
+                                @*<input type="number" min="0" max="10" class="form-control w-75" id="BowlingSession" placeholder="Numeric Input" ng-model="BowlingSession" required>*@
+                                <div>
+                                    <div class="form-check form-check-inline" ng-repeat="m in RpeRating track by $index">
+                                        <input class="form-check-input" type="radio" name="BowlingSession" id="BowlingSession-{{$index}}" ng-model="BowlingSession" value="{{m.value}}" ng-click="SetValuesToZero('BOWLING',$index)">
+                                        <label class="form-check-label" for="BowlingSession-{{$index}}">
+                                            {{m.id}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    RPE Must be Greater than 0 and Less than 10
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="BowlingSessionBallsMatch" class="form-label fw-600 text-dark h6">Number of Balls Bowled(Match)</label>
+                                <input type="number" class="form-control w-75" id="BowlingSessionBallsMatch" placeholder="Numeric Input" ng-model="BowlingSessionBallsMatch" required>
+                                <div class="invalid-feedback">
+                                    Balls Bowled Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="BowlingSessionBallsPractice" class="form-label fw-600 text-dark h6">Number of Balls Bowled(Practice)</label>
+                                <input type="number" class="form-control w-75" id="BowlingSessionBallsPractice" placeholder="Numeric Input" ng-model="BowlingSessionBallsPractice" required>
+                                <div class="invalid-feedback">
+                                    Balls Bowled Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="BowlingSessionDuration" class="form-label fw-600 text-dark h6">Training Duration (in minutes)</label>
+                                <input type="number" class="form-control w-75" id="BowlingSessionDuration" placeholder="Numeric Input" ng-model="BowlingSessionDuration" required>
+                                <div class="invalid-feedback">
+                                    Training Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <h5 class="decorated mt-5 text-primary fw-600"><span>FIELDING</span></h5>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="FieldingSession" class="form-label fw-600 text-dark h6">
+                                    Fielding/Wicket - keeping Session RPE
+                                </label>
+                                @*<input type="number" min="1" max="10" class="form-control w-75" id="FieldingSession" placeholder="Numeric Input" ng-model="FieldingSession" required>*@
+                                <div>
+                                    <div class="form-check form-check-inline" ng-repeat="m in RpeRating">
+                                        <input class="form-check-input" type="radio" name="FieldingSession" id="FieldingSession-{{$index}}" ng-model="FieldingSession" value="{{m.value}}" ng-click="SetValuesToZero('FIELDING',$index)">
+                                        <label class="form-check-label" for="FieldingSession-{{$index}}">
+                                            {{m.id}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    RPE Must be Greater than 0 and Less than 10
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="FieldingSessionBalls" class="form-label fw-600 text-dark h6">Number of catches taken?</label>
+                                <input type="number" class="form-control w-75" id="FieldingSessionBalls" placeholder="Numeric Input" ng-model="FieldingSessionBalls" required>
+                                <div class="invalid-feedback">
+                                    Balls Fielded Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="FieldingSessionBalls" class="form-label fw-600 text-dark h6">Number of Balls Fielded</label>
+                                <input type="number" class="form-control w-75" id="FieldingBallsFielded" placeholder="Numeric Input" ng-model="FieldingBallsFielded" required>
+                                <div class="invalid-feedback">
+                                    Balls Fielded Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="FieldingSessionBalls" class="form-label fw-600 text-dark h6">Number of thows</label>
+                                <input type="number" class="form-control w-75" id="FieldingThrowsCollected" placeholder="Numeric Input" ng-model="FieldingThrowsCollected" required>
+                                <div class="invalid-feedback">
+                                    Throws Collected Must be a number
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-5">
+                            <div>
+                                <label for="FieldingSessionDuration" class="form-label fw-600 text-dark h6">Training Duration (in minutes)</label>
+                                <input type="number" class="form-control w-75" id="FieldingSessionDuration" placeholder="Numeric Input" ng-model="FieldingSessionDuration" required>
+                                <div class="invalid-feedback">
+                                    Training Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row my-3">
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <label for="BowlingSessionBallsMatch" class="form-label fw-600 text-dark h6">
+                                Recovery
+                            </label>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen1" ng-model="RecoveryWomen" value="Stretching" required>
+                                <label class="form-check-label" for="RecoveryWomen1">
+                                    Stretching
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen2" ng-model="RecoveryWomen" value="Foam Rolling / Massage Gun" required>
+                                <label class="form-check-label" for="RecoveryWomen2">
+                                    Foam Rolling / Massage Gun
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen3" ng-model="RecoveryWomen" value="Ice Bath" required>
+                                <label class="form-check-label" for="RecoveryWomen3">
+                                    Ice Bath
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen4" ng-model="RecoveryWomen" value="Pool RecoveryWomen" required>
+                                <label class="form-check-label" for="RecoveryWomen4">
+                                    Pool Recovery
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen5" ng-model="RecoveryWomen" value="Compression Garments" required>
+                                <label class="form-check-label" for="RecoveryWomen5">
+                                    Compression Garments
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen6" ng-model="RecoveryWomen" value="Contrast Bath" required>
+                                <label class="form-check-label" for="RecoveryWomen6">
+                                    Contrast Bath
+                                </label>
+                            </div>
+                            <div class="form-check my-2">
+                                <input class="form-check-input" type="radio" name="RecoveryWomen" id="RecoveryWomen7" ng-model="RecoveryWomen" value="Others" required>
+                                <label class="form-check-label" for="RecoveryWomen7">
+                                    Others
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 mt-3 mb-4">
+                    <button class="btn btn-primary btn-md" type="submit" ng-disabled="WorkloadWomen.$invalid" ng-click="PostWorkload('1')" ng-show="!RestDay">SUBMIT</button>
+                    <button class="btn btn-primary btn-md" type="submit" ng-click="PostWorkload('1')" ng-show="RestDay">SUBMIT</button>
+                    <button class="btn btn-primary btn-md" ng-click="PostWorkload('0')">SAVE</button>
+                </div>
+            </div>
+            <div ng-show="SubmitSts || view=='Report'" class="mt-5">
+                <!--<div class="sts">
+                <div class="card">-->
+                @*<div style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+                        <i class="checkmark">✓</i>
+                    </div>*@
+                @*<h1>Success</h1>*@
+                <!--<p>Your Activity Has been Submitted for {{date}}</p>
+                    </div>
+                </div>-->
+                <div>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Soreness Level</th>
+                                <th>Fatigue</th>
+                                <th>Motivation Levels</th>
+                                <th>Menstrual Data</th>
+                                <th>Sleep Hours</th>
+                                <th>Ache/Pain/Niggles</th>
+                                <th>Urine Color</th>
+                                <th>Recovery</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{SorenessLevel}}</td>
+                                <td>{{Fatigue}}</td>
+                                <td>{{Motivation}}</td>
+                                <td>{{Menstrual}}</td>
+                                <td>{{SleepHours}}</td>
+                                <td>{{AchesPains}}</td>
+                                <td>{{UrineColor}}</td>
+                                <td>{{Recovery}}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="2" class="table-success fw-600 text-center">STRENGTH</th>
+                        </tr>
+                        <tr>
+                            <th>Strength Session RPE</th>
+                            <th>Training Duration</th>
+                        </tr>
+                        <tr>
+                            <td>{{StrengthSession}}</td>
+                            <td>{{StrengthSessionDuration}}</td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="2" class="table-success fw-600 text-center">RUNNING</th>
+                        </tr>
+                        <tr>
+                            <th>Running Session RPE</th>
+                            <th>Training Duration</th>
+                        </tr>
+                        <tr>
+                            <td>{{RunningSession}}</td>
+                            <td>{{RunningSessionDuration}}</td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="3" class="table-success fw-600 text-center">BATTING</th>
+                        </tr>
+                        <tr>
+                            <th>Batting Session RPE</th>
+                            <th>No. of Balls Played</th>
+                            <th>Training Duration</th>
+                        </tr>
+                        <tr>
+                            <td>{{BattingSession}}</td>
+                            <td>{{BattingSessionBalls}}</td>
+                            <td>{{BattingSessionDuration}}</td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="4" class="table-success fw-600 text-center">BOWLING</th>
+                        </tr>
+                        <tr>
+                            <th>Bowling Session RPE</th>
+                            <th>Number of Balls Bowled(Match)</th>
+                            <th>Number of Balls Bowled(Practice)</th>
+                            <th>Training Duration</th>
+                        </tr>
+                        <tr>
+                            <td>{{BowlingSession}}</td>
+                            <td>{{BowlingSessionBallsMatch}}</td>
+                            <td>{{BowlingSessionBallsPractice}}</td>
+                            <td>{{BowlingSessionDuration}}</td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="5" class="table-success fw-600 text-center">FIELDING</th>
+                        </tr>
+                        <tr>
+                            <th>Fielding Session RPE</th>
+                            <th>Number of catches taken?</th>
+                            <th>Number of Balls Fielded</th>
+                            <th>Number of thows</th>
+                            <th>Training Duration</th>
+                        </tr>
+                        <tr>
+                            <td>{{FieldingSession}}</td>
+                            <td>{{FieldingSessionBalls}}</td>
+                            <td>{{FieldingBallsFielded}}</td>
+                            <td>{{FieldingThrowsCollected}}</td>
+                            <td>{{FieldingSessionDuration}}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div ng-show="Gender =='1'">
+        <form class="needs-validation" name="WorkloadMen" novalidate>
+            <div class="row g-3 my-3">
+                <div class="col-lg-3">
+                    <div>
+                        <label for="validationDefault01Men" class="form-label fw-600 text-primary h6">User</label>
+                        <input type="text" class="form-control" id="validationDefault01Men" value="" readonly ng-model="FullName" required>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div>
+                        <label for="validationDefault01Men" class="form-label fw-600 text-primary h6">Date</label>
+                        <input type="date" class="form-control" id="DateMen" value="" disabled>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <label for="validationDefault01Men" class="form-label fw-600 text-primary h6">Gender</label>
+                    <div class="d-flex">
+                        <div class="form-check me-3">
+                            <input class="form-check-input" type="radio" name="Gender" id="Gender-Male1" ng-model="Gender" value="1" ng-disabled="ShowGender" required>
+                            <label class="form-check-label" for="Gender-Male1">
+                                Male
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Gender" id="Gender-Female1" ng-model="Gender" value="2" ng-disabled="ShowGender" required>
+                            <label class="form-check-label" for="Gender-Female1">
+                                Female
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-1 d-flex" style="align-items:end" ng-show="!SubmitSts">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefaultMen" ng-model="RestDay" ng-true-value="true" ng-false-value="false">
+                        <label class="form-check-label" for="flexSwitchCheckDefaultMen">Rest Day</label>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+
+
+            <div ng-show="!SubmitSts">
+                <div class="row my-3">
+                    @*<div class="col-lg-4 col-md-6">
+            <h6 class="fw-600 text-dark">
+                Session Details
+            </h6>
+
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail" ng-model="sessiondetail" value="Batting" required>
+                <label class="form-check-label" for="sessiondetail">
+                    Batting
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail2" ng-model="sessiondetail" value="Bowling" required>
+                <label class="form-check-label" for="sessiondetail2">
+                    Bowllling
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail3" ng-model="sessiondetail" value="Fielding/Wicket Keeping" required>
+                <label class="form-check-label" for="sessiondetail3">
+                    Fielding / Wicket Keeping
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail4" ng-model="sessiondetail" value="Strength Training" required>
+                <label class="form-check-label" for="sessiondetail4">
+                    Strength Training
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail5" ng-model="sessiondetail" value="Ground Training" required>
+                <label class="form-check-label" for="sessiondetail5">
+                    Ground Training
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail6" ng-model="sessiondetail" value="Rehab/Prehab" required>
+                <label class="form-check-label" for="sessiondetail6">
+                    Rehab / Prehab
+                </label>
+            </div>
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail7" ng-model="sessiondetail" value="Practice" required>
+                <label class="form-check-label" for="sessiondetail7">
+                    Practice
+                </label>
+            </div>
+
+            <div class="form-check my-2">
+                <input class="form-check-input" type="checkbox" name="sessiondetail" id="sessiondetail8" ng-model="sessiondetail" value="Others" required>
+                <label class="form-check-label" for="sessiondetail8">
+                    Others
+                </label>
+            </div>
+        </div>*@
+                    <div class="col-lg-4 col-md-6">
+                        <h6 class="fw-600 text-dark">Session Details</h6>
+
+                        <div class="form-check my-2" ng-repeat="item in sessionDetails">
+                            <input class="form-check-input" name="sessiondetail" id="session_{{item.name}}" type="checkbox" ng-model="item.selected" ng-change="updateSelectedSessionDetails()">
+                            <label class="form-check-label" for="session_{{item.name}}">{{ item.name }}</label>
+                        </div>
+
+                        <!-- Display comma-separated selected items -->
+                       @* <p>Selected: {{ selectedSessionDetails }}</p>*@
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mt-5">
+                        <div>
+                            <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">
+                                Session Duration (In Min)
+                            </label>
+                            <input type="number" class="form-control w-75" id="SessionDuration" placeholder="Numeric Input" ng-model="SessionDuration" required>
+                            <div class="invalid-feedback">
+                                Session Duration Must be a number
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mt-5">
+                        <h6 class="fw-600 text-dark">
+                            Match
+                        </h6>
+
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="Matchday" id="Matchday1" ng-model="Matchday" value="MatchDay" required>
+                            <label class="form-check-label" for="Matchday1">
+                                MatchDay
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="Matchday" id="Matchday2" ng-model="Matchday" value="Non-MatchDay" required>
+                            <label class="form-check-label" for="Matchday2">
+                                Non-MatchDay
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row my-3">
+                    <div class="col-lg-4"></div>
+                    <div class="col-lg-4 col-md-6" id="Urinediv">
+                        <div id="thumbwrap">
+                            <img src="~/Content/images/RpeDesc.jpg" width="300px" alt="Rpe Description">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4"></div>
+
+                    <div class="my-3">
+                        <h6 class="fw-600 text-dark">
+                            RPE SCALE
+                        </h6>
+
+                        <div style="display:flex;flex-wrap:wrap;column-gap:15px;">
+                            <div class="form-check my-2" ng-repeat="m in RpeRating track by $index">
+                                <input class="form-check-input" type="radio" name="RPESession" id="RPESession-{{$index}}" ng-model="RPESessionMen" value="{{m.value}}">
+                                <label class="form-check-label" for="StrengthSession-{{$index}}">
+                                    {{m.id}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row my-3" @*onmouseover="document.getElementById('Urinediv').classList.remove('d-none');" onmouseout="document.getElementById('Urinediv').classList.add('d-none')"*@>
+                    <div class="col-lg-4 col-md-6">
+
+                        <h6 class="fw-600 text-dark">Urine Color</h6>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen1" ng-model="UrineColorMen" value="Very Good" required>
+                            <label class="form-check-label" for="UrineColorMen1">
+                                Very Good
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen2" ng-model="UrineColorMen" value="Good" required>
+                            <label class="form-check-label" for="UrineColorMen2">
+                                Good
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen3" ng-model="UrineColorMen" value="Fair" required>
+                            <label class="form-check-label" for="UrineColorMen3">
+                                Fair
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen4" ng-model="UrineColorMen" value="Light Dehydrated" required>
+                            <label class="form-check-label" for="UrineColorMen4">
+                                Light Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen5" ng-model="UrineColorMen" value="Dehydrated" required>
+                            <label class="form-check-label" for="UrineColorMen5">
+                                Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen6" ng-model="UrineColorMen" value="Very Dehydrated" required>
+                            <label class="form-check-label" for="UrineColorMen6">
+                                Very Dehydrated
+                            </label>
+                        </div>
+                        <div class="form-check my-2">
+                            <input class="form-check-input" type="radio" name="UrineColorMen" id="UrineColorMen7" ng-model="UrineColorMen" value="Severe Dehydrated" required>
+                            <label class="form-check-label" for="UrineColorMen7">
+                                Severe Dehydrated
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mt-3" id="Urinediv">
+                        <img src="~/Content/images/urine.png" width="280px" alt="Alternate Text" />
+                    </div>
+                </div>
+
+                <hr />
+
+                <div>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 my-2">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">Number of Balls Played</label>
+                                <input type="number" class="form-control w-75" id="BattingSessionBallsMen" placeholder="Numeric Input" ng-model="BattingSessionBallsMen" required>
+                                <div class="invalid-feedback">
+                                    Balls Played Must be a number
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 my-2">
+                            <div>
+                                <label for="BowlingSessionBallsMatch" class="form-label fw-600 text-dark h6">Number of Balls Bowled</label>
+                                <input type="number" class="form-control w-75" id="BowlingSessionBallsMatchMen" placeholder="Numeric Input" ng-model="BowlingSessionBallsMatchMen" required>
+                                <div class="invalid-feedback">
+                                    Balls Bowled Must be a number
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 my-2">
+                            <div>
+                                <label for="exampleFormControlInput1" class="form-label fw-600 text-dark h6">
+                                    Sleep Duration*
+                                </label>
+                                <input type="number" class="form-control w-75" id="SleepDuration" placeholder="Numeric Input" ng-model="SleepDuration" required>
+                                <div class="invalid-feedback">
+                                    Sleep Duration Must be a number
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row my-3">
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <div>
+                                <label for="BowlingSessionBallsMatch" class="form-label fw-600 text-dark h6">
+                                    Recovery
+                                </label>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery1" ng-model="Recovery" value="Stretching" required>
+                                    <label class="form-check-label" for="Recovery1">
+                                        Stretching
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery2" ng-model="Recovery" value="Foam Rolling / Massage Gun" required>
+                                    <label class="form-check-label" for="Recovery2">
+                                        Foam Rolling / Massage Gun
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery3" ng-model="Recovery" value="Ice Bath" required>
+                                    <label class="form-check-label" for="Recovery3">
+                                        Ice Bath
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery4" ng-model="Recovery" value="Pool Recovery" required>
+                                    <label class="form-check-label" for="Recovery4">
+                                        Pool Recovery
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery5" ng-model="Recovery" value="Compression Garments" required>
+                                    <label class="form-check-label" for="Recovery5">
+                                        Compression Garments
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery6" ng-model="Recovery" value="Contrast Bath" required>
+                                    <label class="form-check-label" for="Recovery6">
+                                        Contrast Bath
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="Recovery" id="Recovery7" ng-model="Recovery" value="Others" required>
+                                    <label class="form-check-label" for="Recovery7">
+                                        Others
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <div>
+                                <label for="BowlingSessionBallsMatch" class="form-label fw-600 text-dark h6">
+                                    Injury or Niggles
+                                </label>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="InjuryorNigglesname" id="InjuryYes" ng-model="InjuryorNiggles" value="1" required>
+                                    <label class="form-check-label" for="InjuryYes">
+                                        Yes
+                                    </label>
+                                </div>
+                                <div class="form-check my-2">
+                                    <input class="form-check-input" type="radio" name="InjuryorNigglesname" id="InjuryNo" ng-model="InjuryorNiggles" value="0" required>
+                                    <label class="form-check-label" for="InjuryNo">
+                                        No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <label class="form-label fw-600 text-dark h6">Injury / Niggles (If Yes in previous)</label>
+                            <input type="text" class="form-control w-75" id="InjuryNiggles" ng-model="InjuryNiggles">
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row my-3">
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <label class="form-label fw-600 text-dark h6">Pre Game Weight (in kgs)</label>
+                            <input type="number" class="form-control w-100" id="Pregameweight" placeholder="Numeric Input" ng-model="Pregameweight" required>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 py-2">
+                            <label class="form-label fw-600 text-dark h6">
+                                Post Game Weight (in kgs)
+                            </label>
+                            <input type="number" class="form-control w-100" id="Postgameweight" placeholder="Numeric Input" ng-model="Postgameweight" required>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <div class="col-lg-3 py-4">
+                    <button class="btn btn-primary btn-md" type="submit" ng-disabled="WorkloadMen.$invalid" ng-click="PostWorkloadMen('1')" ng-show="!RestDay">SUBMIT</button>
+                    <button class="btn btn-primary btn-md" type="submit" ng-click="PostWorkloadMen('1')" ng-show="RestDay">SUBMIT</button>
+                    <button class="btn btn-primary btn-md" ng-click="PostWorkloadMen('0')">SAVE</button>
+                </div>
+
+            </div>
+
+            <div ng-show="SubmitSts || view=='Report'" class="mt-5">
+
+                <div class="">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="table-success">
+                                <th class="text-center">Session</th>
+                                <th class="text-center">Session Duration</th>
+                                <th class="text-center">RPE Scale</th>
+                                <th class="text-center">Sleep Hours</th>
+                                <th class="text-center">Urine Color</th>
+                                <th class="text-center">Number of Balls Played</th>
+                                <th class="text-center">Number of Balls Bowled</th>
+                                <th class="text-center">Recovery</th>
+                                <th class="text-center">Injury or Niggles</th>
+                                <th class="text-center">Injury / Niggles</th>
+                                <th class="text-center">Pre Game Weight <br /> (in kgs)</th>
+                                <th class="text-center">Post Game Weight <br /> (in kgs)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">{{selectedSessionDetails}}</td>
+                                <td class="text-center">{{SessionDuration}}</td>
+                                <td class="text-center">{{RPESessionMen}}</td>
+                                <td class="text-center">{{SleepDuration}}</td>
+                                <td class="text-center">{{UrineColorMen}}</td>
+                                <td class="text-center">{{BattingSessionBallsMen}}</td>
+                                <td class="text-center">{{BowlingSessionBallsMatchMen}}</td>
+                                <td class="text-center">{{Recovery}}</td>
+                                <td class="text-center">{{InjuryorNiggles}}</td>
+                                <td class="text-center">{{InjuryReason ? InjuryReason : '-'}}</td>
+                                <td class="text-center">{{Pregameweight}}</td>
+                                <td class="text-center">{{Postgameweight}}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+</div>
+<script type="text/javascript">
+    (function () {
+        'use strict'
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        var forms = document.querySelectorAll('.needs-validation')
+
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+

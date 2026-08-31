@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewBag.Title = "Calendar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="mt-4" ng-controller="calendarController" ng-init="GetCalendarEvents()">
+    <div id="calendar"></div>
+</div>
+<script type="text/javascript">
+    app.controller('calendarController', function ($scope, $rootScope, appService) {
+        $scope.GetCalendarEvents = function () {
+            let url = $rootScope.path + 'Home/GetCalendarEvents';
+            appService.getData(url).then(res => {
+                //console.log(res.data);
+                let calendar = [];
+                let data = res.data;
+                data = data.filter(i => {
+                    if (i.Id) {
+                        let arr = { id: i.Id, date: i.Date, name: i.Activity, type: i.type, color: i.Color,description: i.Description };
+                        calendar.push(arr);
+                    }
+                })
+                angular.element("#calendar").evoCalendar({
+                    calendarEvents: calendar,
+                    'sidebarDisplayDefault': false,
+                    'eventDisplayDefault': false
+                });
+            })
+        }
+        angular.element('#calendar').on('selectEvent', function (event, activeEvent) {
+            var date = angular.element('#calendar').evoCalendar('getActiveDate');
+            date = date.split('/');
+            date = date[2] + "-" + date[0] + "-" + date[1];
+            window.location.href = $rootScope.path + "Coach/VideoAnalysis?sessionid=" + activeEvent.id;
+        });
+    });
+</script>

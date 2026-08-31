@@ -1,0 +1,514 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-init="pageLoadPlayer('P-Performance')">
+    <div ng-show="CurrPageInPlayer =='P-Performance'">
+        <div class="d-flex mb-4 justify-content-between">
+            <div>
+                <h5 class="page-heading">Aditya M</h5>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">Home</li>
+                        <li class="breadcrumb-item">Aditya M</li>
+                    </ol>
+                </nav>
+            </div>
+            <div>
+                <!-- <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#injuryform">Injury form</button>
+                  <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#conditioningform">Conditioning Form</button>
+                </div> -->
+            </div>
+        </div>
+        <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">BATTING</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <!-- original -->
+                <!-- <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button> -->
+                <!-- added for not to click on Bowling -->
+                <button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <!-- original -->
+                <!-- <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button> -->
+                <!-- added for not to click on feilding -->
+                <button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="row">
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Matches</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">12</div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Innings</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">08</div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Runs</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">122</div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Average</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">15.25</div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Strike Rate</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-5.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">90.23</div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-md-4">
+                        <div class="app-card dash-widgets">
+                            <div class="d-flex justify-content-between">
+                                <span class="widg-name">Highest</span>
+                                <div class="widg-icon">
+                                    <img src="~/Content/images/graph-6.svg" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="widg-value">45*</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card mb-4">
+                    <div class="app-card-head">MY MATCHES</div>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="mch-box-bdr">
+                                <div class="d-flex gap-3 btm-bdr pb-3">
+                                    <h6 class="app-text-color-100 fw-500 mb-0">Tiruvallur vs Chengalpattu</h6>
+                                    <div class="fs-7 app-text-gray ms-auto">12-Jan-23</div>
+                                </div>
+                                <div class="d-flex gap-4 pt-3">
+                                    <div class="fs-7">
+                                        <p class="app-text-color-100 fw-500 mb-2">Aditya M <span class=" ps-3">45</span></p>
+                                        <p class="mb-0">Not Out</p>
+                                    </div>
+                                    <div class="ms-auto d-flex gap-3 align-items-center">
+                                        <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                        <span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>
+                                    </div>
+                                </div>
+                                <div class="table-responsive mt-4">
+                                    <table class="app-table text-center">
+                                        <thead>
+                                            <tr class="row-color">
+                                                <th>S/R</th>
+                                                <th>4's</th>
+                                                <th>6's</th>
+                                                <th>0's</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-600">75</td>
+                                                <td class="fw-600">3</td>
+                                                <td class="fw-600">0</td>
+                                                <td class="fw-600">3</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="mch-box-bdr">
+                                <div class="d-flex gap-3 btm-bdr pb-3">
+                                    <h6 class="app-text-color-100 fw-500 mb-0">Tiruvallur vs Virudhunagar</h6>
+                                    <div class="fs-7 app-text-gray ms-auto">7-Jan-23</div>
+                                </div>
+                                <div class="d-flex gap-4 pt-3">
+                                    <div class="fs-7">
+                                        <p class="app-text-color-100 fw-500 mb-2">Aditya M <span class=" ps-3">11</span></p>
+                                        <p class="mb-0">Run Out (Bharath)</p>
+                                    </div>
+                                    <div class="ms-auto d-flex gap-3 align-items-center">
+                                        <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                        <span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>
+                                    </div>
+                                </div>
+                                <div class="table-responsive mt-4">
+                                    <table class="app-table text-center">
+                                        <thead>
+                                            <tr class="row-color">
+                                                <th>S/R</th>
+                                                <th>4's</th>
+                                                <th>6's</th>
+                                                <th>0's</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-600">56</td>
+                                                <td class="fw-600">1</td>
+                                                <td class="fw-600">0</td>
+                                                <td class="fw-600">8</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="mch-box-bdr">
+                                <div class="d-flex gap-3 btm-bdr pb-3">
+                                    <h6 class="app-text-color-100 fw-500 mb-0">Tiruvallur vs Dindigul</h6>
+                                    <div class="fs-7 app-text-gray ms-auto">1-Jan-23</div>
+                                </div>
+                                <div class="d-flex gap-4 pt-3">
+                                    <div class="fs-7">
+                                        <p class="app-text-color-100 fw-500 mb-2">Aditya M <span class=" ps-3">1</span></p>
+                                        <p class="mb-0">c Dinesh B Vikram</p>
+                                    </div>
+                                    <div class="ms-auto d-flex gap-3 align-items-center">
+                                        <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                        <span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>
+                                    </div>
+                                </div>
+                                <div class="table-responsive mt-4">
+                                    <table class="app-table text-center">
+                                        <thead>
+                                            <tr class="row-color">
+                                                <th>S/R</th>
+                                                <th>4's</th>
+                                                <th>6's</th>
+                                                <th>0's</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-600">20</td>
+                                                <td class="fw-600">0</td>
+                                                <td class="fw-600">0</td>
+                                                <td class="fw-600">5</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+            </div>
+            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
+            </div>
+        </div>
+    </div>
+    <div ng-show="CurrPageInPlayer =='P-CoachComments'">
+        <h5>{{ReviewForm[0].FormName}}</h5>
+        <table ng-show="ReviewForm.length>0" id="dtBasic" class="table table-sm table-striped table-bordered table-responsive-md" cellspacing="0" style="width:100%;display: block;overflow-x: auto;white-space: nowrap;">
+            <thead class="rgba-blue-grey-strong white-text" style="text-align:center;text-transform:uppercase; ">
+                <tr>
+                    <th ng-repeat="(key,value) in ReviewForm[0]" ng-show="(key!='AutoID' && key!='FormID' && key!='FormName' && key!='Userid')" ng-if="value != null">
+                        {{value}}
+                    </th>
+                    <th>
+                        View
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center;">
+                <tr ng-repeat="day in ReviewForm " ng-if="$index > 0">
+                    <td ng-repeat="(key,value) in day" ng-if="ReviewForm[0][key] != null" ng-show="key!='AutoID' && key!='FormID' && key!='FormName' && key!='Userid'">
+                        {{value}}
+                    </td>
+                    <td ng-click="EditReportForm_Player(day.AutoID,day.FormID)">
+                        <i class="fa-sharp fa-solid fa-eye"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <div ng-show="CurrPageInPlayer =='P-ViewFormPlayer'">
+        <div id="form-render-player"></div>
+    </div>
+    <div ng-show="CurrPageInPlayer=='PlayerView-Ch2'">
+        <div class="d-flex mb-4 justify-content-between">
+            <div>
+                <h5 class="page-heading">Under 14 Boys</h5>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">Home</li>
+                        <li class="breadcrumb-item">Player</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary fs-6 d-flex align-items-center py-0 ps-1" onclick="location.href='Comparison.html';"><i class="fa-solid fa-plus px-1"></i>  <span> Comparison</span></button>
+                <button type="button" class="btn btn-outline-primary d-flex align-items-center py-0 ps-1"><i class="fa-solid fa-plus px-1"></i><span> Add Note</span></button>
+            </div>
+        </div>
+        <div class="app-card mb-4">
+            <div class="row">
+                <div class="col-md-4 col-lg-3">
+                    <div class="from-group">
+                        <label class="form-label">Select Category</label>
+                        <select class="form-select">
+                            <option selected>Under-14</option>
+                            <option value="1">Under-16</option>
+                            <option value="2">Under-19</option>
+                            <option value="3">Under-25</option>
+                            <option value="4">Senior Men</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="from-group">
+                        <label class="form-label">Select Player</label>
+                        <input type="text" class="form-control form-search" placeholder="Search Player">
+                    </div>
+                </div>
+            </div>
+            <div class="row pt-3" id="totalcontainer">
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a ng-click="CurrPageInPlayer='CoachComments-Ch2'">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Aditya M</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-1" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Aditya Kumar</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-2" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Ajay Kumar</div>
+                                <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-3" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Bharath</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-4" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Bheem K</div>
+                                <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-5" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">David J</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-6" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Kedar Yadav</div>
+                                <span class="fs-7 app-text-gray">Fast Bowler</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-7" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Manigandan</div>
+                                <span class="fs-7 app-text-gray">Fast Bowler</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-8" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Manish K</div>
+                                <span class="fs-7 app-text-gray">Off Spinner</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-9" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">P Prateek</div>
+                                <span class="fs-7 app-text-gray">Leg Break</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-10" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Prakash</div>
+                                <span class="fs-7 app-text-gray">Leg Break</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-11" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Pranav T</div>
+                                <span class="fs-7 app-text-gray">Wicketkeeper</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-12" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-show="CurrPageInPlayer=='CoachComments-Ch2'">
+
+        <div class="app-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-auto">
+                    <!-- <img src="assets/images/vs-1.webp" class="prof-img"> -->
+                    <img src="~/Content/images/vs.jpg" class="prof-img">
+                </div>
+                <div class="col-md-auto">
+                    <p class="text-label mb-1">Name</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Aditya M</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Bat Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">RHB</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Bowl Cat</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Pace</div>
+                </div>
+                <div class="col-md-auto col-12 mx-md-auto">
+                    <p class="text-label mb-1">Bowl Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Right Arm Medium</div>
+                </div>
+            </div>
+
+
+        </div>
+        <h6 class="text-primary pt-5">Uploaded Videos</h6>
+
+        <div style="display: grid; grid-template-columns: auto auto auto auto">
+            <div class="image-thumb-new" style="width: 15rem; margin-top: 17px;" ng-repeat="m in PlaylistData" >
+                <div class=" d-flex justify-content-between" style="color: #fff; align-items: center; margin-top: 60px; " >
+                    <h5 class="card-title">{{m.VIDEONAME}}</h5>
+                    <i class="fa-sharp fa-solid fa-paper-plane fa-lg" style="cursor:pointer" ng-click="shareVideo(m.VIDEONAME,m.VIDEOPATH,m.AUTOID)"></i>
+                </div>
+            </div>
+        </div>
+        @*<div class="" style="width:100%">
+            <div style="padding-top:10px">
+                <div class="thumb-image-box" style="padding:0">
+                    <div style="display:grid">
+                        <div style="width: 200px; margin-right: 10px; height: 125px;grid-template-columns:auto auto auto auto" ng-repeat="m in PlaylistData">
+                            <div class="image-thumb" style="height: 100%; width: 100%; " ng-click="imgClick(m.AUTOID,m.VIDEOPATH)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        {{m.VIDEONAME}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>*@
+    </div>
+</div>

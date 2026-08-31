@@ -1,0 +1,148 @@
+﻿
+@{
+    ViewBag.Title = "PreviousUploads";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-controller="previousUploadsController" ng-init="pageLoad('VA-VIDEOPREVIOUSUPLOAD')">
+    <div class="row">
+        <div class="mb-3 col-lg-3 col-md-6 col-sm-12">
+            <div class="form-group">
+                <label class="fw-600">Player</label>
+                <select id="mySelect" class="form-select js-example-basic-single">
+                    <option value="">Choose Player..</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="margin-top-25" ng-show="PlayerSelected">
+        <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-net-session" type="button" role="tab" aria-controls="pills-home" aria-selected="true" ng-click="VidCategory_Change('Batting')">BATTING</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-match-video" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ng-click="VidCategory_Change('Bowling')">BOWLING</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-analysed-video" type="button" role="tab" aria-controls="pills-contact" aria-selected="false" ng-click="VidCategory_Change('WicketKeeper')">WICKET-KEEPER</button>
+            </li>
+        </ul>
+
+        <div class="tab-content text-end" id="pills-tabContent">
+            <div class="d-flex flex-wrap gap-2 justify-content-end mb-3">
+                <div>
+                    <select ng-model="sortCriteria" class="form-select form-select-sm" ng-init="sortCriteria='DisplayName'" ng-change="updateSortOrder()">
+                        <option value="DisplayName">Name</option>
+                        <option value="UploadedTime">Uploaded Time</option>
+                    </select>
+
+                </div>
+                <div>
+                    <select ng-model="sortOrder" ng-init="sortOrder='asc'" class="form-select form-select-sm" ng-change="updateSortOrder()">
+                        <option value="asc">ASC</option>
+                        <option value="desc">DESC</option>
+                    </select>
+                </div>
+                
+            </div>
+            <div class="tab-pane fade show active" id="pills-net-session" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0" ng-show="VidCategory=='Batting'">
+
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered| orderBy:sortFunction">
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%;position:relative">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-match-video" role="tabpanel" aria-labelledby="pills-match-video" tabindex="0" ng-show="VidCategory=='Bowling'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered| orderBy:sortFunction" @*ng-show="m.VideoCategory=='MATCH VIDEO'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show active" id="pills-analysed-video" role="tabpanel" aria-labelledby="pills-analysed-video" tabindex="0" ng-show="VidCategory=='WicketKeeper'">
+                <div class="grid-container cursor-pointer">
+                    <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered| orderBy:sortFunction" @*ng-show="m.VideoCategory=='ANALYSED VIDEO'"*@>
+                        <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%">
+                            <div class="d-flex gap-3 folder-icon">
+                                <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                    {{m.DisplayName}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+
+    <div class="modal fade" id="videoModalnew" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" ng-click="CloseVideonew()" style="background-color: #eb631b"> </button>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12 pr-1">
+                            <div class="modal-title  videotitle" style="">
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:5px;">Batsman: {{PlayingVideolist[VideoPlayingIndex].UID}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:30px;">Bowler: {{PlayingVideolist[VideoPlayingIndex].BowlerName}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:left;padding-left:30px;">Innings: {{PlayingVideolist[VideoPlayingIndex].InningsID}}</div>
+                                <div class="" style="font-weight:bold;color:#fff;float:right;padding-right:5px;">Runs: {{PlayingVideolist[VideoPlayingIndex].Runs}}</div>
+                            </div>
+                            <div class="mb-0 p-0 mission-statement">
+
+                                <video id="VideoPlayernew" style="width:100%" src="" type="video/mp4" poster="~/Content/images/PalayerBackground.png" onpause="Pause()" onload="OnLoad()" onplay="Play()" uploadfile class="video-fluid z-depth-1" controls autoplay onended="angular.element(this).scope().clickNextVideonew()"></video>
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 pl-0" style="padding-right: 13px;">
+                            <div class="table-responsive " style="height: 505px; overflow-x: auto;">
+                                <table class="table  table-hover videoTable">
+                                    <thead>
+                                        <tr class="HeaderFont">
+                                            <th scope="col">VIDEO NAME</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody ng-repeat="m in PlayingVideolist | orderBy : 'MatchDate' | limitTo:50 : (VideoPlayingIndex <10?0:VideoPlayingIndex-10)  ">
+                                        <tr class="" ng-class="{'currentvideo': CurrentVideoPlay.Videoid==m.Videoid}" ng-click="VideoPlayIndexnew(m.Videoid)">
+                                            <td scope="row" class="">{{m.DisplayName}}</td>
+
+                                        </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<script src="~/Scripts/main/VideoAnalyst.js?v=0.1"></script>

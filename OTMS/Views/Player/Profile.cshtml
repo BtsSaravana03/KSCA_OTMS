@@ -1,0 +1,620 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<link href="~/Content/CoachComments.css" rel="stylesheet" />
+<link href="~/Content/PlayerProfileV2.css" rel="stylesheet" />
+<div ng-controller="ProfileController" ng-init="pageLoad()" class="parent-container">
+    <div class="row">
+        <div class="col-lg-3 mt-3" ng-show="!isPlayer">
+            <select class="player-select">
+            </select>
+        </div>
+        <div class="col-lg-2 mt-3" ng-show="!isPlayer">
+            <select class="age-category">
+            </select>
+        </div>
+
+        <div class="col-lg-2 mt-3">
+            <select class="form-select form-select-md" ng-model="format" ng-change="switchFunction(panel)">
+                <option value="TWODAY">Multiday</option>
+                <option value="ONEDAY">1 day League</option>
+                <option value="T20">T20</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="profile-box" style="width: 100%; background-image: linear-gradient(-225deg, #7DE2FC 0%, #B9B6E5 100%); color: #2b5876; padding: 20px; border-radius: 10px; margin-top: 30px; " ng-show="PlayerSelected">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; row-gap: 20px;">
+
+
+            <div class="player-info">
+                <h4 class="fw-600" style="font-size: xxx-large;">{{profile[0][0].Name}}</h4>
+                <div class="d-flex gap-3 mt-3">
+                    <div title="Age Category">
+                        <h5>{{profile[0][0].AgeCategory?profile[0][0].AgeCategory:'-'}}</h5>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-circle fs-10"></i>
+                    </div>
+                    <div title="Batting Style">
+                        <h5>{{profile[0][0].BattingStyle?profile[0][0].BattingStyle:'-'}}</h5>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-circle fs-10"></i>
+                    </div>
+                    <div title="Bowling Style">
+                        <h5>{{profile[0][0].BowlingStyle?profile[0][0].BowlingStyle:'-'}}</h5>
+                    </div>
+                </div>
+
+            </div>
+            <div style="align-content: end;" ng-show="!isPlayer">
+                <div class="d-flex gap-2">
+                    <div ng-click="getTrackerByMonth()">
+                        <a href="#Comments" class="btn btn-light" style="color: #2b5876" data-bs-toggle="modal" data-bs-target="#monthyTrackerModal"><i class="fa-solid fa-calendar-days fa-lg"></i>  Monthly Tracker</a>
+                    </div>
+                    @*<div>
+                            <a href="#Comments" class="btn btn-light" style="color: #2b5876"><i class="fa-solid fa-comment-plus fa-lg"></i>  Add Comments</a>
+                        </div>*@
+                    <div>
+                        <input id='fileid' type='file' hidden />
+                        <button class="btn btn-light text-dark" ng-click="openDialog()"><i class="fa-solid fa-upload"></i> Upload Report</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background-color: #f1f1f4; padding: 15px 0px; margin: 30px 0px;" ng-show="PlayerSelected">
+        <ul class="nav nav-pills justify-content-start" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab player-menu" name="ur-btn">
+            <li class="nav-item" role="presentation" ng-show="!isPlayer">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-1" type="button" role="tab" ng-click="switchFunction('EM')" ng-class="{'active': !isPlayer}">Evaluation Metrics</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link " data-bs-toggle="pill" data-bs-target="#pills-2" type="button" role="tab" ng-click="switchFunction('PS')" ng-class="{'active': isPlayer}">Performance Stats </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-3" type="button" role="tab" ng-click="switchFunction('F')">Fitness</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-4" type="button" role="tab" ng-click="switchFunction('PHE')">Psychological Evaluation</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-5" type="button" role="tab" ng-click="switchFunction('RP')">Rehab Plan</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-6" type="button" role="tab" ng-click="switchFunction('V')">Videos</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-7" type="button" role="tab" ng-click="switchFunction('TL')">Timeline</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-9" type="button" role="tab" ng-click="switchFunction('MTR')">Monthly Tracker</button>
+            </li>
+            <li class="nav-item" role="presentation" ng-show="!isPlayer">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-8" type="button" role="tab" ng-click="switchFunction('PF')">My Reports</button>
+            </li>
+        </ul>
+
+
+
+    </div>
+    <div class="tab-content mb-5" id="pills-tabContent" ng-show="PlayerSelected">
+        <div class="tab-pane fade" id="pills-1" role="tabpanel" tabindex="0" ng-class="{'show': !isPlayer,'active':!isPlayer}">
+            <section id="Evaluation-Metrics">
+                <div class="row mt-5">
+                    <h5 class="text-center text-primary margin-top-25 fw-600">BATTING</h5>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-overallBatting"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-Last5Batting"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12  margin-top-25 position-relative" id="Overall_Gauge" style="top: 55px;">
+                        <canvas id="Gauge-overall"></canvas>
+                        <label class="gauge-rating" ng-show="gauge1value != 0 && BattingOverall">{{gauge1Rating}}<br /><span>{{gauge1value}}%</span></label>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <h5 class="text-center text-primary margin-top-25 fw-600">BOWLING</h5>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-overallBowling"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-Last5Bowling"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12 margin-top-25 position-relative" id="Bowling_Gauge" style="top: 55px;">
+                        <canvas id="Gauge-last5"></canvas>
+                        <label class="gauge-rating" ng-show="gauge2value != 0 && BowlingOverall">{{gauge2Rating}}<br /><span>{{gauge2value}}%</span></label>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <h5 class="text-center text-primary margin-top-25 fw-600">WICKET KEEPING</h5>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-overallWk"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                        <canvas id="barChart-Last5Wk"></canvas>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12 margin-top-25 position-relative" style="top: 55px;">
+                        <canvas id="Gauge-last5Wk"></canvas>
+                        <label class="gauge-rating" ng-show="gauge3value != 0 && WkOverall">{{gauge3Rating}}<br /><span>{{gauge3value}}%</span></label>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+        <div class="tab-pane fade" id="pills-2" role="tabpanel" tabindex="0" ng-class="{'show': isPlayer,'active':isPlayer}">
+            <section id="Performance-Stats">
+                <div ng-show="bestBattingPerformance.length>0">
+                    <h2 class="text-center text-primary margin-top-25 fw-600">BATTING</h2>
+                    <div class="row margin-top-25">
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Matches</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BattingStats[0].Match}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Innings</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BattingStats[0].Innings}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Runs</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BattingStats[0].Runs}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Average</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BattingStats[0].Average}}</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row margin-top-25">
+
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-4 overflow-auto">
+                            <h5 class="mt-2 mb-3 text-center text-primary">RECENT MATCH STATS</h5>
+                            <table class="table-border table table-sm" @*id="keywords"*@>
+                                <thead>
+                                    <tr class="table-primary">
+                                        <th>MATCH</th>
+                                        <th>VENUE</th>
+                                        <th>DATE</th>
+                                        <th>RUNS</th>
+                                        <th>BALLS</th>
+                                        <th>4S</th>
+                                        <th>6S</th>
+                                        <th>SR</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="m in bestBattingPerformance">
+                                        <td>{{m.Match}}</td>
+                                        <td>{{m.Venue}}</td>
+                                        <td>{{m.Date}}</td>
+                                        <td>{{m.Score}}</td>
+                                        <td>{{m.Balls}}</td>
+                                        <td>{{m._4s}}</td>
+                                        <td>{{m._6s}}</td>
+                                        <td>{{m.SR}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-lg-2 mt-4 d-none"></div>
+                        <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BatDismissal.length>0">
+                            <canvas id="pieChart-batwkt"></canvas>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BattingSuggestionPie.length>0">
+                            <canvas id="pieChart-BattingSugession"></canvas>
+                        </div>
+                        <div class="col-lg-2 mt-4 d-none"></div>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div ng-show="bestBowlingPerformance.length>0">
+                    <h2 class="text-center text-primary margin-top-25 fw-600">BOWLING</h2>
+                    <div class="row margin-top-25">
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Matches</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BowlingStats[0].Mts}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Overs</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BowlingStats[0].Overs}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Wickets</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BowlingStats[0].Wkts}}</div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-md-4">
+                            <div class="app-card dash-widgets">
+                                <div class="d-flex justify-content-between">
+                                    <span class="widg-name">Economy</span>
+                                    <div class="widg-icon">
+                                        <img src="~/Content/images/graph-5.svg" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="widg-value">{{BowlingStats[0].Econ}}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-top-25">
+
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-4 overflow-auto">
+                            <h5 class="mt-2 mb-3 text-center text-primary">RECENT MATCH STATS</h5>
+                            <table class="table-border table table-sm" @*id="keywords"*@>
+                                <thead>
+                                    <tr class="table-primary">
+                                        <th>MATCH</th>
+                                        <th>VENUE</th>
+                                        <th>DATE</th>
+                                        <th>OVERS</th>
+                                        <th>MAIDEN</th>
+                                        <th>WKT/RUNS</th>
+                                        <th>ECONOMY</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="m in bestBowlingPerformance">
+                                        <td>{{m.Match}}</td>
+                                        <td>{{m.Venue}}</td>
+                                        <td>{{m.Date}}</td>
+                                        <td>{{m.Overs}}</td>
+                                        <td>{{m.Maiden}}</td>
+                                        <td>{{m.BBI}}</td>
+                                        <td>{{m.Econ}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-lg-2 mt-4 d-none"></div>
+                        <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BowlDismissal.length>0">
+                            <canvas id="pieChart-bowlDismissal"></canvas>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BowlingSuggestionPie.length>0">
+                            <canvas id="pieChart-BowlingSugession"></canvas>
+                        </div>
+                        <div class="col-lg-2 mt-4 d-none"></div>
+                    </div>
+                </div>
+                <br /><br />
+            </section>
+        </div>
+        <div class="tab-pane fade" id="pills-3" role="tabpanel" tabindex="0">
+            <div id="FitnessContainer"></div>
+        </div>
+        <div class="tab-pane fade" id="pills-4" role="tabpanel" tabindex="0">
+            <div class="card-flex">
+                <div class="physio-card" ng-repeat="m in CouncilData">
+                    <a class="card1" target="_blank" href="~/MedicCouncil/PlayerReport?aid={{m.AutoId}}&ab={{m.ABILITY_TO_HANDLE_PRESSURE}}&am={{m.ACHIEVEMENT_MOTIVATION}}&c={{m.COMMITMENT}}&f={{m.FOCUS}}&mt={{m.MENTAL_TOUGHNESS}}&se={{m.SELF_ESTEEM}}">
+                        @*<p class="fw-600 text-uppercase">{{m.PLAYERNAME}}</p>*@
+                        <p class="small mt-2">
+                            ABILITY TO HANDLE PRESSURE: <strong>{{m.ABILITY_TO_HANDLE_PRESSURE}}</strong>
+                            <br />
+                            ACHIEVEMENT MOTIVATION: <strong>{{m.ACHIEVEMENT_MOTIVATION}}</strong>
+                            <br />
+                            COMMITMENT: <strong>{{m.COMMITMENT}}</strong>
+                            <br />
+                            FOCUS: <strong>{{m.FOCUS}}</strong>
+                            <br />
+                            MENTAL TOUGHNESS: <strong>{{m.MENTAL_TOUGHNESS}}</strong>
+                            <br />
+                            SELF ESTEEM: <strong>{{m.SELF_ESTEEM}}</strong>
+                        </p>
+                        <p class="small mt-2">
+                            Submitted: <strong>{{m.SubmittedBy}}</strong>
+                            <br />
+                            On: <strong>{{m.LASTSUBMITTED}}</strong>
+                        </p>
+                        <div class="go-corner" target="_blank" href="~/MedicCouncil/PlayerReport?aid={{m.AutoId}}&ab={{m.ABILITY_TO_HANDLE_PRESSURE}}&am={{m.ACHIEVEMENT_MOTIVATION}}&c={{m.COMMITMENT}}&f={{m.FOCUS}}&mt={{m.MENTAL_TOUGHNESS}}&se={{m.SELF_ESTEEM}}">
+                            <div class="go-arrow">
+                                →
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-5" role="tabpanel" tabindex="0">
+            <div class="card-flex" ng-show="RehabData.length>0">
+                <div class="card" ng-repeat="m in RehabData">
+                    <h3 class="card__title" style="text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{m.Files.split('-')[0]}}
+                    </h3>
+                    <p class="card__content">Uploaded By: <strong>{{m.UploadedBy}}</strong> </p>
+                    <div class="card__date">
+                        {{m.UploadedDate}}
+                    </div>
+                    <div class="card__arrow" ng-click="downloadFile(m.Files)">
+                        <i class="fa-duotone fa-download fa-lg text-light"></i>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="RehabData.length===0">
+                <h5 class=""></h5>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-6" role="tabpanel" tabindex="0">
+            <div class="grid-container cursor-pointer">
+                <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas_Filtered">
+                    <div class="thumb-image-new" ng-click="ScorecardPlay(m.Videoid,'',m.trim)" style="height: 100%;position:relative">
+                        <div class="d-flex gap-3 folder-icon">
+                            <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                                {{m.DisplayName}}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-7" role="tabpanel" tabindex="0">
+            <div class="timeline">
+                <div class="timeline-container" ng-repeat="m in timeline" ng-class-odd="'left'" ng-class-even="'right'">
+                    <div class="date">{{m.Month}} {{m.Year}}</div>
+                    <i class="icon fa-duotone fa-people-group"></i>
+                    <div class="content">
+                        <h2 class="fw-600">{{m.CompName}}</h2>
+                        <p style="color: #2b5876;font-weight:bold">{{m.Team}}</p>
+                        @*<p>
+                                AgeCategory: {{m.AgeGroup?m.AgeGroup:'-'}}
+                            </p>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-8" role="tabpanel" tabindex="0" ng-show="!isPlayer">
+            <div class="card-flex">
+                <div class="card" ng-repeat="m in PlayerReportData">
+                    <h3 class="card__title" style="text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{m.Files.split('-')[0]}}
+                    </h3>
+                    <p class="card__content">Uploaded By: <strong>{{m.UploadedBy}}</strong> </p>
+                    <div class="card__date">
+                        {{m.UploadedDate}}
+                    </div>
+                    <div class="card__arrow" ng-click="downloadPlayerUpload(m.Files)">
+                        <i class="fa-duotone fa-download fa-lg text-light"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-9" role="tabpanel" tabindex="0">
+            <div class="container-fluid">
+                @*<div class="month-tracker-timeline" ng-repeat="m in TrackerData">
+                        <div class="month-tracker-timeline-month">
+                            {{m.Month}}, {{m.Year}}
+                        </div>
+                        <div class="month-tracker-timeline-section">
+                            <div class="month-tracker-timeline-date">
+                                {{m.formattedDate}}
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <div class="month-tracker-timeline-box">
+                                        <div class="month-tracker-box-title">
+                                            <i class="fa fa-tasks text-success" aria-hidden="true"></i> Comments
+                                        </div>
+                                        <div class="month-tracker-box-content">
+                                            <div class="month-tracker-box-item mt-3"><div ng-bind-html="m.Comment| to_trusted"></div></div>
+                                        </div>
+                                        <div class="month-tracker-box-footer">- {{m.UserName}}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>*@
+                <div ng-repeat="(monthYear, dates) in groupedData">
+                    <div class="month-tracker-timeline">
+                        <div class="month-tracker-timeline-month">
+                            {{monthYear}}
+                        </div>
+                        <div ng-repeat="(date, comments) in dates">
+                            <div class="month-tracker-timeline-section">
+                                <div class="month-tracker-timeline-date">
+                                    {{date}}
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12 col-lg-6 mt-2" ng-repeat="comment in comments">
+                                        <div class="month-tracker-timeline-box">
+                                            <div class="month-tracker-box-title">
+                                                <i class="fa fa-tasks text-success" aria-hidden="true"></i> Comments
+                                            </div>
+                                            <div class="month-tracker-box-content">
+                                                <div class="month-tracker-box-item mt-3">
+                                                    <div ng-bind-html="comment.Comment | to_trusted"></div>
+                                                </div>
+                                            </div>
+                                            <div class="month-tracker-box-footer">- {{comment.UserName}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="Comments" ng-show="PlayerSelected">
+        <div class="comments-container" ng-show="!isPlayer || (isPlayer && commentsSection.length>0)">
+            <h4 class="fw-600">COMMENTS</h4>
+            <div ng-show="!isPlayer">
+                <form autocomplete="off">
+                    <div class="mb-3 comment-box-text mt-4" style="padding-left:30px">
+                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" ng-model="commentText" placeholder="Add Comment"></textarea>
+                    </div>
+                    <div class="comment-box-text d-flex flex-row-reverse">
+                        <button class="btn btn-sm btn-primary" ng-click="addComment()">POST COMMENT <i class="fa-regular fa-paper-plane-top"></i></button>
+                    </div>
+                </form>
+            </div>
+            <div ng-show="commentsSection.length>0">
+
+
+                <ul id="comments-list" class="comments-list">
+                    <li ng-repeat="m in commentsSection">
+                        <div class="comment-main-level">
+                            <div class="comment-avatar">
+                                <img src="~/Content/images/palyer-small.png" />
+                            </div>
+                            <div class="comment-box">
+                                <div class="comment-head">
+                                    <h6 class="comment-name text-uppercase"><a href="#">{{m.USERNAME}}</a></h6>
+                                    <span class="comment-end">{{m.Time}}</span>
+                                </div>
+                                <div class="comment-content">
+                                    {{m.COMMENTS}}
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade custom-model" id="monthyTrackerModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">{{profile[0][0].Name}}</h5>
+                    <button type="button" class="btn-close" id="monthyTrackerModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-lg-3">
+                            <select id="monthSelect" class="form-select form-select-sm" ng-change="getTrackerByMonth()" ng-model="monthSelect">
+                                <option value="{{m}}" ng-repeat="m in monthNames">{{m}}</option>
+                            </select>
+
+                        </div>
+                        <div class="col-lg-3">
+                            <select id="yearSelect" class="form-select form-select-sm" ng-change="getTrackerByMonth()" ng-model="yearSelect">
+                                <option value="{{m}}" ng-repeat="m in Years">{{m}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="editor-container" class="quill-editor-modal mb-3"></div>
+
+                    <div class="custom-modal-footer-btn">
+                        <button class="btn btn-sm btn-success" id="saveMonthlyTracker" ng-click="saveMonthlyTracker()">Save</button>
+                        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="modal fade" id="videoModalnew" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" ng-click="CloseVideonew()" style="background-color: #eb631b"> </button>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12 pr-1">
+
+                            <div class="mb-0 p-0 mission-statement">
+
+                                <video id="VideoPlayernew" style="width:100%" src="" type="video/mp4" uploadfile class="video-fluid z-depth-1" controls autoplay onended="angular.element(this).scope().clickNextVideonew()"></video>
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 pl-0" style="padding-right: 13px;">
+                            <div class="table-responsive " style="height: 505px; overflow-x: auto;">
+                                <table class="table  table-hover videoTable">
+                                    <thead>
+                                        <tr class="HeaderFont">
+                                            <th scope="col">VIDEO NAME</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody ng-repeat="m in PlayingVideolist | orderBy : 'MatchDate' | limitTo:50 : (VideoPlayingIndex <10?0:VideoPlayingIndex-10)  ">
+                                        <tr class="" ng-class="{'currentvideo': CurrentVideoPlay.Videoid==m.Videoid}" ng-click="VideoPlayIndexnew(m.Videoid)">
+                                            <td scope="row" class="">{{m.DisplayName}}</td>
+
+                                        </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<script src="~/Scripts/Gauge.js"></script>
+<script src="~/Scripts/chart.js"></script>
+<script src="~/Scripts/chartLabels.js"></script>
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script src="~/Scripts/main/PlayerV2.js"></script>
+

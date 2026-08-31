@@ -1,0 +1,305 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .SumoSelect {
+        width: 100%;
+    }
+    #search-results_filter{
+        margin-bottom:10px;
+    }
+</style>
+<div ng-controller="PlayerRegister" ng-init="pageLoadRegisterPlayer('A-RegisterPlayers')">
+    <h5 class=" text-primary" ng-show="UserId=='1'||UserId=='39'">Register New Player</h5>
+    <form autocomplete="off">
+        <div ng-show="UserId=='1'||UserId=='39'">
+            <div class="my-4 row">
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">UID</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Player_UID_Admin" onkeypress="RestrictSpaceSpecial(event)">
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">PlayerName</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Player_Name_Admin">
+                </div>
+                <div class="mb-3 tournament-dd">
+                    <div>
+                        <select class="form-select" id="MultipleAssignUser" multiple name="AssignUser[]" ng-model="Category_Admin">
+                            <option value="U-14">U-14</option>
+                            <option value="U-16">U-16</option>
+                            <option value="U-19">U-19</option>
+                            <option value="U-23">U-23</option>
+                            <option value="Senior">Senior</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tournament-dd">
+                    <div class="input-group input-group-sm mb-3 ">
+                        <label class="input-group-text" for="inputGroupSelect01">Batting Style</label>
+                        <select class="form-select" id="Batting_Style_ID" ng-model="Batting_Style_ID_Admin">
+                            <option value="0"></option>
+                            <option value="1">Right Hand Batsman</option>
+                            <option value="2">Left Hand Batsman</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <label class="input-group-text" for="Bowling_Style_ID">Bowling Style</label>
+                    <select class="form-select" id="Bowling_Style_ID" ng-model="Bowling_Style_ID_Admin">
+                        <option value="0"></option>
+                        <option value="{{m.BowlingTypeID}}" ng-repeat="m in BowlingMaster">{{m.Description}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <label class="input-group-text" for="inputGroupSelect01">Role</label>
+                    <select class="form-select" id="inputGroupSelect01" ng-model="Role_Admin">
+                        <option value="0"></option>
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="Wicket Keeper">Wicket Keeper</option>
+                        <option value="All Rounder">All Rounder</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6 d-none">
+                    <label class="input-group-text" for="inputGroupSelect01">Pace or Spin</label>
+                    <select class="form-select" id="inputGroupSelect01" ng-model="Pace_Spin_Admin">
+                        <option value="0"></option>
+                        <option value="1">Pace</option>
+                        <option value="2">Spin</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Date of Birth</span>
+                    <input type="date" class="form-control" id="Player_DOB">
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <label class="input-group-text" for="inputGroupSelect01">Gender</label>
+                    <select class="form-select" id="inputGroupSelect01" ng-model="Gender_Admin">
+                        <option value="1">Male</option>
+                        <option value="2">Female</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6 d-none">
+                    <label class="input-group-text" for="inputGroupSelect01">Bowling Type Group ID</label>
+                    <select class="form-select" id="inputGroupSelect01" ng-model="Bowling_Type_Group_ID_Admin">
+                        <option value="0"></option>
+                        <option value="1">RAP</option>
+                        <option value="2">LAP</option>
+                        <option value="3">RAOS</option>
+                        <option value="4">SLAO</option>
+                        <option value="5">RALB</option>
+                        <option value="6">LAC</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">FSA ID</span>
+                    <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="FSA_Id_Admin">
+                </div>
+                <div class="col-lg-6"></div>
+
+                <div class="col-lg-2">
+                    <button class="btn btn-sm" name="ur-btn" ng-click="createRegisterPlayersAdmin(FSA_Id_Admin,Player_Name_Admin, Player_UID_Admin, Category_Admin, Batting_Style_ID_Admin, Bowling_Style_ID_Admin, Role_Admin, Pace_Spin_Admin, Bowling_Type_Group_ID_Admin)">Register Player</button>
+                </div>
+            </div>
+            <hr style="border-top: 1px dotted black;" />
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="input-group input-group-sm mb-4">
+                        <label class="input-group-text">Team Filter</label>
+                        <select class="form-select form-select-sm" aria-label="Default select example" ng-model="selectedTeamId" ng-change="onTeamFilter(selectedTeamId)">
+                            <option value="">All Players</option>
+                            <option value="{{m.Teamid}}" ng-repeat="m in Teams | orderBy:'Teamname'" ng-show="m.Teamid">{{m.Teamname}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group input-group-sm mb-3 w-25 d-none">
+                    <span class="input-group-text" id="inputGroup-sizing-sm"><i class="fa-regular fa-magnifying-glass"></i></span>
+                    <input type="search" class="form-control" id="searchInput" placeholder="Search..." ng-model="searchText">
+                </div>
+            </div>
+        </div>
+    </form>
+    <form autocomplete="off">
+        <div>
+            <table class="table table-bordered table-striped text-center" id="search-results">
+                <thead class="table-primary">
+                    <tr>
+                        <th class="text-center">Player ID</th>
+                        <th class="text-center">UID</th>
+                        <th class="text-center">FSA ID</th>
+                        <th class="text-center">Player Name</th>
+                        <th class="text-center">Category</th>
+                        <th class="text-center">Batting Style</th>
+                        <th class="text-center">Bowling Style</th>
+                        <th class="text-center">Role</th>
+                        <th class="text-center">Edit</th>
+                        <th class="text-center" id="hideheader">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl" style="max-width:50%">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">EDIT PLAYER</h5>
+                        <button type="button" class="btn-close" id="PlayerEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3 col-lg-1">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">PlayerID</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" disabled ng-model="SelectedPlayer_ID_Admin">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">UID</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedPlayer_UID_Admin" onkeypress="RestrictSpaceSpecial(event)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">FSA ID</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedFSA_Admin">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">PlayerName</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedPlayer_Name_Admin">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    @*<label class="input-group-text" for="inputGroupSelect01">Category Role</label>*@
+                                    @*<select class="form-select SlectBox" id="SlectBoxEdit" ng-model="SelectedCategory_Admin">
+                                        <option value="U-16">U-16</option>
+                                        <option value="U-19">U-19</option>
+                                        <option value="U-23">U-23</option>
+                                        <option value="Senior">Senior</option>
+                                    </select>*@
+                                    <select class="form-select" id="MultipleAssignUser_Edit" multiple name="AssignUser1[]" ng-model="SelectedCategory_Admin">
+                                        <option value="U-14">U-14</option>
+                                        <option value="U-16">U-16</option>
+                                        <option value="U-19">U-19</option>
+                                        <option value="U-23">U-23</option>
+                                        <option value="Senior">Senior</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Batting Style</label>
+                                    <select class="form-select" id="SelectedBatting_Style_ID" ng-model="SelectedBatting_Style_ID_Admin">
+                                        <option value="0"></option>
+                                        <option value="1">Right Hand Batsman</option>
+                                        <option value="2">Left Hand Batsman</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Bowling Style</label>
+                                    <select class="form-select" id="SelectedBowling_Style_ID" ng-model="SelectedBowling_Style_ID_Admin">
+                                        <option value="0"></option>
+                                        <option value="{{m.BowlingTypeID}}" ng-repeat="m in BowlingMaster">{{m.Description}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Role</label>
+                                    <select class="form-select" id="inputGroupSelect01" ng-model="SelectedRole_Admin">
+                                        <option value="0"></option>
+                                        <option value="Batsman">Batsman</option>
+                                        <option value="Bowler">Bowler</option>
+                                        <option value="Wicket Keeper">Wicket Keeper</option>
+                                        <option value="All Rounder">All Rounder</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 d-none">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Pace or Spin</label>
+                                    <select class="form-select" id="inputGroupSelect01" ng-model="SelectedPace_Spin_Admin">
+                                        <option value="0"></option>
+                                        <option value="1">Pace</option>
+                                        <option value="2">Spin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">Date of Birth</span>
+                                    <input type="date" class="form-control" id="SelectedPlayer_DOB">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Gender</label>
+                                    <select class="form-select" id="inputGroupSelect01" ng-model="Selected_Gender_Admin">
+                                        <option value="1">Male</option>
+                                        <option value="2">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-none">
+                            <div class="col-lg-12">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Bowling Type Group ID</label>
+                                    <select class="form-select" id="inputGroupSelect01" ng-model="SelectedBowling_Type_Group_ID_Admin">
+                                        <option value="0"></option>
+                                        <option value="1">RAP</option>
+                                        <option value="2">LAP</option>
+                                        <option value="3">RAOS</option>
+                                        <option value="4">SLAO</option>
+                                        <option value="5">RALB</option>
+                                        <option value="6">LAC</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesRegisterPlayersAdmin(SelectedPlayer_ID_Admin, SelectedPlayer_UID_Admin, SelectedPlayer_Name_Admin, SelectedCategory_Admin, SelectedBatting_Style_ID_Admin, SelectedBowling_Style_ID_Admin, SelectedRole_Admin, SelectedPace_Spin_Admin, SelectedBowling_Type_Group_ID_Admin,SelectedFSA_Admin)">Save changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="~/Scripts/main/Admin.js"></script>
+<script>
+    angular.element('#MultipleAssignUser').select2({
+        placeholder: "Select Age Category",
+        allowClear: true,
+        width: '100%',
+
+    });
+    function RestrictSpaceSpecial(event) {
+        var regex = new RegExp("^[a-zA-Z0-9]+$");
+        var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+        if (!regex.test(key)) {
+            event.preventDefault();
+            return false;
+        }
+    }
+
+</script>
+

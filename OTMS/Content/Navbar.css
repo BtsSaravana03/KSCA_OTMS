@@ -1,0 +1,789 @@
+﻿
+
+
+.ur-btn.primary:hover {
+    background-color: #0948b3 !important
+}
+
+.btn-sm.ur-btn.primary {
+    background-color: #0948b3 !important;
+    color: #fff !important;
+}
+
+.btn-sm.primary {
+    background-color: #0948b3 !important;
+    color: #fff !important;
+    padding:8px;
+}
+
+
+/*NAVBAR BLUE*/
+
+.app-wrapper > .blue {
+    background-color: #071952 !important;
+}
+
+    .app-wrapper > .blue > div > div > div > form > .easy-autocomplete > input {
+        background-color: #071952 !important;
+        border: 2px solid #fff;
+        color: #fff;
+    }
+
+        .app-wrapper > .blue > div > div > div > form > .easy-autocomplete > input::placeholder {
+            color: #fff !important;
+        }
+
+    .app-wrapper > .blue > div > div > button {
+        background-color: #071952 !important;
+        border: 2px solid #fff !important;
+    }
+
+    .app-wrapper > .blue > div > div > h5 {
+        color: #fff !important;
+    }
+
+    .app-wrapper > .blue > div > div > small {
+        color: #bdbdbd !important;
+    }
+
+    .app-wrapper > .blue .menu-toggle-btn svg {
+        color: #fff !important;
+    }
+
+    .app-wrapper > .blue .dropdown > ul {
+        background: #071952;
+    }
+
+    .app-wrapper > .blue .dropdown .dropdown-menu .profile-name {
+        color: #fff !important;
+    }
+
+    .app-wrapper > .blue .dropdown .dropdown-menu .dropdown-item {
+        color: #fff !important;
+    }
+
+        .app-wrapper > .blue .dropdown .dropdown-menu .dropdown-item:hover {
+            background-color: #fff !important;
+            color: #071952 !important;
+        }
+
+
+    .app-wrapper > .blue .dropdown .dropdown-menu .squares-parent .squares .child-square:hover {
+        transform: scale(1.1);
+    }
+
+    .app-wrapper > .blue .dropdown .dropdown-menu .squares-parent:hover {
+        background-color: #071952 !important;
+    }
+
+
+.app-side-menu.blue {
+    background: #071952 !important;
+    border-right: 1px solid #6c6f77;
+}
+
+#appFooter.blue {
+    background: #071952 !important;
+}
+
+.ur-btn.blue:hover {
+    background-color: #071952 !important
+}
+
+.plr-tab.blue {
+    border: 2px solid #1137b0 !important;
+}
+
+    .plr-tab.blue .nav-link.active {
+        background-color: #1137b0 !important;
+        color: #fff !important;
+    }
+
+
+.table-bg-row.blue {
+    background-color: #304893 !important;
+}
+
+
+.btn-sm.ur-btn.blue {
+    background-color: #1137b0 !important;
+    color: #fff !important;
+}
+
+.btn-sm.blue {
+    background-color: #1137b0 !important;
+    color: #fff !important;
+    padding:8px;
+}
+
+.compare.blue {
+    background-color: #071952 !important;
+    color: white !important;
+}
+
+.page-footer.blue {
+    background-color: #071952 !important;
+    color: white !important;
+}
+
+.select-dd.blue::after {
+    background-color: #1137b0 !important;
+}
+
+.ur-btn.active.blue {
+    background-color: #071952 !important;
+}
+
+
+/* NAVBAR YELLOW */
+.app-wrapper > .yellow {
+    background-color: #E9C46A !important;
+}
+
+    .app-wrapper > .yellow > div > div > div > form > .easy-autocomplete > input {
+        background-color: #E9C46A !important;
+        border: 2px solid #000;
+        color: #000;
+    }
+
+        .app-wrapper > .yellow > div > div > div > form > .easy-autocomplete > input::placeholder {
+            color: #000 !important;
+        }
+
+    .app-wrapper > .yellow > div > div > button {
+        background-color: #E9C46A !important;
+        border: 2px solid #002B36 !important;
+    }
+
+    .app-wrapper > .yellow > div > div > h5 {
+        color: #002B36 !important;
+    }
+
+    .app-wrapper > .yellow > div > div > small {
+        color: #2f2c2c !important;
+    }
+
+    .app-wrapper > .yellow .menu-toggle-btn svg {
+        color: #002B36 !important;
+    }
+
+    .app-wrapper > .yellow .dropdown > ul {
+        background: #E9C46A;
+    }
+
+    .app-wrapper > .yellow .dropdown .dropdown-menu .profile-name {
+        color: #002B36 !important;
+    }
+
+    .app-wrapper > .yellow .dropdown .dropdown-menu .dropdown-item {
+        color: #002B36 !important;
+    }
+
+        .app-wrapper > .yellow .dropdown .dropdown-menu .dropdown-item:hover {
+            background-color: #002B36 !important;
+            color: #E9C46A !important;
+        }
+
+        .app-wrapper > .yellow .dropdown .dropdown-menu .dropdown-item.dark-light:hover {
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+
+
+    .app-wrapper > .yellow .dropdown .dropdown-menu .squares-parent .squares .child-square:hover {
+        transform: scale(1.1);
+    }
+
+    .app-wrapper > .yellow .dropdown .dropdown-menu .squares-parent:hover {
+        background-color: #E9C46A !important;
+    }
+
+
+.app-side-menu.yellow {
+    background: #E9C46A !important;
+    border-right: 1px solid #bc9217;
+}
+
+    .app-side-menu.yellow .app-menu .accordion .accordion-button {
+        color: #002B36 !important;
+    }
+
+        .app-side-menu.yellow .app-menu .accordion .accordion-button:hover {
+            color: #E9C46A !important;
+            background-color: #002B36 !important;
+        }
+
+        .app-side-menu.yellow .app-menu .accordion .accordion-button.active {
+            color: #E9C46A !important;
+            background-color: #002B36 !important;
+        }
+
+    .app-side-menu.yellow .app-menu .accordion .accordion-body > ul > * .app-submenu {
+        color: #002B36 !important;
+    }
+
+#appFooter.yellow {
+    background: #E9C46A !important;
+    color: #002B36 !important
+}
+
+.ur-btn.yellow:hover {
+    background-color: #e9c46a !important
+}
+
+    .ur-btn.yellow:hover .ur-text, .ur-btn.yellow.active .ur-text {
+        color: black !important;
+    }
+
+.plr-tab.yellow {
+    border: 2px solid #e9c46a !important;
+}
+
+    .plr-tab.yellow .nav-link.active {
+        background-color: #e9c46a !important;
+        color: black;
+    }
+
+.table-bg-row.yellow {
+    background-color: #e9c46a !important;
+    color: black !important;
+}
+
+.btn-sm.ur-btn.yellow {
+    background-color: #ffc107 !important;
+    color: black !important;
+}
+
+.btn-sm.yellow {
+    background-color: #ffc107 !important;
+    color: black !important;
+    padding : 8px;
+}
+
+.compare.yellow {
+    background-color: #e9c46a !important;
+    color: black !important;
+}
+
+.page-footer.yellow {
+    background-color: #ffc107 !important;
+    color: black !important;
+}
+
+.select-dd.yellow::after {
+    background-color: #ffc107 !important;
+}
+
+.ur-btn.active.yellow {
+    background-color: #e9c46a !important;
+}
+
+
+/* NAVBAR PINK */
+.app-wrapper > .pink {
+    background-color: #f1bbbb !important;
+}
+
+    .app-wrapper > .pink > div > div > div > form > .easy-autocomplete > input {
+        background-color: #f1bbbb !important;
+        border: 2px solid #000;
+        color: #000;
+    }
+
+        .app-wrapper > .pink > div > div > div > form > .easy-autocomplete > input::placeholder {
+            color: #000 !important;
+        }
+
+    .app-wrapper > .pink > div > div > button {
+        background-color: #f1bbbb !important;
+        border: 2px solid #000D12 !important;
+    }
+
+    .app-wrapper > .pink > div > div > h5 {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .pink > div > div > small {
+        color: #2f2c2c !important;
+    }
+
+    .app-wrapper > .pink .menu-toggle-btn svg {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .pink .dropdown > ul {
+        background: #f1bbbb;
+    }
+
+    .app-wrapper > .pink .dropdown .dropdown-menu .profile-name {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .pink .dropdown .dropdown-menu .dropdown-item {
+        color: #000D12 !important;
+    }
+
+        .app-wrapper > .pink .dropdown .dropdown-menu .dropdown-item:hover {
+            background-color: #000D12 !important;
+            color: #f1bbbb !important;
+        }
+
+        .app-wrapper > .pink .dropdown .dropdown-menu .dropdown-item.dark-light:hover {
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+
+
+    .app-wrapper > .pink .dropdown .dropdown-menu .squares-parent .squares .child-square:hover {
+        transform: scale(1.1);
+    }
+
+    .app-wrapper > .pink .dropdown .dropdown-menu .squares-parent:hover {
+        background-color: #f1bbbb !important;
+    }
+
+
+.app-side-menu.pink {
+    background: #f1bbbb !important;
+    border-right: 1px solid #d25965;
+}
+
+    .app-side-menu.pink .app-menu .accordion .accordion-button {
+        color: #000D12 !important;
+    }
+
+        .app-side-menu.pink .app-menu .accordion .accordion-button:hover {
+            color: #f1bbbb !important;
+            background-color: #000D12 !important;
+        }
+
+        .app-side-menu.pink .app-menu .accordion .accordion-button.active {
+            color: #f1bbbb !important;
+            background-color: #000D12 !important;
+        }
+
+    .app-side-menu.pink .app-menu .accordion .accordion-body > ul > * .app-submenu {
+        color: #000D12 !important;
+    }
+
+#appFooter.pink {
+    background: #f1bbbb !important;
+    color: #000D12 !important
+}
+
+.ur-btn.pink:hover {
+    background-color: #f1bbbb !important
+}
+
+    .ur-btn.pink:hover .ur-text, .ur-btn.pink.active .ur-text {
+        color: black !important;
+    }
+
+.plr-tab.pink {
+    border: 2px solid #f1bbbb !important;
+}
+
+    .plr-tab.pink .nav-link.active {
+        background-color: #f1bbbb !important;
+        color: black;
+    }
+
+.table-bg-row.pink {
+    background-color: #f1bbbb !important;
+    color: black !important;
+}
+
+.btn-sm.ur-btn.pink {
+    background-color: #f1bbbb !important;
+    color: black !important;
+}
+
+.btn-sm.pink {
+    background-color: #dc3545 !important;
+    color: #fff !important;
+    padding:8px;
+}
+
+.compare.pink {
+    background-color: #f1bbbb !important;
+    color: black !important;
+}
+
+
+.page-footer.pink {
+    background-color: #f1bbbb !important;
+    color: black !important;
+}
+
+.select-dd.pink::after {
+    background-color: #dc3545 !important;
+}
+
+.ur-btn.active.pink {
+    background-color: #f1bbbb !important;
+}
+
+
+
+/* NAVBAR GREEN */
+
+.app-wrapper > .green {
+    background-color: #B9E78F !important;
+}
+
+    .app-wrapper > .green > div > div > div > form > .easy-autocomplete > input {
+        background-color: #B9E78F !important;
+        border: 2px solid #000;
+        color: #000;
+    }
+
+        .app-wrapper > .green > div > div > div > form > .easy-autocomplete > input::placeholder {
+            color: #000 !important;
+        }
+
+    .app-wrapper > .green > div > div > button {
+        background-color: #B9E78F !important;
+        border: 2px solid #000D12 !important;
+    }
+
+    .app-wrapper > .green > div > div > h5 {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .green > div > div > small {
+        color: #2f2c2c !important;
+    }
+
+    .app-wrapper > .green .menu-toggle-btn svg {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .green .dropdown > ul {
+        background: #B9E78F;
+    }
+
+    .app-wrapper > .green .dropdown .dropdown-menu .profile-name {
+        color: #000D12 !important;
+    }
+
+    .app-wrapper > .green .dropdown .dropdown-menu .dropdown-item {
+        color: #000D12 !important;
+    }
+
+        .app-wrapper > .green .dropdown .dropdown-menu .dropdown-item:hover {
+            background-color: #000D12 !important;
+            color: #B9E78F !important;
+        }
+
+        .app-wrapper > .green .dropdown .dropdown-menu .dropdown-item.dark-light:hover {
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+
+    .app-wrapper > .green .dropdown .dropdown-menu .squares-parent .squares .child-square:hover {
+        transform: scale(1.1);
+    }
+
+    .app-wrapper > .green .dropdown .dropdown-menu .squares-parent:hover {
+        background-color: #B9E78F !important;
+    }
+
+
+.app-side-menu.green {
+    background: #B9E78F !important;
+    border-right: 1px solid #0cc25c;
+}
+
+    .app-side-menu.green .app-menu .accordion .accordion-button {
+        color: #000D12 !important;
+    }
+
+        .app-side-menu.green .app-menu .accordion .accordion-button:hover {
+            color: #B9E78F !important;
+            background-color: #000D12 !important;
+        }
+
+        .app-side-menu.green .app-menu .accordion .accordion-button.active {
+            color: #B9E78F !important;
+            background-color: #000D12 !important;
+        }
+
+    .app-side-menu.green .app-menu .accordion .accordion-body > ul > * .app-submenu {
+        color: #000D12 !important;
+    }
+
+#appFooter.green {
+    background: #B9E78F !important;
+    color: #000D12 !important
+}
+
+.ur-btn.green:hover {
+    background-color: #B9E78F !important
+}
+
+    .ur-btn.green:hover .ur-text, .ur-btn.green.active .ur-text {
+        color: black !important;
+    }
+
+.plr-tab.green {
+    border: 2px solid #B9E78F !important;
+}
+
+    .plr-tab.green .nav-link.active {
+        background-color: #B9E78F !important;
+        color: black;
+    }
+
+.table-bg-row.green {
+    background-color: #B9E78F !important;
+    color: black !important;
+}
+
+.btn-sm.ur-btn.green {
+    background-color: #B9E78F !important;
+    color: black !important;
+}
+
+.btn-sm.green {
+    background-color: #198754 !important;
+    color: #fff !important;
+    padding:8px;
+}
+
+.compare.green {
+    background-color: #B9E78F !important;
+    color: black !important;
+}
+
+
+.page-footer.green {
+    background-color: #B9E78F !important;
+    color: black !important;
+}
+
+
+.select-dd.green::after {
+    background-color: #198754 !important;
+}
+
+.ur-btn.active.green {
+    background-color: #B9E78F !important;
+}
+
+/*body.green table thead tr th {
+    background-color: #B9E78F!important
+}
+
+body.green .plr-tab {
+    border-color: #B9E78F !important;
+}
+
+body.green button.nav-link {
+    color: #000D12 !important
+}
+
+    body.green button.nav-link.active {
+        background-color: #B9E78F !important;
+        color: #000D12 !important
+    }
+
+body.green .btn-outline-primary {
+    border-color: #B9E78F !important;
+    color: #000D12 !important
+}
+
+body.green .btn-primary {
+    border-color: #B9E78F !important;
+    background-color: #B9E78F !important;
+    color: #000D12 !important
+}*/
+
+
+.drawer-wrapper {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 10000;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.drawer {
+     width: 380px;
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    background-color: white;
+    transition: right 0.3s ease;
+    z-index: 2;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
+    scrollbar-color: auto;
+}
+
+
+.drawer-header {
+    border-bottom: 1px solid rgba(231, 237, 245, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 17.5px;
+}
+
+.drawer-heading {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: rgb(71, 85, 105);
+}
+
+.notifications-container {
+    padding: 7px;
+    overflow-y: auto;
+    height: calc(100% - 65px);
+}
+
+.notification {
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    justify-content: space-between;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .notification:hover {
+        background-color: #f1f5f9cc;
+    }
+
+    .notification.unread::after {
+        content: " ";
+        height: 10px;
+        width: 10px;
+        background-color: red;
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite ease-in;
+    }
+
+.notification-heading {
+    font-weight: 500;
+    font-size: 14px;
+    color: rgb(71, 85, 105);
+}
+
+.notification-content {
+    margin-top: 0.125rem;
+    color: rgb(100, 116, 139);
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.notification-date {
+    font-size: 9px;
+    line-height: 1rem;
+    margin-top: 0.375rem;
+    color: rgb(100, 116, 139);
+}
+
+.mark-read {
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+    color: rgb(100 116 139);
+    border-radius: 0.375rem;
+    border: 1px solid rgba(231, 237, 245, 0.6);
+    background: white;
+    font-size: 12px;
+}
+
+    .mark-read:hover {
+        background: rgb(241 245 249 / 80%);
+        transition: all 50ms ease-in-out;
+    }
+
+.close-drawer {
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: -65px;
+    border: 1px solid white;
+    color: rgb(255 255 255 / 90%);
+    border-radius: 100%;
+    background-color: rgb(255 255 255 / 5%);
+    display: flex;
+    margin-top: calc(50vh - 2.5rem);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
+    justify-content: center;
+    align-items: center;
+}
+
+    .close-drawer > .icon-close {
+        display: block;
+        vertical-align: middle;
+        line-height: 0;
+    }
+
+    .close-drawer:hover {
+        background-color: rgb(255 255 255 / 10%);
+        transform: translate(0, 0) rotate(180deg) skew(0) skewY(0) scaleX(1.05) scaleY(1.05);
+    }
+
+
+.notification-icon {
+    display: flex;
+    position: relative;
+    cursor: pointer;
+}
+
+box-icon {
+    margin-left: 5px;
+}
+
+.pulse {
+    position: absolute;
+    top: -2px;
+    right: 7px;
+    width: 13px;
+    height: 13px;
+    background-color: red;
+    border-radius: 50%;
+    border: 2px solid white;
+    animation: pulse 2s infinite ease-in;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.75);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.75);
+        opacity: 0.5;
+    }
+}

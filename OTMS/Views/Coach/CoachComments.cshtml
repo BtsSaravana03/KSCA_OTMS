@@ -1,0 +1,789 @@
+﻿
+@{
+    ViewBag.Title = "Coach Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Coach.js?v=0.1"></script>
+<link href="~/Content/CoachComments.css" rel="stylesheet" />
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+<div ng-controller="CoachControllerNew" ng-init="PageLoad()">
+    <div @*class="d-flex flex-row-reverse"*@ class="back-btn-pos">
+        <div>
+            <button class="btn btn-sm" name="ur-btn" ><a href="~/Coach/CoachInterface?c={{cid}}&s={{sid}}" class="text-light"><i class="fa-solid fa-chevron-left fa-xl"></i></a></button>
+            <button class="btn btn-sm" name="ur-btn" ng-click="UpdateStatus('0',currVideoID)" ng-show="currVideoID && !$parent.isMobile">Save Review</button>
+            <button class="btn btn-sm" name="ur-btn" ng-click="UpdateStatus('1',currVideoID)" ng-show="currVideoID && !$parent.isMobile">Submit Review</button>
+        </div>
+    </div>
+    <div>
+
+        <ul class="nav nav-pills justify-content-center mb-3" id="pills-tab" role="tablist"  ng-show="!$parent.isMobile">
+            <div class="d-flex plr-tab"name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-single" type="button" role="tab" aria-controls="pills-home" aria-selected="true" onclick="initCanvas()">SINGLE</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <!-- original -->
+                <button class="nav-link" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-mutiple" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ng-click="initMultipleCanvas()">MULTIPLE</button>
+                <!-- added for not to click on Bowling -->
+                @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+            </li>
+        </ul>
+
+        <div class="tab-content mb-4" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-single" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="card-box-new">
+
+                    <div class="p-3">
+                        @*<h4 class="text-uppercase mt-1 mb-4">{{currentvideoName}}</h4>*@
+                        <div class="main-cont-box" id="cont-box">
+                            <!-- <iframe src="assets/videos/demo.mp4" frameborder="0"
+                            fs="0"></iframe> -->
+                            <div id="stage">
+                                <video controlsList="nofullscreen" id="VideoScreen" disablePictureInPicture controls crossorigin="anonymous">
+                                    <source src="" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <canvas id="can" style="position: absolute; top: 179px; z-index: 3"></canvas>
+                            <canvas id="tempcan" style="position: absolute; top: 179px; z-index: 2;"></canvas>
+                        </div>
+                        <img id="canvasimg" style="display:none;">
+                        @*<textarea id="canvas-Text" style="position: absolute; top: 116px; z-index: 4"></textarea>*@
+                        <div class="d-flex align-items-center gap-2 flex-wrap pt-4 justify-content-between" ng-show="src && !$parent.isMobile">
+                            <div class="d-flex gap-2">
+                                <button type="button" class="icon-btn d-none" title="Paint On/Off">
+                                    <label class="switch">
+                                        <input type="checkbox" onclick="drawOnOff()">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </button>
+                                <button type="button" class="icon-btn" id="Pencil" onclick="ChangeEve('Pencil')" title="Pencil">
+                                    <i class="fa-solid fa-pencil" style="font-size: 23px;"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Rect" onclick="ChangeEve('Rect')" title="Rectangle">
+                                    <i class="fa-sharp fa-regular fa-rectangle-wide fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Circle" onclick="ChangeEve('Circle')" title="Circle">
+                                    <i class="fa-regular fa-circle fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Arrow" onclick="ChangeEve('Arrow')" title="Arrow">
+                                    <i class="fa-light fa-arrow-pointer fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Text" onclick="ChangeEve('Text')" title="Text">
+                                    <i class="fa-light fa-text fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" ng-show="ScreenShot=='ON'" id="cit" title="Save Image" ng-click="download('cont-box',1)">
+                                    <i class="fa-solid fa-camera-viewfinder" style="font-size: 23px;"></i>
+                                </button>
+                                <button type="button" class="icon-btn" title="Color Picker">
+                                    <input type="color" id="SelectedColor" value="#000000" style="width: 26px;height: 22px;" />
+                                </button>
+                                <button type="button" class="icon-btn" onclick="erase()" title="Clear Drawing">
+                                    <i class="fa-solid fa-xmark" style="font-size: 23px;"></i>
+                                </button>
+                            </div>
+                            <div>
+                                @*<input type="text" name="name" value="" ng-model="Comment" />
+                                    <i class="fa-regular fa-paper-plane-top"></i>*@
+
+                                <div class="input-group d-none" id="canvas-div">
+                                    <form autocomplete="off">
+                                        <input type="text" id="canvas-text" class="form-control" placeholder="Add Comment">
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="text-primary pt-4">NetSession/Practice Videos</h6>
+                        <div class="scrollable-Thumb" style="width:100%">
+                            <div style="padding-top:10px">
+                                <div class="thumb-image-box" style="padding:0">
+                                    <ul style="display:flex">
+                                        <li style="width: 100px; margin-right: 10px; height: 75px; " ng-repeat="m in SharedVids">
+                                            <div class="image-thumb-01" ng-click="loadVideo(m.VIDEOID,m.VideoUrl,'VideoScreen',1)" style="height: 100%" id="Vid-{{m.VIDEOID}}">
+                                                <div class="d-flex gap-3">
+                                                    <div class="fs-7" style="color:#000;font-weight:600">
+                                                        {{m.VIDEONAME}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+
+
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <h6 class="text-primary pt-4 d-none">Shared Videos</h6>
+                        <div class="scrollable-Thumb d-none" style="width:100%">
+                            <div style="padding-top:10px">
+                                <div class="thumb-image-box" style="padding:0">
+                                    <ul style="display:flex">
+                                        <li style="width: 100px; margin-right: 10px; height: 75px; " ng-repeat="m in MatchVids">
+                                            <div class="image-thumb" ng-click="loadVideoMatch(m.videopath,m.ballid,m.inningsid,m.MatchName)" style="height: 100%">
+                                                <div class="d-flex gap-3 folder-icon">
+                                                    <div class="fs-7" style="color:#fff">
+                                                        {{m.MatchName}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div>
+                            @*<div class="card" style="border:none;margin-top:50px;width:85%" ng-show="commentsSection.length>0 && currvid=='Shared'">
+                                    <div class="card-header h5 text-primary fw-600">
+                                        COMMENTS
+                                    </div>
+                                    <div class="card-body" style="background-color: #F5F8FA">
+                                        <div style="margin:15px 0" ng-repeat="m in commentsSection">
+                                            <h6 class="card-title fw-500 text-capitalize">{{m.USERNAME}}</h6>
+                                            <div class="d-flex justify-content-between">
+                                                <p class="card-text">{{m.COMMENTS}}</p>
+                                                <span>{{m.Time}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+
+                        </div>
+
+                    </div>
+                    <div style="padding:20px">
+                        <h6 class="fw-600 text-primary">SNAPSHOT IMAGES</h6>
+                        @*<div class="mb-4">
+                                <div class="dropdown">
+                                    <button style="min-width:fit-content;max-width:300px" class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{FormNameDD}}
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                        <li ng-repeat="m in FormsById" class="dropdown-item">
+                                            <a class="app-submenu" ng-click="RenderForm(m.NAME,m.FORMDATA,m.AUTOID)">
+                                                <span class="menu-bullet">
+                                                    <span class="bullet-dot"></span>
+                                                </span>
+                                                <span>{{m.NAME}}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div id="form-render"></div>
+                            <hr />
+
+                            <div id="output"></div>
+                            <button class="btn btn-danger mt-4" ng-show="ButtonType=='InsertData'" ng-click="UploadData()">Submit</button>
+
+                            <button class="btn btn-danger" ng-show="ButtonType=='UpdateData'" ng-click="UploadDataNew()">Update</button>*@
+                        <div class="snapshot-grid">
+                            <img src="{{server}}{{m.Path}}" alt="Alternate Text" ng-repeat="m in ViewFileArray track by $index" style="width: 100px; margin-right: 5px;" ng-click="imgClick(m,$index,1)" />
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="input-group" ng-show="currvid  =='Shared'">
+                        <form autocomplete="off">
+                            <input type="text" class="form-control" placeholder="Add Comment" aria-describedby="button-addon2" ng-model="commentText">
+                        </form>
+                        <button class="btn btn-outline-secondary" type="button" id="button-addon2" ng-click="addComment()"><i class="fa-regular fa-paper-plane-top"></i></button>
+                    </div>*@
+
+                <div class="mt-5">
+
+                    <div class="comments-container" ng-show="currvid=='Shared'">
+                        <h4>COMMENTS</h4>
+                        <form autocomplete="off">
+                            <div class="mb-3 comment-box-text mt-4" style="padding-left:30px">
+                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" ng-model="commentText" placeholder="Add Comment"></textarea>
+                            </div>
+                            <div class="comment-box-text d-flex flex-row-reverse">
+                                <button class="btn btn-sm" name="ur-btn" ng-click="addComment()">POST COMMENT <i class="fa-regular fa-paper-plane-top"></i></button>
+                            </div>
+                        </form>
+                        <div ng-show="commentsSection.length>0 && currvid=='Shared'">
+
+
+                            <ul id="comments-list" class="comments-list">
+                                <li ng-repeat="m in commentsSection">
+                                    <div class="comment-main-level">
+                                        <!-- Avatar -->
+                                        <div class="comment-avatar">
+                                            <img src="~/Content/images/palyer-small.png" />
+                                        </div>
+                                        <!-- Contenedor del Comentario -->
+                                        <div class="comment-box">
+                                            <div class="comment-head">
+                                                <h6 class="comment-name text-uppercase"><a href="#">{{m.USERNAME}}</a></h6>
+                                                <span class="comment-end">{{m.Time}}</span>
+                                                @*<i class="fa fa-reply"></i>
+                                                    <i class="fa fa-heart"></i>*@
+                                            </div>
+                                            <div class="comment-content">
+                                                {{m.COMMENTS}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-mutiple" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="card-box-new-multiple">
+
+                    <div class="p-3">
+                        <div class="main-cont-box" id="cont-box_1">
+                            <div id="stage-1">
+                                <video controlsList="nofullscreen" id="VideoScreen-multiple1" onplay="checkPlay()" onpause="checkPause()" disablePictureInPicture controls crossorigin="anonymous">
+                                    <source src="" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <canvas id="can_1" style="position: absolute; top: 179px; z-index: 3"></canvas>
+                                <canvas id="tempcan_1" style="position: absolute; top: 179px; z-index: 2;"></canvas>
+                            </div>
+                        </div>
+
+                        <img id="canvasimg_1" style="display:none;">
+
+                        <div class="pt-4" ng-show="src">
+                            <div class="d-flex align-items-center gap-2 flex-wrap justify-content-between">
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="icon-btn d-none" title="Paint On/Off">
+                                        <label class="switch">
+                                            <input type="checkbox" onclick="drawOnOff_1()">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="Pencil_1" onclick="ChangeEve_1('Pencil')" title="Pencil">
+                                        <i class="fa-solid fa-pencil" style="font-size: 23px;"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="Rect_1" onclick="ChangeEve_1('Rect')" title="Rectangle">
+                                        <i class="fa-sharp fa-regular fa-rectangle-wide fa-lg"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="Circle_1" onclick="ChangeEve_1('Circle')" title="Circle">
+                                        <i class="fa-regular fa-circle fa-lg"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="Arrow_1" onclick="ChangeEve_1('Arrow')" title="Arrow">
+                                        <i class="fa-light fa-arrow-pointer fa-lg"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" id="Text_1" onclick="ChangeEve_1('Text')" title="Text">
+                                        <i class="fa-light fa-text fa-lg"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" ng-show="ScreenShot_1=='ON'" id="cit" title="Save Image" ng-click="download('cont-box_1',2)">
+                                        <i class="fa-solid fa-camera-viewfinder" style="font-size: 23px;"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn" title="Color Picker">
+                                        <input type="color" id="SelectedColor_1" value="#000000" style="width: 26px;height: 22px;" />
+                                    </button>
+                                    <button type="button" class="icon-btn" onclick="erase_1()" title="Clear Drawing">
+                                        <i class="fa-solid fa-xmark" style="font-size: 23px;"></i>
+                                    </button>
+                                </div>
+                                <div class="w-25">
+
+                                    <div class="input-group d-none" id="canvas-div_1">
+                                        <form autocomplete="off">
+                                            <input type="text" id="canvas-text_1" class="form-control" placeholder="Add Comment">
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class=" pt-4" ng-show="videoId2 && videoId1">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <button class="btn btn-primary btn-sm" id="vidPlay" ng-click="syncPlay()" title="Play"><i class="fa-solid fa-play"></i></button>
+                                <button class="btn btn-primary btn-sm" id="vidPause" ng-click="syncPause()" title="Pause"><i class="fa-solid fa-pause"></i></button>
+                                <button class="btn btn-sm" id="Screen1" ng-click="ScrollEvent(1)" ng-class="{'btn-outline-primary': currScreen !== 1,'btn-primary':currScreen === 1}" title="Screen 1">1</button>
+                                <button class="btn btn-outline-primary btn-sm scroll-btn" id="Screen2" ng-click="ScrollEvent(2)" ng-class="{'btn-outline-primary': currScreen !== 2,'btn-primary':currScreen === 2}" title="Screen 2">2</button>
+                                <button class="btn btn-outline-primary btn-sm scroll-btn" id="ScreenBoth" ng-click="ScrollEvent('Both')" ng-class="{'btn-outline-primary': currScreen !== 3,'btn-primary':currScreen === 3}" title="Both Screen">Both</button>
+                                <select ng-model="playSpeed" ng-change="syncPlaypack(playSpeed)" class="form-select form-select-sm" style="width:100px" title="Playback Speed">
+                                    <option value="0.25">0.25x</option>
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1">Normal</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="1.75">1.75x</option>
+                                    <option value="2">2x</option>
+                                </select>
+                            </div>
+                        </div>
+                        <h6 class="text-primary pt-4">Videos</h6>
+                        <div class="scrollable-Thumb" style="width:100%">
+                            <div style="padding-top:10px">
+                                <div class="thumb-image-box" style="padding:0">
+                                    <ul style="display:flex">
+                                        <li style="width: 100px; margin-right: 10px; height: 75px; " ng-repeat="m in SharedVids">
+                                            <div class="image-thumb-01" ng-click="loadVideo(m.VIDEOID,m.VideoUrl,'VideoScreen-multiple1',2)" style="height: 100%">
+                                                <div class="d-flex gap-3">
+                                                    <div class="fs-7" style="color:#000;font-weight:600">
+                                                        {{m.VIDEONAME}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+
+
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div style="padding:20px 0">
+                            <h6 class="fw-600 text-primary">SNAPSHOT IMAGES</h6>
+                            <div class="snapshot-grid">
+                                <img src="{{server}}{{m.Path}}" alt="Alternate Text" ng-repeat="m in ViewFileArray1 track by $index"
+                                     style="width: 100px; margin-right: 5px;" ng-click="imgClick(m,$index,2)" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="p-3">
+                        <div class="main-cont-box" id="cont-box_2">
+                            <div id="stage-2">
+                                <video controlsList="nofullscreen" id="VideoScreen-multiple2" onplay="checkPlay()" onpause="checkPause()" disablePictureInPicture controls crossorigin="anonymous">
+                                    <source src="" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <canvas id="can_2" style="position: absolute; top: 179px; z-index: 3"></canvas>
+                                <canvas id="tempcan_2" style="position: absolute; top: 179px; z-index: 2;"></canvas>
+                            </div>
+
+                        </div>
+                        <img id="canvasimg_2" style="display:none;">
+                        <div class="d-flex align-items-center gap-2 flex-wrap pt-4 justify-content-between" ng-show="src">
+                            <div class="d-flex gap-2">
+                                <button type="button" class="icon-btn d-none" title="Paint On/Off">
+                                    <label class="switch">
+                                        <input type="checkbox" onclick="drawOnOff_2()">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </button>
+                                <button type="button" class="icon-btn" id="Pencil_2" onclick="ChangeEve_2('Pencil')" title="Pencil">
+                                    <i class="fa-solid fa-pencil" style="font-size: 23px;"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Rect_2" onclick="ChangeEve_2('Rect')" title="Rectangle">
+                                    <i class="fa-sharp fa-regular fa-rectangle-wide fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Circle_2" onclick="ChangeEve_2('Circle')" title="Circle">
+                                    <i class="fa-regular fa-circle fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Arrow_2" onclick="ChangeEve_2('Arrow')" title="Arrow">
+                                    <i class="fa-light fa-arrow-pointer fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" id="Text_2" onclick="ChangeEve_2('Text')" title="Text">
+                                    <i class="fa-light fa-text fa-lg"></i>
+                                </button>
+                                <button type="button" class="icon-btn" ng-show="ScreenShot_2=='ON'" id="cit" title="Save Image" ng-click="download('cont-box_2',3)">
+                                    <i class="fa-solid fa-camera-viewfinder" style="font-size: 23px;"></i>
+                                </button>
+                                <button type="button" class="icon-btn" title="Color Picker">
+                                    <input type="color" id="SelectedColor_2" value="#000000" style="width: 26px;height: 22px;" />
+                                </button>
+                                <button type="button" class="icon-btn" onclick="erase_2()" title="Clear Drawing">
+                                    <i class="fa-solid fa-xmark" style="font-size: 23px;"></i>
+                                </button>
+                            </div>
+                            <div class="w-25">
+
+                                <div class="input-group d-none" id="canvas-div_2">
+                                    <form autocomplete="off">
+                                        <input type="text" id="canvas-text_2" class="form-control" placeholder="Add Comment">
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding-top:50px" ng-show="videoId1 && videoId2"></div>
+                        <h6 class="text-primary pt-4">Videos</h6>
+                        <div class="scrollable-Thumb" style="width:100%">
+                            <div style="padding-top:10px">
+                                <div class="thumb-image-box" style="padding:0">
+                                    <ul style="display:flex">
+                                        <li style="width: 100px; margin-right: 10px; height: 75px; " ng-repeat="m in SharedVids">
+                                            <div class="image-thumb-01" ng-click="loadVideo(m.VIDEOID,m.VideoUrl,'VideoScreen-multiple2',3)" style="height: 100%">
+                                                <div class="d-flex gap-3">
+                                                    <div class="fs-7" style="color:#000;font-weight:600">
+                                                        {{m.VIDEONAME}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+
+
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+                            <div style="padding:20px 0">
+                                <h6 class="fw-600 text-primary">SNAPSHOT IMAGES</h6>
+                                <div class="snapshot-grid">
+                                    <img src="{{server}}{{m.Path}}" alt="Alternate Text" ng-repeat="m in ViewFileArray2 track by $index"
+                                         style="width: 100px; margin-right: 5px;" ng-click="imgClick(m,$index,3)" />
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div id="myModal" class="modal-new" tabindex="-1">
+            <span class="close" onclick="$('#myModal').hide()">&times;</span>
+            <div class="w-100">
+                <div class="w-50 mx-auto ">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-center text-light">{{DisplayName}}</h6>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-pen fa-lg px-1" style="color: #ffffff;" ng-click="editSnapshot()"></i>
+                            <i class="fa-solid fa-download fa-lg px-1" style="color: #ffffff;" ng-click="downloadImage(Modalimg)"></i>
+                            <i class="fa-solid fa-trash fa-lg  px-1" style="color: #ffffff" ng-click="deleteSnapshot()"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-circle-left fa-lg left-arrow" ng-click="imgChange('LEFT')" ng-show="snapViewId ==1"></i>
+                <i class="fa-solid fa-circle-right fa-lg right-arrow" ng-click="imgChange('RIGHT')" ng-show="snapViewId ==1"></i>
+            </div>
+            <img class="modal-content" id="img01" ng-src="{{Modalimg}}">
+            <div id="caption" class="d-flex justify-content-between">
+                <div>
+                    <form>
+                        <div class="input-group input-group-sm" ng-show="!nameSection">
+                            <input type="text" class="form-control" placeholder="Add Name" ng-model="ssComment">
+                            <button class="btn btn-outline-secondary" type="button" id="button-addon2" ng-click="ScreenShotComment()"><i class="fa-duotone fa-share"></i></button>
+                        </div>
+                    </form>
+                </div>
+                <div>
+                    <div class="d-flex">
+                        <select class="form-select" ng-model="ssUserShare" id="ssUserShare" name="Users[]" multiple="multiple">
+                            <option value="{{m.USERID}}" ng-repeat="m in UserDetails">{{m.FULLNAME}}</option>
+                        </select>
+                        <button class="btn btn-sm btn-outline-secondary" type="button" ng-click="ScreenShotShare()">Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- video Modal -->
+<script src="~/Scripts/draw.js"></script>
+<script src="~/Scripts/draw2.js"></script>
+<script src="~/Scripts/draw3.js"></script>
+<script src="~/Scripts/panzoom.js"></script>
+<script>
+    function toggleActive(id) {
+        var arr = [];
+        var element = document.getElementById(id);
+        if (element.classList.contains('active')) {
+            element.classList.remove('active');
+        } else {
+            element.classList.add('active');
+        }
+        var header = document.getElementById("totalcontainer");
+        var btns = header.getElementsByClassName("compare-btn");
+        for (var i = 0; i < btns.length; i++) {
+            if (btns[i].classList.contains('active')) {
+                arr.push(btns[i]);
+            }
+
+        }
+        if (arr.length > 2) {
+            arr[0].classList.remove('active');
+        }
+
+
+    }
+    const vidE = $('#VideoScreen')[0];
+    const panzoom = Panzoom(vidE, {
+        // Whether or not to transition the scale
+        animate: false,
+
+        // This option treats the Panzoom element's parent as a canvas.
+        // Effectively, Panzoom binds the down handler to the parent instead of the Panzoom element, so that pointer events anywhere on the "canvas" moves its children.
+        canvas: false,
+
+        // Default cursor style for the element
+        cursor: 'move',
+
+        // Disable panning and zooming
+        disablePan: false,
+        disableZoom: false,
+
+        // Pan only on the X or Y axes
+        disableXAxis: false,
+        disableYAxis: false,
+
+        // <a href="https://www.jqueryscript.net/animation/">Animation</a> duration (ms)
+        duration: 200,
+
+        // CSS easing used for scale transition
+        easing: 'ease-in-out',
+
+        // An array of elements to exclude
+        exclude: [],
+
+        // Or add the CSS class to element that should be excluded
+        excludeClass: 'panzoom-exclude',
+
+        // Override the default handle start event here
+        handleStartEvent: function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        },
+
+        // min/max scale factors
+        maxScale: 4,
+        minScale: 0.125,
+
+        // CSS overflow property
+        overflow: 'hidden',
+
+        // Disable panning while the scale is equal to the starting value
+        panOnlyWhenZoomed: false,
+
+        // Enable panning during pinch zoom
+        pinchAndPan: false,
+
+        // When passing x and y values to .pan(), treat the values as relative to their current values
+        relative: false,
+
+        // Override the transform setter.
+        //setTransform: setTransform,
+
+        // X Value used to set the beginning transform
+        startX: 0,
+
+        // Y Value used to set the beginning transform
+        startY: 0,
+
+        // Scale used to set the beginning transform
+        startScale: 1,
+
+        // Step options
+        step: 0.3,
+
+        // Contain the panzoom element either inside or outside the parent.
+        // "inside" | "outside"
+        contain: "outside",
+
+        // set touch-action on both the Panzoom element and its parent
+        touchAction: 'none'
+    })
+    vidE.addEventListener('wheel', function (event) {
+        // if (!event.shiftKey) return
+        panzoom.zoomWithWheel(event)
+    })
+    var canvas = document.getElementById('can')
+    canvas.addEventListener('wheel', function (event) {
+        //if (!event.shiftKey) return
+        panzoom.zoomWithWheel(event)
+    })
+
+    //const vidE_1 = $('#VideoScreen-multiple1')[0];
+    //const panzoom_1 = Panzoom(vidE_1, {
+    //    // Whether or not to transition the scale
+    //    animate: false,
+
+    //    // This option treats the Panzoom element's parent as a canvas.
+    //    // Effectively, Panzoom binds the down handler to the parent instead of the Panzoom element, so that pointer events anywhere on the "canvas" moves its children.
+    //    canvas: false,
+
+    //    // Default cursor style for the element
+    //    cursor: 'move',
+
+    //    // Disable panning and zooming
+    //    disablePan: false,
+    //    disableZoom: false,
+
+    //    // Pan only on the X or Y axes
+    //    disableXAxis: false,
+    //    disableYAxis: false,
+
+    //    // <a href="https://www.jqueryscript.net/animation/">Animation</a> duration (ms)
+    //    duration: 200,
+
+    //    // CSS easing used for scale transition
+    //    easing: 'ease-in-out',
+
+    //    // An array of elements to exclude
+    //    exclude: [],
+
+    //    // Or add the CSS class to element that should be excluded
+    //    excludeClass: 'panzoom-exclude',
+
+    //    // Override the default handle start event here
+    //    handleStartEvent: function (e) {
+    //        e.preventDefault();
+    //        e.stopPropagation();
+    //    },
+
+    //    // min/max scale factors
+    //    maxScale: 4,
+    //    minScale: 0.125,
+
+    //    // CSS overflow property
+    //    overflow: 'hidden',
+
+    //    // Disable panning while the scale is equal to the starting value
+    //    panOnlyWhenZoomed: false,
+
+    //    // Enable panning during pinch zoom
+    //    pinchAndPan: false,
+
+    //    // When passing x and y values to .pan(), treat the values as relative to their current values
+    //    relative: false,
+
+    //    // Override the transform setter.
+    //    //setTransform: setTransform,
+
+    //    // X Value used to set the beginning transform
+    //    startX: 0,
+
+    //    // Y Value used to set the beginning transform
+    //    startY: 0,
+
+    //    // Scale used to set the beginning transform
+    //    startScale: 1,
+
+    //    // Step options
+    //    step: 0.3,
+
+    //    // Contain the panzoom element either inside or outside the parent.
+    //    // "inside" | "outside"
+    //    contain: "outside",
+
+    //    // set touch-action on both the Panzoom element and its parent
+    //    touchAction: 'none'
+    //})
+    //var canvas_1 = document.getElementById('can_1')
+    //canvas_1.addEventListener('wheel', function (event) {
+    //    //if (!event.shiftKey) return
+    //    panzoom_1.zoomWithWheel(event)
+    //})
+
+    //const vidE_2 = $('#VideoScreen-multiple2')[0];
+    //const panzoom_2 = Panzoom(vidE_2, {
+    //    // Whether or not to transition the scale
+    //    animate: false,
+
+    //    // This option treats the Panzoom element's parent as a canvas.
+    //    // Effectively, Panzoom binds the down handler to the parent instead of the Panzoom element, so that pointer events anywhere on the "canvas" moves its children.
+    //    canvas: false,
+
+    //    // Default cursor style for the element
+    //    cursor: 'move',
+
+    //    // Disable panning and zooming
+    //    disablePan: false,
+    //    disableZoom: false,
+
+    //    // Pan only on the X or Y axes
+    //    disableXAxis: false,
+    //    disableYAxis: false,
+
+    //    // <a href="https://www.jqueryscript.net/animation/">Animation</a> duration (ms)
+    //    duration: 200,
+
+    //    // CSS easing used for scale transition
+    //    easing: 'ease-in-out',
+
+    //    // An array of elements to exclude
+    //    exclude: [],
+
+    //    // Or add the CSS class to element that should be excluded
+    //    excludeClass: 'panzoom-exclude',
+
+    //    // Override the default handle start event here
+    //    handleStartEvent: function (e) {
+    //        e.preventDefault();
+    //        e.stopPropagation();
+    //    },
+
+    //    // min/max scale factors
+    //    maxScale: 4,
+    //    minScale: 0.125,
+
+    //    // CSS overflow property
+    //    overflow: 'hidden',
+
+    //    // Disable panning while the scale is equal to the starting value
+    //    panOnlyWhenZoomed: false,
+
+    //    // Enable panning during pinch zoom
+    //    pinchAndPan: false,
+
+    //    // When passing x and y values to .pan(), treat the values as relative to their current values
+    //    relative: false,
+
+    //    // Override the transform setter.
+    //    //setTransform: setTransform,
+
+    //    // X Value used to set the beginning transform
+    //    startX: 0,
+
+    //    // Y Value used to set the beginning transform
+    //    startY: 0,
+
+    //    // Scale used to set the beginning transform
+    //    startScale: 1,
+
+    //    // Step options
+    //    step: 0.3,
+
+    //    // Contain the panzoom element either inside or outside the parent.
+    //    // "inside" | "outside"
+    //    contain: "outside",
+
+    //    // set touch-action on both the Panzoom element and its parent
+    //    touchAction: 'none'
+    //})
+    //var canvas_2 = document.getElementById('can_2')
+    //canvas_2.addEventListener('wheel', function (event) {
+    //    //if (!event.shiftKey) return
+    //    panzoom_2.zoomWithWheel(event)
+    //})
+    var mul1 = document.getElementById('VideoScreen-multiple1')
+    var mul2 = document.getElementById('VideoScreen-multiple2')
+    function checkPlay() {
+        if (!mul1.paused && !mul2.paused) {
+            $('#vidPlay').hide();
+            $('#vidPause').show();
+        }
+    }
+    function checkPause() {
+        if (mul1.paused && mul2.paused) {
+            $('#vidPlay').show();
+            $('#vidPause').hide();
+        }
+    }
+</script>
+

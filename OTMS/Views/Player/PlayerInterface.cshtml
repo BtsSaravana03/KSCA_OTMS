@@ -1,0 +1,521 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<div>
+    <div ng-init="pageLoadPlayer('PlayerView-Ch2')" ng-show="currPageCh2=='PlayerView-Ch2'">
+        <div class="d-flex mb-4 justify-content-between">
+            <div>
+                <h5 class="page-heading">Under 14 Boys</h5>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">Home</li>
+                        <li class="breadcrumb-item">Player</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary fs-6 d-flex align-items-center py-0 ps-1" onclick="location.href='Comparison.html';"><i class="fa-solid fa-plus px-1"></i>  <span> Comparison</span></button>
+                <button type="button" class="btn btn-outline-primary d-flex align-items-center py-0 ps-1"><i class="fa-solid fa-plus px-1"></i><span> Add Note</span></button>
+            </div>
+        </div>
+        <div class="app-card mb-4">
+            <div class="row">
+                <div class="col-md-4 col-lg-3">
+                    <div class="from-group">
+                        <label class="form-label">Select Category</label>
+                        <select class="form-select">
+                            <option selected>Under-14</option>
+                            <option value="1">Under-16</option>
+                            <option value="2">Under-19</option>
+                            <option value="3">Under-25</option>
+                            <option value="4">Senior Men</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="from-group">
+                        <label class="form-label">Select Player</label>
+                        <input type="text" class="form-control form-search" placeholder="Search Player">
+                    </div>
+                </div>
+            </div>
+            <div class="row pt-3" id="totalcontainer">
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a ng-click="currPageCh2='CoachComments-Ch2'">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Aditya M</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-1" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Aditya Kumar</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-2" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Ajay Kumar</div>
+                                <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-3" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Bharath</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-4" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Bheem K</div>
+                                <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-5" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">David J</div>
+                                <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn " id="com-btn-6" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Kedar Yadav</div>
+                                <span class="fs-7 app-text-gray">Fast Bowler</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-7" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Manigandan</div>
+                                <span class="fs-7 app-text-gray">Fast Bowler</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-8" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Manish K</div>
+                                <span class="fs-7 app-text-gray">Off Spinner</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-9" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">P Prateek</div>
+                                <span class="fs-7 app-text-gray">Leg Break</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-10" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Prakash</div>
+                                <span class="fs-7 app-text-gray">Leg Break</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-11" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                    <a href="#">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">Pranav T</div>
+                                <span class="fs-7 app-text-gray">Wicketkeeper</span>
+                            </div>
+                        </div>
+                    </a>
+                    <span class="compare-btn" id="com-btn-12" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div ng-show="currPageCh2=='CoachComments-Ch2'">
+
+        <div class="app-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-auto">
+                    <!-- <img src="assets/images/vs-1.webp" class="prof-img"> -->
+                    <img src="~/Content/images/vs.jpg" class="prof-img">
+                </div>
+                <div class="col-md-auto">
+                    <p class="text-label mb-1">Name</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Aditya M</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Bat Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">RHB</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Bowl Cat</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Pace</div>
+                </div>
+                <div class="col-md-auto col-12 mx-md-auto">
+                    <p class="text-label mb-1">Bowl Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">Right Arm Medium</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-box">
+
+            <div class="p-3">
+                @*<h4 class="text-uppercase mt-1 mb-4">{{currentvideoName}}</h4>*@
+                <div class="main-cont-box" id="cont-box">
+                    <!-- <iframe src="assets/videos/demo.mp4" frameborder="0"
+                    fs="0"></iframe> -->
+                    <div id="stage">
+                        <video controlsList="nofullscreen" id="VideoScreen" disablePictureInPicture controls>
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <canvas id="can" style="position: absolute; top: 275px; z-index: 3"></canvas>
+                    <canvas id="tempcan" style="position: absolute; top: 275px; z-index: 2;"></canvas>
+                </div>
+                <img id="canvasimg" style="display:none;">
+                <div class="d-flex align-items-center gap-2 flex-wrap pt-4 justify-content-between" ng-show="videoId">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="icon-btn d-none" title="Paint On/Off">
+                            <label class="switch">
+                                <input type="checkbox" onclick="drawOnOff()">
+                                <span class="slider round"></span>
+                            </label>
+                        </button>
+                        <button type="button" class="icon-btn" id="Pencil" onclick="ChangeEve('Pencil')" title="Pencil">
+                            <i class="fa-solid fa-pencil" style="font-size: 23px;"></i>
+                        </button>
+                        <button type="button" class="icon-btn" id="ScreenShot" title="Save Image" ng-click="download()">
+                            <i class="fa-solid fa-camera-viewfinder" style="font-size: 23px;"></i>
+                        </button>
+
+                        <button type="button" class="icon-btn" title="Color Picker">
+                            <input type="color" id="SelectedColor" value="#000000" style="width: 26px;height: 22px;" />
+                        </button>
+                        <button type="button" class="icon-btn" onclick="erase()" title="Clear Drawing">
+                            <i class="fa-solid fa-xmark" style="font-size: 23px;"></i>
+                        </button>
+                    </div>
+                    <div>
+                        @*<input type="text" name="name" value="" ng-model="Comment" />
+                            <i class="fa-regular fa-paper-plane-top"></i>*@
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Add Comment" aria-describedby="button-addon2" ng-model="commentText">
+                            <button class="btn btn-outline-secondary" type="button" id="button-addon2" ng-click="addComment()"><i class="fa-regular fa-paper-plane-top"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <div class="thumb-image-box">
+                    <ul>
+                        <li>
+                            <div class="image-thumb" ng-click="loadVideo(1)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        Stokes vs Rahul
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="image-thumb" ng-click="loadVideo(2)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        Ban vs Ind
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="image-thumb" ng-click="loadVideo(3)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        Wood vs Rahul
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="image-thumb" ng-click="loadVideo(4)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        TNPL
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="image-thumb" ng-click="loadVideo(5)">
+                                <div class="d-flex gap-3 folder-icon">
+                                    <div class="fs-7" style="color:#fff">
+                                        Taskin vs Kohli
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        @*<li>
+                                <div class="image-thumb" ng-click="loadVideo(1)">
+                                    <div class="d-flex gap-3 folder-icon">
+                                        <div class="fs-7" style="color:#fff">
+                                            Demo
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>*@
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div>
+            <div class="card" style="border:none;margin-top:50px;width:85%" ng-show="commentsSection.length>0">
+                <div class="card-header h5">
+                    Comments
+                </div>
+                <div class="card-body" style="background-color: #F5F8FA">
+                    <div style="margin:15px 0" ng-repeat="m in commentsSection">
+                        <h6 class="card-title">Coach</h6>
+                        <div class="d-flex justify-content-between">
+                            <p class="card-text">{{m.COMMENTS}}</p>
+                            <span>{{m.Time}}</span>
+                        </div>
+                    </div>
+                    @*<div style="margin:15px 0">
+                            <h6 class="card-title">Coach</h6>
+                            <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                        </div>*@
+                </div>
+            </div>
+
+        </div>
+        @*<div class="row">
+                <div class="col-md-12">
+                    <div class="app-card mb-4">
+                        <div class="app-card-head">VIDEOS</div>
+                        <div class="d-flex flex-wrap gap-5">
+                            <div class="text-center vdo-box">
+                                <p class="text-label mb-2 app-text-color-100 fw-500">CLIP 1</p>
+                                <a href="#exampleModal" role="button" data-bs-toggle="modal">
+                                    <div class="vdo-up-box">
+                                        <img src="~/Content/images/video-image.jpg" class="img-fluid">
+                                        <span class="cmt-num">04</span>
+                                    </div>
+                                </a>
+                                <div>
+                                    <button type="button" class="edit-btn mb-2">Edit</button>
+                                </div>
+                            </div>
+                            <div class="text-center vdo-box">
+                                <p class="text-label mb-2 app-text-color-100 fw-500">CLIP 2</p>
+                                <a href="#exampleModal1" role="button" data-bs-toggle="modal">
+                                    <div class="vdo-up-box">
+                                        <img src="~/Content/images/video-image.jpg" class="img-fluid">
+                                        <span class="cmt-num">08</span>
+                                    </div>
+                                </a>
+                                <div>
+                                    <button type="button" class="edit-btn mb-2">Edit</button>
+                                </div>
+                            </div>
+                            <div class="text-center vdo-box">
+                                <p class="text-label mb-2 app-text-color-100 fw-500">CLIP 3</p>
+                                <a href="#exampleModal2" role="button" data-bs-toggle="modal">
+                                    <div class="vdo-up-box">
+                                        <img src="~/Content/images/video-image.jpg" class="img-fluid">
+                                        <span class="cmt-num">02</span>
+                                    </div>
+                                </a>
+                                <div>
+                                    <button type="button" class="edit-btn mb-2">Edit</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>*@
+    </div>
+</div>
+<!-- video Modal -->
+
+<script src="~/Scripts/draw.js"></script>
+<script src="~/Scripts/panzoom.js"></script>
+<script>
+    function toggleActive(id) {
+        var arr = [];
+        var element = document.getElementById(id);
+        if (element.classList.contains('active')) {
+            element.classList.remove('active');
+        } else {
+            element.classList.add('active');
+        }
+        var header = document.getElementById("totalcontainer");
+        var btns = header.getElementsByClassName("compare-btn");
+        for (var i = 0; i < btns.length; i++) {
+            if (btns[i].classList.contains('active')) {
+                arr.push(btns[i]);
+            }
+
+        }
+        if (arr.length > 2) {
+            arr[0].classList.remove('active');
+        }
+
+
+    }
+    const vidE = $('#VideoScreen')[0];
+    const panzoom = Panzoom(vidE, {
+        // Whether or not to transition the scale
+        animate: false,
+
+        // This option treats the Panzoom element's parent as a canvas.
+        // Effectively, Panzoom binds the down handler to the parent instead of the Panzoom element, so that pointer events anywhere on the "canvas" moves its children.
+        canvas: false,
+
+        // Default cursor style for the element
+        cursor: 'move',
+
+        // Disable panning and zooming
+        disablePan: false,
+        disableZoom: false,
+
+        // Pan only on the X or Y axes
+        disableXAxis: false,
+        disableYAxis: false,
+
+        // <a href="https://www.jqueryscript.net/animation/">Animation</a> duration (ms)
+        duration: 200,
+
+        // CSS easing used for scale transition
+        easing: 'ease-in-out',
+
+        // An array of elements to exclude
+        exclude: [],
+
+        // Or add the CSS class to element that should be excluded
+        excludeClass: 'panzoom-exclude',
+
+        // Override the default handle start event here
+        handleStartEvent: function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        },
+
+        // min/max scale factors
+        maxScale: 4,
+        minScale: 0.125,
+
+        // CSS overflow property
+        overflow: 'hidden',
+
+        // Disable panning while the scale is equal to the starting value
+        panOnlyWhenZoomed: false,
+
+        // Enable panning during pinch zoom
+        pinchAndPan: false,
+
+        // When passing x and y values to .pan(), treat the values as relative to their current values
+        relative: false,
+
+        // Override the transform setter.
+        //setTransform: setTransform,
+
+        // X Value used to set the beginning transform
+        startX: 0,
+
+        // Y Value used to set the beginning transform
+        startY: 0,
+
+        // Scale used to set the beginning transform
+        startScale: 1,
+
+        // Step options
+        step: 0.3,
+
+        // Contain the panzoom element either inside or outside the parent.
+        // "inside" | "outside"
+        contain: "outside",
+
+        // set touch-action on both the Panzoom element and its parent
+        touchAction: 'none'
+    })
+    vidE.addEventListener('wheel', function (event) {
+        // if (!event.shiftKey) return
+        panzoom.zoomWithWheel(event)
+    })
+    var canvas = document.getElementById('can')
+    canvas.addEventListener('wheel', function (event) {
+        //if (!event.shiftKey) return
+        panzoom.zoomWithWheel(event)
+    })
+</script>
+

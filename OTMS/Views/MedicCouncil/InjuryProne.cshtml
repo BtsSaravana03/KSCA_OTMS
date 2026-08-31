@@ -1,0 +1,48 @@
+﻿
+@{
+    ViewBag.Title = "Medic/Physio/S&C Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="InjuryProneController" ng-init="pageLoad()">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="form-group">
+                <label class="fw-600">Player</label>
+                <select id="playerSelect" class="form-select js-example-basic-single mt-2">
+                    <option value="">Choose Player..</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5" >
+        <div class="col-lg-6 " >
+            <canvas id="InjuryChart"></canvas>
+        </div>
+        <div class="col-lg-1"></div>
+        <div class="col-lg-5 mt-5" ng-show="injuryData">
+            <table class="table table-sm table-bordered text-center ">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Injury</th>
+                        <th>Cases</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in injuryData">
+                        <td>{{m.Injury}}</td>
+                        <td>{{m.Total}}</td>
+                        <td rowspan="{{m.Overall}}" ng-show="$index===0">{{m.Overall}}</td>
+                    </tr>
+                </tbody>
+                
+            </table>
+        </div>
+
+    </div>
+</div>
+<script src="~/Scripts/chart.js"></script>
+<script src="~/Scripts/chartLabels.js"></script>
+<script src="~/Scripts/main/Physio.js?v=0.1"></script>

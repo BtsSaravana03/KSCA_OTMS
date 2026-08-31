@@ -1,0 +1,10 @@
+﻿
+
+@{
+    ViewBag.Title = ViewBag.FormName;
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script src="~/Scripts/main/Reports.js"></script>
+<div ng-controller="ExportPdfController" ng-init="PageLoad()">
+    <div id="Root" ng-bind-html="htmlContent"></div>
+</div>

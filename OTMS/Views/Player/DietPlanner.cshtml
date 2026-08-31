@@ -1,0 +1,557 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/CSS/mealPlanner.css" rel="stylesheet" />
+<section ng-controller="MealPlannerController" id="Meal-Planner-Parent" ng-init="PageLoad('P-MealPlanner')">
+    <div class="banner-parent">
+        <div class="banner-container"></div>
+        <div class="arrow-container">
+            <div class="left-arrow" ng-click="dateAdd('-')">
+                <i class="arrow fa-solid fa-angle-left fa-lg"></i>
+            </div>
+            <div class="date-label-container">
+                <h5 class="date-label">{{displayDate}}</h5>
+            </div>
+            <div class="right-arrow" ng-click="dateAdd('+')">
+                <i class="arrow fa-solid fa-angle-right fa-lg"></i>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="total-nutri-container">
+        <div class="d-flex justify-content-between">
+            <h6><strong>TOTAL NUTRITIONAL VALUE</strong></h6>
+            <h6 class="more-values d-none">More <i class="fa-solid fa-angles-right"></i></h6>
+        </div>
+        <div class="nutri-container">
+            <div class="nutri-cell"><span class="title">Calories</span><span class="nutri-gram">{{CaloriesTotal?CaloriesTotal.toFixed(1):0}}</span></div>
+            <div class="nutri-cell"><span class="title">Protein</span><span class="nutri-gram green-color">{{ProteinTotal?ProteinTotal.toFixed(1):0}}g</span></div>
+            <div class="nutri-cell"><span class="title">Carbs</span><span class="nutri-gram orange-color">{{CarbsTotal?CarbsTotal.toFixed(1):0}}g</span></div>
+            <div class="nutri-cell"><span class="title">Fat</span><span class="nutri-gram purple-color">{{FatTotal?FatTotal.toFixed(1):0}}g</span></div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end flex-wrap gap-2 mt-4">
+        <button class="btn btn-md custom-btn-create" data-bs-toggle="modal" data-bs-target="#AddFoodModel" name="ur-btn">Create Recipe</button>
+        <button class="btn btn-md custom-btn-find"  ng-click="getFoodItems()" name="ur-btn"><i class="fa-solid fa-magnifying-glass"></i> Recipe</button>
+    </div>
+    <div class="food-container">
+        <section id="breakfast" class="mt-4">
+            <div class="food-header">
+                Breakfast
+            </div>
+            @*<div class="nutri-breakup">
+                    <em>Total Calories : 500</em>
+                </div>*@
+            <div class="food-child"  ng-click="getFoodItems('Breakfast')">
+                <div class="no-items" ng-show="Breakfast.length===0">
+                    <i class="fa-solid fa-plus"></i> Find Items
+                </div>
+                <div class="food-items-wrap" ng-hide="Breakfast.length===0" >
+                    <div class="food-items" ng-repeat="m in Breakfast">
+                        <div class="food-items-icon-wrap">
+                            <i class="fa-duotone fa-solid fa-pan-food"></i>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="food-name">
+                                <h5>{{m.MealName}}</h5>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <div class="food-card-item">
+                                        <p><i class="fa-regular fa-timer"></i> {{m.Category?m.Category:'-'}}</p>
+                                    </div>
+                                    <div>
+                                        <i class="fa-sharp fa-solid fa-circle fa-2xs"></i>
+                                    </div>
+                                    <div class="food-card-item">
+                                        <p>{{m.Serving}} Serving</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="remove-item" ng-click="removeItemsFromList(m.ID);$event.stopPropagation();">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <div class="favorite-item">
+                            <i class="fa-regular fa-star favorites"></i>
+                        </div>
+                        <div class="nutrition-card">
+                            <h4>Nutritional Values</h4>
+                            <div class="nutrition-item">
+                                <span>Calories</span>
+                                <span>{{m.Calories?((m.Calories/m.NutritionalValuesPer) * m.Serving * m.NutritionalValuesPer).toFixed(2):'0'}} cal</span>
+                            </div>
+                            <div class="nutrition-item protein">
+                                <span>Protein</span>
+                                <span>{{m.Protein?((m.Protein/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item carbs">
+                                <span>Carbs</span>
+                                <span>{{m.Carbs?((m.Carbs/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item fats">
+                                <span>Fats</span>
+                                <span>{{m.Fats?((m.Fats/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <section id="lunch" class="mt-5">
+            <div class="food-header">
+                Lunch
+            </div>
+            @*<div class="nutri-breakup">
+                    <em>Total Calories : 500</em>
+                </div>*@
+            <div class="food-child" ng-click="getFoodItems('Lunch')">
+                <div class="no-items" ng-show="Lunch.length===0"  >
+                    <i class="fa-solid fa-plus"></i> Find Items
+                </div>
+                <div class="food-items-wrap" ng-hide="Lunch.length===0">
+                    <div class="food-items" ng-repeat="m in Lunch">
+                        <div class="food-items-icon-wrap">
+                            <i class="fa-duotone fa-solid fa-pan-food"></i>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="food-name">
+                                <h5>{{m.MealName}}</h5>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <div class="food-card-item">
+                                        <p><i class="fa-regular fa-timer"></i> {{m.Category?m.Category:'-'}}</p>
+                                    </div>
+                                    <div>
+                                        <i class="fa-sharp fa-solid fa-circle fa-2xs"></i>
+                                    </div>
+                                    <div class="food-card-item">
+                                        <p>{{m.Serving}} Serving</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="remove-item" ng-click="removeItemsFromList(m.ID);$event.stopPropagation()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </div>
+                            <div class="favorite-item">
+                                <i class="fa-regular fa-star favorites"></i>
+                            </div>
+                        </div>
+                        <div class="nutrition-card">
+                            <h4>Nutritional Values</h4>
+                            <div class="nutrition-item">
+                                <span>Calories</span>
+                                <span>{{m.Calories?((m.Calories/m.NutritionalValuesPer) * m.Serving * m.NutritionalValuesPer).toFixed(2):'0'}} cal</span>
+                            </div>
+                            <div class="nutrition-item protein">
+                                <span>Protein</span>
+                                <span>{{m.Protein?((m.Protein/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item carbs">
+                                <span>Carbs</span>
+                                <span>{{m.Carbs?((m.Carbs/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item fats">
+                                <span>Fats</span>
+                                <span>{{m.Fats?((m.Fats/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <section id="snacks" class="mt-5">
+            <div class="food-header">
+                Snacks
+            </div>
+            @*<div class="nutri-breakup">
+                    <em>Total Calories : 500</em>
+                </div>*@
+            <div class="food-child" ng-click="getFoodItems('Snack')">
+                <div class="no-items" ng-show="Snacks.length===0"  >
+                    <i class="fa-solid fa-plus"></i> Find Items
+                </div>
+                <div class="food-items-wrap" ng-hide="Snacks.length===0">
+                    <div class="food-items" ng-repeat="m in Snacks">
+                        <div class="food-items-icon-wrap">
+                            <i class="fa-duotone fa-solid fa-pan-food"></i>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="food-name">
+                                <h5>{{m.MealName}}</h5>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <div class="food-card-item">
+                                        <p><i class="fa-regular fa-timer"></i> {{m.Category?m.Category:'-'}}</p>
+                                    </div>
+                                    <div>
+                                        <i class="fa-sharp fa-solid fa-circle fa-2xs"></i>
+                                    </div>
+                                    <div class="food-card-item">
+                                        <p>{{m.Serving}} Serving</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="remove-item" ng-click="removeItemsFromList(m.ID);$event.stopPropagation()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </div>
+                            <div class="favorite-item">
+                                <i class="fa-regular fa-star favorites"></i>
+                            </div>
+                        </div>
+                        <div class="nutrition-card">
+                            <h4>Nutritional Values</h4>
+                            <div class="nutrition-item">
+                                <span>Calories</span>
+                                <span>{{m.Calories?((m.Calories/m.NutritionalValuesPer) * m.Serving * m.NutritionalValuesPer).toFixed(2):'0'}} cal</span>
+                            </div>
+                            <div class="nutrition-item protein">
+                                <span>Protein</span>
+                                <span>{{m.Protein?((m.Protein/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item carbs">
+                                <span>Carbs</span>
+                                <span>{{m.Carbs?((m.Carbs/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item fats">
+                                <span>Fats</span>
+                                <span>{{m.Fats?((m.Fats/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <section id="dinner" class="mt-5">
+            <div class="food-header">
+                Dinner
+            </div>
+            @*<div class="nutri-breakup">
+                    <em>Total Calories : 500</em>
+                </div>*@
+            <div class="food-child" ng-click="getFoodItems('Dinner')">
+                <div class="no-items" ng-show="Dinner.length===0"  >
+                    <i class="fa-solid fa-plus"></i> Find Items
+                </div>
+                <div class="food-items-wrap" ng-hide="Dinner.length===0">
+                    <div class="food-items" ng-repeat="m in Dinner">
+                        <div class="food-items-icon-wrap">
+                            <i class="fa-duotone fa-solid fa-pan-food"></i>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="food-name">
+                                <h5>{{m.MealName}}</h5>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <div class="food-card-item">
+                                        <p><i class="fa-regular fa-timer"></i> {{m.Category?m.Category:'-'}}</p>
+                                    </div>
+                                    <div>
+                                        <i class="fa-sharp fa-solid fa-circle fa-2xs"></i>
+                                    </div>
+                                    <div class="food-card-item">
+                                        <p>{{m.Serving}} Serving</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="remove-item" ng-click="removeItemsFromList(m.ID);$event.stopPropagation()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </div>
+                            <div class="favorite-item">
+                                <i class="fa-regular fa-star favorites"></i>
+                            </div>
+                        </div>
+                        <div class="nutrition-card">
+                            <h4>Nutritional Values</h4>
+                            <div class="nutrition-item">
+                                <span>Calories</span>
+                                <span>{{m.Calories?((m.Calories/m.NutritionalValuesPer) * m.Serving * m.NutritionalValuesPer).toFixed(2):'0'}} cal</span>
+                            </div>
+                            <div class="nutrition-item protein">
+                                <span>Protein</span>
+                                <span>{{m.Protein?((m.Protein/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item carbs">
+                                <span>Carbs</span>
+                                <span>{{m.Carbs?((m.Carbs/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+                            <div class="nutrition-item fats">
+                                <span>Fats</span>
+                                <span>{{m.Fats?((m.Fats/m.NutritionalValuesPer) * m.Serving*m.NutritionalValuesPer).toFixed(2):'0'}} g</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+    </div>
+
+    <div class="modal fade custom-model" id="AddFoodModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Create Recipe</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" name="ur-btn"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row mt-4">
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-600"><span class="text-danger">*</span>Name</label>
+                                <input type="text" class="form-control" ng-model="foodName">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="form-group">
+                                <label for="foodCategorySelect" class="form-label fw-600"><span class="text-danger">*</span>Category</label>
+                                <select class="form-control" id="foodCategorySelect" ng-model="foodCategory">
+                                    <option value="Other">Other</option>
+                                    <option value="Baked">Baked</option>
+                                    <option value="Beef">Beef</option>
+                                    <option value="Beverages">Beverages</option>
+                                    <option value="Dairy and Egg">Dairy and Egg</option>
+                                    <option value="Fats and Oils">Fats and Oils</option>
+                                    <option value="Finfish and Shellfish">Finfish and Shellfish</option>
+                                    <option value="Fruits and Fruit Juices">Fruits and Fruit Juices</option>
+                                    <option value="Grains, Noodles and Pasta">Grains, Noodles and Pasta</option>
+                                    <option value="Lamb">Lamb</option>
+                                    <option value="Legumes">Legumes</option>
+                                    <option value="Nuts and Seeds">Nuts and Seeds</option>
+                                    <option value="Pastes, Sauces, and Gravies">Pastes, Sauces, and Gravies</option>
+                                    <option value="Poultry">Poultry</option>
+                                    <option value="Pork">Pork</option>
+                                    <option value="Protein Powders">Protein Powders</option>
+                                    <option value="Spices and Herbs">Spices and Herbs</option>
+                                    <option value="Sweets">Sweets</option>
+                                    <option value="Sausages and Luncheon Meats">Sausages and Luncheon Meats</option>
+                                    <option value="Vegetables">Vegetables</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row mt-3 align-items-end">
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <label for="Nutritional6" class="col-form-label fw-600">Nutritional Values Per</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input type="number" id="Nutritional6" class="form-control small-box" ng-model="nutriValuePer">
+                                </div>
+                                <div class="col-auto">
+                                    <span id="passwordHelpInline" class="form-text fw-600">
+                                        Grams
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="form-group">
+                                <label for="foodCategorySelect" class="form-label fw-600"><span class="text-danger">*</span>Type</label>
+                                <select class="form-control" id="foodCategorySelect" ng-model="foodType">
+                                    <option value="Other">Vegetarian</option>
+                                    <option value="Baked">Non-Vegetarian</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-lg-3 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-600"><span class="text-danger">*</span>Calories</label>
+                                <input type="number" class="form-control" ng-model="foodCalories">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-600"><span class="text-danger">*</span>Protein(g)</label>
+                                <input type="number" class="form-control" ng-model="foodProtein">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-600"><span class="text-danger">*</span>Carbs(g)</label>
+                                <input type="number" class="form-control" ng-model="foodCarbs">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-600"><span class="text-danger">*</span>Fats(g)</label>
+                                <input type="number" class="form-control" ng-model="foodFats">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="passwordHelpBlock" class="form-text fw-600">
+                        Nutritional values per {{nutriValuePer}}g
+                    </div>
+
+                    <div class="mt-5 custom-modal-footer-btn">
+                        <button class="btn btn-sm btn-success" ng-click="createNewRecipie()" name="ur-btn">Save</button>
+                        <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal" name="ur-btn">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade custom-model" id="FoodDietModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Add Recipie</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="resetCheckboxes()"></button>
+                </div>
+
+                <div class="modal-body">
+                    
+
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 card-margin">
+                                <div class="card search-form">
+                                    <div class="card-body p-0">
+                                        <form id="search-form">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="row no-gutters">
+                                                        <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                                            <input type="search" placeholder="Search..." class="form-control" id="search" name="search" ng-model="searchFilter">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-lg-6 col-sm-12">
+                                <div class="checkbox-flex">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="BreakFastChk" ng-model="breakfast">
+                                        <label class="form-check-label" for="BreakFastChk">
+                                            BreakFast
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"  id="LunchChk" ng-model="lunch">
+                                        <label class="form-check-label" for="LunchChk">
+                                            Lunch
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"  id="SnackChk" ng-model="snack">
+                                        <label class="form-check-label" for="SnackChk">
+                                            Snack
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="DinnerChk" ng-model="dinner">
+                                        <label class="form-check-label" for="DinnerChk">
+                                            Dinner
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card card-margin">
+                                    <div class="card-body div-overflow">
+                                        <div class="row search-body">
+                                            <div class="col-lg-12">
+                                                <div class="search-result">
+                                                    <div class="result-body">
+                                                        <div class="table-responsive">
+                                                            <table class="table widget-26 table-responsive-stack">
+                                                                <tbody>
+                                                                    <tr ng-repeat="m in FoodItems | limitTo: 50 | filter: searchFilter">
+                                                                        <td class="ignore-mobile">
+                                                                            <div class="widget-26-job-emp-img mt-2">
+                                                                                <i class="fa-duotone fa-solid fa-pan-food fs-1"></i>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="widget-26-job-title">
+                                                                                <a href="#">{{m.MealName}}</a>
+                                                                                <p class="m-0 ignore-mobile"><a href="#" class="employer-name">{{m.Category}}</a> @*<span class="text-muted time">1 days ago</span>*@</p>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="widget-26-job-info">
+                                                                                <p class="type m-0">{{m.Calories}} Cal/{{m.NutritionalValuesPer}}g</p>
+                                                                                @*<p class="text-muted m-0">in <span class="location">London, UK</span></p>*@
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="widget-26-job-category bg-soft-success" ng-if="m.Type==='Vegetarian'">
+                                                                                <i class="fa-duotone fa-solid fa-circle-small" style="margin: 1px 4px 0 0"></i>
+                                                                                <span>Vegetarian</span>
+                                                                            </div>
+                                                                            <div class="widget-26-job-category bg-soft-danger" ng-if="m.Type==='Non-Vegetarian'">
+                                                                                <i class="fa-duotone fa-solid fa-circle-small" style="margin: 1px 4px 0 0"></i>
+                                                                                <span>Non-Vegetarian</span>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="widget-26-job-salary" @*ng-show="m.IsAdded===0"*@>
+                                                                                <input type="number" id="serving-{{m.ID}}" placeholder="Serving" class="form-control small-box">
+
+                                                                            </div>
+                                                                            @*<div class="widget-26-job-salary" ng-show="m.IsAdded===1">
+
+                                                                                <p class="m-0 ignore-mobile">{{m.Serving}} <span class="text-muted time">({{m.Timing}})</span></p>
+                                                                            </div>*@
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="widget-26-job-starred" @*ng-if="m.IsAdded===0"*@>
+                                                                                <button class="btn-sm btn-secondary btn" ng-click="addFoodToList(m.ID)" name="ur-btn">Add</button>
+                                                                            </div>
+                                                                            @*<div class="widget-26-job-starred" ng-if="m.IsAdded===1">
+                                                                                <button class="btn-sm btn-danger btn" ng-click="removeFoodFromList(m.ID)">Remove</button>
+                                                                            </div>*@
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<script src="~/Scripts/main/mealPlanner.js?v=0.1"></script>
+

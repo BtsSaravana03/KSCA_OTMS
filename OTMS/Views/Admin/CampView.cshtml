@@ -1,0 +1,107 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Reports.js?v=0.1"></script>
+<div ng-controller="AdminReportsController" ng-init="loadCamps()">
+    <h5 class="text-primary fw-600 mb-4">Camps</h5>
+    <div class="row mb-4 mt-4">
+        <div class="col-lg-3 d-none">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Camp Filter</label>
+                <select class="form-select" ng-model="campSelected" ng-change="applyCampFilter()">
+                    <option value="{{undefined}}">All Camps</option>
+                    <option value="{{m.CampId}}" ng-repeat="m in CampsFilter">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-2">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Zone</label>
+                <select class="form-select" ng-model="zoneSelected" ng-change="applyCampFilter()">
+                    <option value="{{undefined}}">All Zone</option>
+                    <option value="1">Mysore Zone</option>
+                    <option value="2">Raichur Zone</option>
+                    <option value="3">Dharwad Zone</option>
+                    <option value="4">Bangalore Zone</option>
+                    <option value="5">Mangalore Zone</option>
+                    <option value="6">Tumkur Zone</option>
+                    <option value="7">Shimoga Zone</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-2">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">User Filter</label>
+                <select class="form-select" ng-model="userSelected" ng-change="applyCampFilter()">
+                    <option value="{{undefined}}">All Users</option>
+                    <option value="{{m.USERID}}" ng-repeat="m in UserFilter">{{m.UserName}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-2">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Category Filter</label>
+                <select class="form-select" ng-model="categorySelected" ng-change="applyCampFilter()">
+                    <option value="{{undefined}}">All Category</option>
+                    <option value="{{m.FieldValue}}" ng-repeat="m in CategoryFilter">{{m.FieldValue}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-2">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Gender Filter</label>
+                <select class="form-select" ng-model="genderSelected" ng-change="applyCampFilter()">
+                    <option value="{{undefined}}">Both</option>
+                    <option value="1">Male</option>
+                    <option value="2">Female</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div ng-show="filterData.length>0 && zoneSelected" class="mt-5">
+        <div class="app-card mb-4 padding-app-card">
+            <div class="d-flex justify-content-between gap-2 align-items-center appcard-flex">
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Zone</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].DivisionName}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Camps Covered</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Camps}}</div>
+                </div>
+
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Sessions Conducted</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Sessions}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Players Particicpated</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{filterData[0].Players}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="overflow-auto w-100">
+        <table class="table table-bordered table-striped" id="dataTable">
+            <thead>
+                <tr class="table-primary">
+                    <th>Camp Name</th>
+                    <th>SupportStaff</th>
+                    <th>Age Category</th>
+                    <th>Gender</th>
+                    <th>Zone</th>
+                </tr>
+            </thead>
+            <tbody>
+                @*<tr ng-repeat="m in CreateCamps_Admin" class="table-primary">
+                        <td class="text-center">{{m.Camp_Name}}</td>
+                        <td class="text-center text-uppercase">{{m.SupportStaff_Full}}</td>
+                        <td class="text-center text-uppercase">{{m.AgeCategory.replaceAll(',',', ')}}</td>
+                    </tr>*@
+            </tbody>
+        </table>
+    </div>
+</div>
+

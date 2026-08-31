@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewBag.Title = "Player Diet Plan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    textarea, input[type="time"], input[type="number"] {
+        width: 100%;
+        padding: 5px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        overflow:hidden;
+        resize: none; /* Prevent manual resize, we handle it programmatically */
+    }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+    input[type="number"] {
+        -moz-appearance: textfield; /* For Firefox */
+    }
+
+</style>
+
+<div ng-controller="dietPlanController" ng-init="pageLoad()">
+    <div class="row">
+        <div class="col-lg-3 mb-5">
+            <div class="form-group">
+                <label class="fw-600">Player</label>
+                <select id="playerSelect" class="form-select js-example-basic-single mt-2">
+                    <option value="">Choose Player..</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-5">
+            <div class="form-group">
+                <label class="fw-600">Plan</label>
+                <select id="PlanSelect" class="form-select form-select-sm" ng-change="loadDietPlan()" ng-model="planSelected">
+                    <option value="0">Choose New Plan</option>
+                    <option value="{{m.Plans}}" ng-repeat="m in planOptions" ng-show="m.Plan != ''">{{m.Plans}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div ng-show="PlayerSelected">
+        <div class="d-flex flex-row-reverse flex-wrap gap-1 mt-2">
+            <button class="btn btn-sm btn-success" ng-click="addRow()" title="Add new Row"><i class="fa-solid fa-plus"></i> Row</button>
+            @*<button class="btn btn-sm btn-success" ng-click="loadDietPlan()" title="Load Previously Saved Diet"><i class="fa-solid fa-magnet"></i> Load</button>*@
+            <button class="btn btn-sm btn-success" ng-click="saveDietPlan()" title="Save Entered Diet"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+
+        </div>
+        <table id="dietPlanTable" class="table table-bordered mt-2">
+            <thead>
+                <tr class="table-primary">
+                    <th>Time</th>
+                    <th>Meal/Snack</th>
+                    <th>Food Items</th>
+                    <th>Calories</th>
+                    <th>Proteins (g)</th>
+                    <th>Carbs (g)</th>
+                    <th>Fats (g)</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    
+    <script>
+        function removeRow(button) {
+            const row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px';
+        }
+    </script>
+</div>
+<script src="~/Scripts/main/Physio.js"></script>

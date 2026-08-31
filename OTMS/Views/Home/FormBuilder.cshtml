@@ -1,0 +1,26 @@
+﻿
+@{
+    ViewBag.Title = "FormBuilder";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="HomeController" ng-init="pageLoad()">
+    <div class="d-flex">
+        @*<button ng-click="resetForm()"><i class="fa-solid fa-plus"></i> Create New Form</button>*@
+        <div ng-repeat="m in UserForms">
+            <a href="#" ng-click="openForm(m.NAME,m.FORMDATA)" style="font-size:16px;padding-right:10px">{{m.NAME}} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+    </div>
+    <div class="mt-3">
+        <h1>Form Builder</h1><br />
+
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="basic-addon1">Form name</span>
+            <input type="text"  aria-label="First name" class="form-control" id="FormName" ng-model="formName" autocomplete="off">
+        </div>
+        <div id="form-build"></div>
+    </div>
+    @*<hr />
+        <button ng-click="loadForm()">Load Form</button>*@
+</div>
+

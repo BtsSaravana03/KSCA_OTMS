@@ -1,0 +1,282 @@
+﻿.match-tab-box {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+    .match-tab-box .match-tab {
+        border: 1px solid var(--primary-color);
+        border-radius: 90vmax;
+        overflow: hidden;
+        display: flex;
+    }
+
+        .match-tab-box .match-tab .match-link {
+            padding: 0.5rem 1rem;
+            border: 0;
+            text-decoration: none;
+            color: #000;
+            font-size: clamp(0.87rem, 0.9vw, 1rem);
+            min-width: 100px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            .match-tab-box .match-tab .match-link.active {
+                background-color: var(--primary-color);
+                border-radius: 100vmax;
+                color: var(--info-blue);
+            }
+
+/* Table CSS */
+.kadai-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .kadai-table thead th {
+        text-align: center;
+        font-size: clamp(0.88rem, 0.9vw, 0.9rem);
+        font-weight: 400;
+        color: var(--info-blue);
+        background-color: var(--primary-color);
+        padding: 0.45rem 0.4rem;
+    }
+
+    .kadai-table tbody td {
+        text-align: center;
+        font-size: 13px;
+        padding: 0.2rem 0.4rem;
+        color: #3d3d3d;
+        vertical-align: middle;
+    }
+
+.border-bottom {
+    border-bottom: 2px solid lightgray;
+}
+
+.kadai-table tbody tr:last-child td {
+    border-bottom: transparent !important;
+}
+
+.kadai-table tbody .tractive > td {
+    color: #3d3d3d;
+}
+
+.kadai-table tbody .tr-out > td {
+    color: #c2c7c5;
+}
+
+.kadai-table tbody td .payer-out-info {
+    font-size: 0.8rem;
+    font-weight: normal !important;
+    color: red;
+}
+
+.kadai-table tbody td .payer-box {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+    .kadai-table tbody td .payer-box .player-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 100vmax;
+    }
+
+.kadai-table tbody td .replay-btn svg {
+    color: var(--bs-widget-header-bg-color);
+    width: 20px;
+    height: 20px;
+}
+
+.kadai-table thead th:first-child {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    text-align: left;
+    padding-left: 1.2rem;
+}
+
+.kadai-table thead th:last-child {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    padding-right: 1rem;
+}
+
+.kadai-table tbody td:first-child {
+    text-align: left;
+    padding-left: 1.2rem;
+    font-weight: 600;
+}
+
+.kadai-table tbody td:last-child {
+    padding-right: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .kadai-table .td-none {
+        display: none;
+    }
+
+    .kadai-table thead th:first-child,
+    .kadai-table tbody td:first-child {
+        padding-left: 1rem;
+    }
+}
+
+.kadai-text-center {
+    text-align: center !important;
+}
+
+.kadai-text-start {
+    text-align: left !important;
+}
+
+.kadai-text-end {
+    text-align: right !important;
+}
+
+.text-theme-color {
+    color: #63625c !important;
+}
+
+.text-theme-color-100 {
+    color: var(--info-blue);
+}
+
+.fw-600 {
+    font-weight: 600 !important;
+}
+
+.fw-500 {
+    font-weight: 500 !important;
+}
+
+.team-total {
+    background-color: var(--lite-yellow);
+    color: var(--info-blue);
+    border-radius: 5px;
+    padding: 0.6rem 1rem;
+    font-size: clamp(1.1rem, 1.1vw, 1.2rem);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.team-info {
+    font-size: 0.75rem;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    padding: 0rem 1rem 0.6rem 1rem;
+    letter-spacing: 0.5px;
+    font-weight: 300;
+}
+
+    .team-info span {
+        font-weight: 600;
+        text-transform: capitalize;
+        font-size: 14px;
+    }
+
+.two h1 {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--info-blue);
+    -webkit-transition: all 0.4s ease 0s;
+    -o-transition: all 0.4s ease 0s;
+    transition: all 0.4s ease 0s;
+    text-transform: capitalize;
+}
+
+    .two h1:before {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 60px;
+        height: 2px;
+        content: "";
+        background-color: var(--primary-color);
+    }
+
+    .two h1 .sub-head {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        line-height: 2em;
+        padding-left: 0.25em;
+        /*color: #6e5599;*/
+        padding-bottom: 10px;
+        padding-top: 10px;
+    }
+
+    .two h1 em {
+        font-style: normal;
+        font-weight: 600;
+    }
+
+.wishlist-box {
+    padding: 5px;
+    background: #0948b3;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    text-wrap: nowrap;
+}
+
+.player-box-name:hover {
+    color: #0948b3;
+    cursor: pointer;
+}
+
+tr.dismissal-container td .dismissal-text {
+    text-wrap: nowrap;
+    font-size: smaller;
+    font-weight: 400;
+    color: #605d5d;
+}
+
+.popup-content-custom {
+    padding: 0;
+}
+
+
+
+
+/*Scorecard-Model*/
+
+
+.custom-model .modal-header h5 {
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--info-blue);
+}
+
+.player-box-name {
+    color: var(--info-blue) !important;
+    font-size: 14px;
+}
+
+.dismissal-text {
+    font-size: 13px;
+}
+
+.border-bottom {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.custom_border {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vs {
+    color: var(--primary-color);
+}

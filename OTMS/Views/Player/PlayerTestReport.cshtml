@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Loader.css" rel="stylesheet" />
+<script src="~/Scripts/main/Player.js?v=0.4"></script>
+<style>
+    table {
+        border: 1px solid #000;
+        text-transform: uppercase;
+    }
+        table tr:first-child th {
+            text-align: center;
+            background-color:darkcyan;
+            color:#fff;
+        }
+        table tr th {
+            border: 1px solid #000 !important;
+            padding: 10px;
+        }
+        table tr td {
+            border: 1px solid #000 !important;
+            padding: 10px;
+        }
+    
+</style>
+<div ng-controller="PlayerTestReportController" ng-init="PageLoad('P-TestReport')">
+    <div class="loading" ng-show="loaderCss">Loading&#8230;</div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="text-primary fw-600 text-uppercase">{{Name}}'s Test Report</h5>
+        </div>
+        <div ng-show="TableCount.length>0">
+            <button class="btn btn-sm" name="ur-btn" ng-click="demoFromHTML()">Generate Report</button>
+            <button class="btn btn-sm" name="ur-btn" ng-click="getPlayerReportTable(UID,'All')" ng-show="limitx!=='All'">View All</button>
+            <button class="btn btn-sm" name="ur-btn" ng-click="getPlayerReportTable(UID,'3')" ng-show="limitx==='All'">View Latest</button>
+        </div>
+
+    </div>
+    <div ng-show="TableCount.length==0" class="mt-5 text-center">
+        <h6>No Records To Show</h6>
+    </div>
+    <div id="TableDiv" class="row"></div>
+
+    <div id="ReportWrap" class="mt-5 d-none" style="border:1px solid #3d3d3d">
+        <style>
+            .ReportHeader {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            @@media print {
+                .pagebreak {
+                    page-break-before: always;
+                }
+            }
+
+            #TableDivReport div {
+                margin-right: 15px;
+            }
+
+            table tr:first-child th {
+                text-align: center;
+                background-color: darkcyan;
+                color: #fff;
+            }
+        </style>
+
+        <div class="ReportHeader">
+            <div class="ms-2 mt-2">
+                <img src="~/Content/images/kscalogo.png" alt="Alternate Text" width="100px" />
+            </div>
+            <div class="text-center text-dark">
+                <h5 class="mb-3 mt-3 fw-600">THE KARNATAKA STATE CRICKET ASSOCIATION</h5>
+                <h5 class="fw-600" ng-show="gender=='1'">FITNESS ASSESSMENT REPORT (MEN)</h5>
+                <h5 class="fw-600" ng-show="gender=='2'">FITNESS ASSESSMENT REPORT (WOMEN)</h5>
+            </div>
+            <div class="me-2 mt-2">
+                <img src="~/Content/images/PlayerAvatar.PNG" alt="Alternate Text" width="100px" />
+            </div>
+        </div>
+        <div class="mt-3">
+            <table class="table table-bordered">
+
+                <tr class="text-center">
+                    <th rowspan="1" colspan="8" class="table-primary">PLAYER PROFILE</th>
+                </tr>
+                <tr class="table-primary">
+                    <th>Name</th>
+                    <th>DOB</th>
+                    <th>Proficiency</th>
+                    <th>Weight</th>
+                    <th>Height</th>
+                    <th>Category</th>
+                    <th>Zone</th>
+                </tr>
+                <tr>
+                    <td>{{PlayerData.PlayerName}}</td>
+                    <td>{{PlayerData.DOB_new}}</td>
+                    <td>{{Proficency}}</td>
+                    <td>{{PlayerWeight}}</td>
+                    <td>{{PlayerHeight}}</td>
+                    <td>{{PlayerData.AgeCategory}}</td>
+                    <td>{{PlayerZoneName}}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="TableDivReport" class="d-flex justify-content-around mt-2"></div>
+
+    </div>
+
+</div>
+
+

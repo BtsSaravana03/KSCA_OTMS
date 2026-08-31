@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .card-box-player {
+        padding: 20px;
+        border-radius: 3px;
+        margin-bottom: 30px;
+        background-color: #fff;
+    }
+
+    .file-man-box {
+        padding: 20px;
+        border: 1px solid #e3eaef;
+        border-radius: 5px;
+        position: relative;
+        margin-bottom: 20px
+    }
+
+        .file-man-box .file-close {
+            color: #f1556c;
+            position: absolute;
+            line-height: 24px;
+            font-size: 24px;
+            right: 10px;
+            top: 10px;
+            visibility: hidden
+        }
+
+        .file-man-box .file-img-box {
+            line-height: 120px;
+            text-align: center
+        }
+
+            .file-man-box .file-img-box img {
+                height: 64px
+            }
+
+        .file-man-box .file-download {
+            font-size: 32px;
+            color: #98a6ad;
+            position: absolute;
+            right: 10px
+        }
+
+            .file-man-box .file-download:hover {
+                color: #313a46
+            }
+
+        .file-man-box .file-man-title {
+            padding-right: 25px
+        }
+
+        .file-man-box:hover {
+            -webkit-box-shadow: 0 0 24px 0 rgba(0, 0, 0, .06), 0 1px 0 0 rgba(0, 0, 0, .02);
+            box-shadow: 0 0 24px 0 rgba(0, 0, 0, .06), 0 1px 0 0 rgba(0, 0, 0, .02);
+            background: none;
+            border: 0;
+        }
+
+            .file-man-box:hover .file-close {
+                visibility: visible
+            }
+
+    .text-overflow {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .file-man-title h5 {
+        font-size: 15px;
+    }
+</style>
+
+<div ng-controller="RehabUploadController" ng-init="PageLoadPlayer('P-Rehab')">
+    <div class="content">
+        <div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card-box-player">
+                        <div class="row">
+                            <div class="col-lg-6 col-xl-6">
+                                <h3 class="header-title mb-4 font-lora fw-600 text-primary">My Files</h3>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div ng-show="rehabFiles.length===0" class="mt-5 text-center mb-5 fw-600">
+                                <h4>No Records To Show</h4>
+                            </div>
+                            <div class="col-lg-3 col-xl-2" ng-repeat="m in rehabFiles" >
+
+                                <div class="file-man-box">
+                                    <!--<button class="file-close"><i class="fa fa-times-circle"></i></button>-->
+                                    <div class="file-img-box">
+                                        <a href="~/Uploads/Rehab/{{m.Files}}" target="_blank">
+                                            <img ng-src="{{getFileIcon(m.Extension)}}" alt="icon">
+                                        </a>
+                                    </div>
+                                    <a href="#" id="Rehab-Link-{{m.Id}}" ng-click="getTimelineData(m.Id,m.UploadedBy,m.PlayerID)" title="View Timeline" class="file-download">
+                                        <i class="fa-solid fa-swap fa-2xs"></i> <!-- Use the appropriate Font Awesome icon class -->
+                                    </a>
+                                    <div class="file-man-title">
+                                        <h5 class="mb-0 text-overflow">{{m.Files.split('-')[0]}}.{{m.Extension}} ({{m.Uploaded}})</h5>
+                                        <p class="mb-0"><small>{{m.DateFormatted}}</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- container -->
+    </div>
+    @Html.Partial("~/Views/MedicCouncil/PartialView/TimeLineModal.cshtml")
+</div>
+<script src="~/Scripts/main/Physio.js"></script>
+

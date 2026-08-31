@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "Player Evaluation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://rawcdn.githack.com/FuriosoJack/TableHTMLExport/v2.0.0/src/tableHTMLExport.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.0.10/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/table-to-json@1.0.0/lib/jquery.tabletojson.min.js"></script>
+<style>
+    table {
+        width: 25%;
+        text-align: start;
+        margin: 0px auto;
+    }
+</style>
+<div ng-controller="MedicalCouncellor" ng-init="PageLoadEvaluate()">
+    <div ng-show="SuccessPage=='False'">
+        <input type="text" class="d-none" name="name" value="" />
+        <div class="dropdown">
+            <button style="min-width:fit-content;max-width:300px" class="btn btn-secondary dropdown-toggle mb-4" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                {{FormNameDD}}
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li ng-repeat="m in FormsById" class="dropdown-item">
+                    <a class="app-submenu" ng-click="renderNewForm(m.NAME,m.FORMDATA,'FormRender',m.AUTOID)">
+                        <span class="menu-bullet">
+                            <span class="bullet-dot"></span>
+                        </span>
+                        <span>{{m.NAME}}</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div>
+                <div class="input-group mb-4 mt-3 w-25" ng-show="FormNameDD.length>0">
+                    <span class="input-group-text" id="basic-addon1">KSCA UID</span>
+                    <input type="text" class="form-control form-control-sm text-uppercase" placeholder="KSCA UID" autocomplete="off" aria-label="Username" aria-describedby="basic-addon1" ng-model="KSCAUId">
+                </div>
+                <div id="FormRender"></div>
+                <hr />
+                <button class="btn btn-sm" name="ur-btn" ng-show="FormNameDD.length>0" ng-click="UploadData('Save')">Save</button>
+                <button class="btn btn-success btn-sm" ng-show="FormNameDD.length>0" ng-click="UploadData('Submit')">Submit</button>
+            </div>
+        </div>
+
+    </div>
+    <div ng-show="SuccessPage=='True'" class="text-center">
+        <i ng-click="SuccessPage='False'" style="margin-left:90%" class="fa-sharp fa-solid fa-xmark fa-lg"></i>
+        <h4 class="text-success text-center pt-5 mb-4 fw-600">FORM {{FormType}} SUCCESSFULLY.</h4>
+        <div ng-show="calcPage=='True'">
+            <table class="table table-sm table-bordered w-25" id="EvaluateTable">
+                <tr class="table-primary">
+                    <th>Tests</th>
+                    <th>Score</th>
+                </tr>
+                <tr>
+                    <th>ABILITY TO HANDLE PRESSURE</th>
+                    <td>{{CalculatedValues.ABILITY_TO_HANDLE_PRESSURE}}</td>
+                </tr>
+                <tr>
+                    <th>ACHIEVEMENT MOTIVATION</th>
+                    <td>{{CalculatedValues.ACHIEVEMENT_MOTIVATION}}</td>
+                </tr>
+                <tr>
+                    <th>COMMITMENT</th>
+                    <td>{{CalculatedValues.COMMITMENT}}</td>
+                </tr>
+                <tr>
+                    <th>FOCUS</th>
+                    <td>{{CalculatedValues.FOCUS}}</td>
+                </tr>
+                <tr>
+                    <th>MENTAL TOUGHNESS</th>
+                    <td>{{CalculatedValues.MENTAL_TOUGHNESS}}</td>
+                </tr>
+                <tr>
+                    <th>SELF ESTEEM</th>
+                    <td>{{CalculatedValues.SELF_ESTEEM}}</td>
+                </tr>
+            </table>
+        </div>
+        <button class="btn btn-sm mt-4" name="ur-btn" ng-click="generatePDF(FormNameDD)" ng-show="SuccessPage=='True'">EXPORT TO PDF</button>
+        <button class="btn btn-sm mt-4" name="ur-btn" ><a href="~/MedicCouncil/Dashboard" class="text-light">GO TO DASHBOARD</a></button>
+
+    </div>
+</div>
+

@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="AdminReportsController" ng-init="PageLoad()">
+    <h5 class="fw-600 text-primary kadai-mb-4 mt-4">INJURY REPORT</h5>
+    <div class="mb-4 mt-4 row">
+        <div class="col-lg-3">
+            <div class="input-group">
+                <label class="input-group-text">Month Filter</label>
+                <select class="form-select" aria-label="Default select example" ng-model="month" ng-change="onDateChange()">
+                    <option value="{{m.Month}}" ng-repeat="m in monthDD">{{m.MonthName}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <table  class="table table-bordered">
+        <thead>
+            <tr class="table-primary">
+                <th>Player Name</th>
+                <th>UID</th>
+                <th>Injury Date</th>
+                <th>Injury Desc.</th>
+                <th>Submitted Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="m in SummaryReport">
+                <td>{{m.PlayerName}}</td>
+                <td>{{m.UID}}</td>
+                <td>{{m.InjuryDate}}</td>
+                <td>{{m.Injury}}</td>
+                <td>{{m.Submitted}}</td>
+                <td><a target="_blank" href="~/Selector/ViewForms?aid={{m.AutoId}}&fid={{m.FormID}}"><i class="fa-sharp fa-solid fa-eye text-primary"></i></a></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<script src="~/Scripts/main/Reports.js"></script>

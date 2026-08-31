@@ -1,0 +1,115 @@
+﻿
+@{
+    ViewBag.Title = "Coach Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="PageLoad('CH-PlayerFeedback')" ng-controller="CoachController">
+    @*<div class="app-card mb-4">
+            <form>
+                <div class="row">
+                    <div class="col-md-4 col-lg-3">
+                        <div class="from-group">
+                            <label class="form-label">Select Camp</label>
+                            <select class="form-select" id="CoachCamp" ng-model="SelectedCoach_Camp" ng-change="OnCoachCamp_change()">
+                                <option value="{{camp.CampId}}" ng-repeat="camp in dupes_CampName">{{camp.Camp_Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <div class="from-group">
+                            <label class="form-label">Select Session</label>
+                            <select class="form-select" id="CoachSession" ng-model="SelectCoach_Session" ng-change="OnCoachSession_change()">
+                                <option value="{{s.SessionId}}" ng-repeat="s in dupes_SessionName">{{s.Session_Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <div class="from-group">
+                            <label class="form-label">Select Player</label>
+                            <input type="text" ng-model="searchbox" class="form-control form-search" placeholder="Search Player">
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="row pt-3" id="totalcontainer">
+                <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan" ng-repeat="p in SessionNameFiltered | filter:searchbox" ng-show="SelectCoach_Session && SelectedCoach_Camp" style="text-wrap:nowrap">
+                    <a href="~/Coach/CoachComments?pid={{p.Player_UID}}&sid={{p.SessionId}}&cid={{SelectedCoach_Camp}}">
+                        <div class="player-list-box">
+                            <img src="~/Content/images/palyer-small.png" class="player-img">
+                            <div>
+                                <div class="app-text-color-100 fw-600 fs-6">{{p.PlayerName}}</div>
+                                <span class="fs-7 app-text-gray">{{p.Player_UID}}</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>*@
+
+    <style>
+        .select2-container .select2-selection--single {
+            height: 40px !important;
+        }
+
+        .select2-container--default .select2-selection--single {
+            border: 0px !important;
+        }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                color: #444 !important;
+                line-height: 40px !important;
+                background-color: #f5f8fa !important;
+                height: 100% !important;
+                font-weight: 500;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow {
+                height: 100% !important;
+                top: 0px !important;
+            }
+    </style>
+    <div class="app-card mb-4">
+        <div class="row">
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <label class="form-label">Select Player</label>
+                    <select id="playerSelect" class="form-select">
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <label class="form-label">Select Camp</label>
+                    <select class="form-select" id="CoachCamp" ng-model="SelectedCoach_Camp" ng-change="OnCoachCamp_change()">
+                        <option value="{{camp.CampId}}" ng-repeat="camp in CampName">{{camp.Camp_Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <label class="form-label">Select Session</label>
+                    <select class="form-select" id="CoachSession" ng-model="SelectCoach_Session" ng-change="OnCoachSession_change()">
+                        <option value="{{m.SessionId}}" ng-repeat="m in Session">{{m.Session_Name}}</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="grid-container cursor-pointer">
+        <div class="pt-2 grid-item-index" ng-repeat="m in vidDatas" >
+            <a href="~/Coach/CoachComments?pid={{m.UID}}&sid={{m.SessionId}}&cid={{m.CampId}}&vid={{m.VIDEOID}}">
+                <div class="thumb-image-new" style="height: 100%">
+                    <div class="d-flex gap-3 folder-icon">
+                        <div class="fs-7" style="color: #fff; white-space: nowrap; width: 170px; overflow: hidden; text-overflow: ellipsis; text-align: left;">
+                            {{m.VIDEONAME}}
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/main/Coach.js"></script>

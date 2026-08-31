@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewBag.Title = "FavoritesList";
+    Layout = "~/Views/Shared/SuperSelectorLayout.cshtml";
+}
+
+<div ng-init="pageLoadFavorites()">
+    <div class="row pt-3" id="totalcontainer">
+        <h5 class="mb-4">MY SELECTION</h5>
+        <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan" ng-repeat="m in getFavorites">
+            <a href="~/SuperSelector/PlayerDetails?pid={{m.Playerid}}">
+                <div class="player-list-box">
+                    <img src="~/Content/images/palyer-small.png" class="player-img">
+                    <div>
+                        <div class="app-text-color-100 fw-600 fs-6">{{m.PlayerName}}</div>
+                        @* <span class="fs-7 app-text-gray">Off Spinner</span>*@
+                    </div>
+                </div>
+            </a>
+            <span class="compare-btn" id="com-btn-9" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+        </div>
+
+  
+
+    </div>
+
+</div>
+

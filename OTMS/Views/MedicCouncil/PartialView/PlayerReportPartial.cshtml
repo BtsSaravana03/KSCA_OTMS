@@ -1,0 +1,228 @@
+﻿<div id="ReportWrap" class="mt-5 d-none" style="border:1px solid #3d3d3d">
+    <style>
+        .ReportHeader {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 10px;
+        }
+
+        /*     @@media print {
+                .pagebreak {
+                    page-break-before: always;
+                }
+            }*/
+    </style>
+
+    <div class="ReportHeader">
+        <div class="">
+            <img src="~/Content/images/kscalogo.png" alt="Alternate Text" width="65px" />
+        </div>
+        <div class="text-center text-dark">
+
+            <h4 class="fw-600 text-decoration-underline text-success" ng-show="gender=='1'">KSCA SENIOR MEN’S</h4>
+            <h4 class="fw-600 text-decoration-underline text-success" ng-show="gender=='2'">KSCA SENIOR WOMEN’S</h4>
+            <h6 class="mb-3 mt-3 fw-600 text-decoration-underline text-success">PHYSIO & S&C HANDOVER</h6>
+        </div>
+        @*<div class="me-2 mt-2">
+                <img src="~/Content/images/PlayerAvatar.PNG" alt="Alternate Text" width="100px" />
+            </div>*@
+    </div>
+    <div class="mt-1">
+        <table class="table table-bordered">
+
+            @*<tr class="text-center">
+                    <th rowspan="1" colspan="8" class="text-success">PLAYER PROFILE</th>
+                </tr>*@
+            <tr class="table-success">
+                <th>Name</th>
+                <th>Proficiency</th>
+                <th>Date Of Report</th>
+            </tr>
+            <tr>
+                <td>{{PlayerData.PlayerName}}</td>
+                <td>{{Proficency}}</td>
+                <td>{{todayDate}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="mt-1">
+        <table class="table">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="2" class="fs-5 text-success">PHYSIO’S PERSPECTIVE</th>
+            </tr>
+            <tr>
+                <th class="text-success fw-600" style="width:125px;border:none">MSK FINDINGS:</th>
+                <td style="border:none;font-size:15px">{{MskFindings}}</td>
+            </tr>
+            <tr>
+                <th class="text-success fw-600" style="width: 125px; border: none">NIGGLES/INJURIES:</th>
+                <td style="border:none">{{Injuries}}</td>
+
+            </tr>
+            <tr>
+                <th class="text-success fw-600" style="width:125px;border:none">RECOMMENDATIONS:</th>
+                <td style="border:none;font-size:15px">{{PlayerRecommendations}}</td>
+            </tr>
+        </table>
+    </div>
+    <!--<div class="mt-1">
+        <table class="table">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-5 text-success">RECOMMENDATIONS</th>
+            </tr>
+            <tr>-->
+    @*<th class="text-success fw-600" style="width:125px">MSK FINDINGS:</th>*@
+    <!--<td style="border: none; white-space: pre-line" ng-bind-html="PlayerRecommendations"></td>
+            </tr>
+
+        </table>
+    </div>-->
+
+    <div class="mt-1">
+        <table class="table">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-5 text-success">S&amp;C COACH’S PERSPECTIVE</th>
+            </tr>
+            @*<tr>
+                        <th class="text-success fw-600 fs-5" style="width: 125px; border: none">TEST FINDINGS:</th>
+                    </tr>
+                    <tr>
+                        <td style="border:none">
+                    <div ng-repeat="m in Observations">
+                        <h5 class="fw-600 fs-6" style="color: #615656;text-decoration:underline">{{m.Param}}</h5>
+                        <p class="fw-600 h6 ms-3 mt-3 mb-3 fs-7 text-uppercase" ng-show="m.SelectedValue" style="color: #4c6d5c">
+                            - {{m.SelectedValue}}<br />
+                        </p>
+                    </div>
+                </td>
+                        <td style="border: none; white-space: pre-line" ng-bind-html="TestFindingsPlayer| to_trusted"></td>
+                    </tr>*@
+
+        </table>
+    </div>
+    <!--<div class="mt-1">
+        <table class="table">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-6 text-success">OBSERVATIONS</th>
+            </tr>
+            <tr>-->
+    @*<th class="text-success fw-600" style="width:125px">MSK FINDINGS:</th>*@
+    <!--<td style="border: none; white-space: pre-line" ng-bind-html="PlayerKeyfindings| to_trusted"></td>
+            </tr>
+
+        </table>
+    </div>
+    <div class="mt-1">
+        <table class="table">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-6 text-success">AIM</th>
+            </tr>
+            <tr>-->
+    @*<th class="text-success fw-600" style="width:125px">MSK FINDINGS:</th>*@
+    <!--<td style="border: none; white-space: pre-line" ng-bind-html="PlayerPrespective| to_trusted"></td>
+            </tr>
+
+        </table>
+    </div>-->
+    <div>
+        <table class="table">
+
+           
+            <tr>
+                <th class="text-success fw-600" style="width:125px;border:none">OBSERVATION:</th>
+                <td style="border: none; white-space: pre-line" ng-bind-html="PlayerKeyfindings| to_trusted"></td>
+            </tr>
+            <tr>
+                <th class="text-success fw-600" style="width: 125px; border: none">AIM:</th>
+                <td style="border: none; white-space: pre-line" ng-bind-html="PlayerPrespective| to_trusted"></td>
+
+            </tr>
+           
+        </table>
+    </div>
+    <div class="mt-1">
+        <table class="table table-sm">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="8" class="fs-5 text-success">NATIONAL FITNESS TESTING CRITERIA</th>
+            </tr>
+            <tr>
+                <th class="text-success fw-600 fs-7">TEST</th>
+                <th class="text-success fw-600 fs-7">VERTICAL JUMP</th>
+                <th class="text-success fw-600 fs-7">STANDING LONG JUMP</th>
+                <th class="text-success fw-600 fs-7">10 METERS</th>
+                <th class="text-success fw-600 fs-7">20 METERS</th>
+                <th class="text-success fw-600 fs-7">RUN A3</th>
+                <th class="text-success fw-600 fs-7">RUN A3*6</th>
+                <th class="text-success fw-600 fs-7">ONE MILE</th>
+
+
+            </tr>
+            <tr>
+                <th class="text-success fw-600 fs-8">CURRENT SCORE</th>
+                <td class="fs-8">{{NFTC.Test_Desc_V2}} <span ng-show="NFTC.Test_Desc_V2">cms</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V3}} <span ng-show="NFTC.Test_Desc_V3">mts</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V4}} <span ng-show="NFTC.Test_Desc_V4">mts</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V5}} <span ng-show="NFTC.Test_Desc_V5">secs</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V6}} <span ng-show="NFTC.Test_Desc_V6">secs</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V7}} <span ng-show="NFTC.Test_Desc_V7">secs</span></td>
+                <td class="fs-8">{{NFTC.Test_Desc_V8.toString().includes('.')?NFTC.Test_Desc_V8.toString().replace("."," mins "):NFTC.Test_Desc_V8}} <span ng-show="NFTC.Test_Desc_V8">secs</span></td>
+
+            </tr>
+            <tr ng-show="gender=='1'">
+                <th class="text-success fw-600 fs-8">TARGETED SCORE</th>
+                <td class="fs-8">35 cms</td>
+                <td class="fs-8">1.90 mts</td>
+                <td class="fs-8">2.10 mts</td>
+                <td class="fs-8">3.70 secs</td>
+                <td class="fs-8">11.30 secs</td>
+                <td class="fs-8">13.20 secs</td>
+                <td class="fs-8">7 mins 50 secs</td>
+            </tr>
+            <tr ng-show="gender=='2'">
+                <th class="text-success fw-600 fs-8">TARGETED SCORE</th>
+                <td class="fs-8">45 cms</td>
+                <td class="fs-8">1.80 mts</td>
+                <td class="fs-8">Less than or Equal to 2 secs</td>
+                <td class="fs-8">Less than or Equal to 3.70 secs</td>
+                <td class="fs-8">Less than or Equal to 11.2 secs</td>
+                <td class="fs-8">Less than 12.4 secs</td>
+                <td class="fs-8">Less than or Equal to 7 mins 50 secs</td>
+            </tr>
+
+        </table>
+    </div>
+    <div>
+        <table class="table table-sm">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-5 text-success">PHYSIO'S</th>
+            </tr>
+            <tr>
+                @*<th class="text-success fw-600" style="width:125px">MSK FINDINGS:</th>*@
+                <td style="border:none">{{InjuryPunched}}</td>
+            </tr>
+
+        </table>
+    </div>
+    <div>
+        <table class="table table-sm">
+
+            <tr class="text-left" style="border-bottom:2px solid #ffd800">
+                <th rowspan="1" colspan="1" class="fs-5 text-success">S&amp;C COACH'S</th>
+            </tr>
+            <tr>
+                @*<th class="text-success fw-600" style="width:125px">MSK FINDINGS:</th>*@
+                <td style="border:none">{{NFTC.UserName?NFTC.UserName:'-'}}</td>
+            </tr>
+
+        </table>
+    </div>
+
+</div>

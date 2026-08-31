@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .form-icon {
+        border: none;
+        width: 40px;
+        height: 40px;
+        margin-left: 10px;
+        border-radius: 5px;
+    }
+
+        .form-icon:hover {
+            color: #fff;
+            background-color: #1d32be;
+        }
+</style>
+<div class="mt-3" ng-init="pageLoad_Admin('A-FormBuilder')">
+    <form autocomplete="off">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-12 col-sm-12">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">Form name</span>
+                    <input type="text" aria-label="First name" class="form-control" id="FormName" ng-model="formName" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-12 col-sm-12">
+                <div class="input-group mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Assign To</label>
+                    <select class="form-select" id="SelectUserAdminForm">
+                        <option value="0" selected>Choose...</option>
+                        <option value="1">Coach</option>
+                        <option value="2">Selector</option>
+                        <option value="3">Medical Staff</option>
+                        <option value="4">S&C Coach</option>
+                        <option value="5">Physio</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-8 col-sm-8">
+                <div class="input-group mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Category</label>
+                    <select class="form-select" id="SelectUserCategoryForm">
+                        <option value="0" selected>Choose...</option>
+                        <option value="Batting">Batting</option>
+                        <option value="Spinner">Spinner</option>
+                        <option value="Pacer">Pacer</option>
+                        <option value="WicketKeeper">WicketKeeper</option>
+                        <option value="CounsellingEvaluation">CounsellingEvaluation</option>
+                        <option value="Fitness">Fitness</option>
+                        @*<option value="DailyReport">Daily Report</option>*@
+                        <option value="InjuryForm">Injury Form</option>
+                        <option value="ReturnToPlay">Return To Play</option>
+                        <option value="MSKScreeningForm">MSK Screening Form</option>
+                        <option value="BadmintonGeneral">Badminton General</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-3">
+                <div class="d-flex">
+                    <button class="form-icon" title="Copy Template" ng-click="CopyForm()"><i class="fa-solid fa-copy"></i></button><button ng-show="UserId=='1'" class="form-icon" ng-click="deleteForm()" title="Delete Form"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+    <div id="Adminform-build"></div>
+</div>
+

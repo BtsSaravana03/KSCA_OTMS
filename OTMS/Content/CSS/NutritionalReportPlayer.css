@@ -1,0 +1,116 @@
+﻿
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+/*.parent-container {
+    width: 90%;
+    margin: 0 auto;
+}*/
+h1 {
+    font-family: "Lora", serif;
+}
+.tab-container {
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    /*min-width: 832px;*/
+    filter: drop-shadow(2px 4px 6px #e0e0e0);
+}
+
+.tabs {
+    display: flex;
+    max-width: fit-content;
+    margin-left: 20px;
+    margin-right: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #f1f1f1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #989797;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-right: 2px;
+    border: 1px solid #e7e7e7;
+}
+
+    .tab:last-child {
+        margin-right: 0;
+    }
+
+    .tab.active {
+        background: #fff;
+        border: 1px solid transparent;
+        border-bottom: 2px solid #007bff;
+        font-weight: bold;
+        color: #333;
+        position: relative;
+        top: 1px;
+        text-wrap: nowrap;
+    }
+
+    .tab:hover:not(.active) {
+        border: 1px solid transparent;
+        background-color: #e2e1e1;
+        border-bottom: 2px solid #989797;
+    }
+
+.tab-content {
+    background: #fff;
+    padding: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #e0e0e0;
+    min-height: 100px;
+    border-radius: 15px;
+}
+
+.bottom-aligned {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: 0;
+}
+
+.balance-amounts-box > span:not(:last-child) {
+    border-right: solid 1px #dce1e5;
+}
+
+.balance-amounts-box > span {
+    display: inline-block;
+    padding-left: 7px;
+    padding-right: 7px;
+}
+
+.balance {
+    /*font-size: 0.9em;*/
+    color: #72B032;
+    /*color: #86BB4F;*/
+}
+
+    .balance, .balance:hover, .balance:focus, .balance:visited {
+        text-decoration: none;
+        color: #72B032;
+    }
+.balance {
+    line-height: 1em;
+    font-size: 2.5em
+}
+.title {
+    color: #a0aeb6;
+    font-size: 1em;
+    margin-bottom: 10px;
+}

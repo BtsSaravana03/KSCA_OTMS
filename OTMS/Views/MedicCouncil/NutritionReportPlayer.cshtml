@@ -1,0 +1,98 @@
+﻿
+@{
+    ViewBag.Title = "Medic/Physio/S&C Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/MedicCouncil.js"></script>
+<link href="~/Content/CSS/NutritionalReportPlayer.css" rel="stylesheet" />
+<div ng-controller="NutritionReportPlayerController" ng-init="PageLoad()">
+    <h1 class="fw-600 text-primary mb-5">{{player}}</h1>
+    <div class="mb-3 row">
+        <div class="col-lg-3">
+            <div class="input-group">
+                <label class="input-group-text">Select Month</label>
+                <select class="form-select" aria-label="Default select example" ng-model="monthSelect" ng-click="getSummary(monthSelect)">
+                    <option value="{{m.MonthNumber}},{{m.Year}}" ng-repeat="m in monthData">{{m.MonthName}} {{m.Year}}</option>
+                </select>
+            </div>
+           
+        </div>
+        
+    </div>
+    <div class="parent-container mt-3">
+        
+        <div class="tab-container" ng-show="monthSelect">
+            <div class="tabs">
+                <button class="tab " ng-repeat="m in weekList track by $index" ng-class="{'active':$index==0}" ng-click="filterWeek(m.WeekNumber)">WEEK {{m.MonthlyWeekNumber}} <br /><small style="font-size: 11px; font-weight: 500;">{{m.WeekRange}}</small></button>
+            </div>
+            <div class="tab-content" id="events">
+                <div style="line-height: 14px; margin-bottom: 34.5px;row-gap:10px" ng-show="filter_overall">
+                    <div class="col-md-2 col-xs-12" style="height: 65px">
+                        <div class="col-xs-12 bottom-aligned">
+                            <div class="col-xs-12">
+                                <div class="row">
+                                    <div class="title">
+                                        <span>CALORIES</span>
+                                    </div>
+                                    <div>
+                                        <a href="#" class="balance">{{filter_overall[0].TotalCalories}}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" style="height: 50px">
+                        <div class="col-xs-12 bottom-aligned">
+                            <div class="col-xs-12">
+                                <div class="balance-amounts-box ellipsis" style="padding-left: 0">
+                                    <span>
+                                        <a class="clearfix" style="line-height: 18px; font-size:12px" href="#">Proteins</a>
+                                        <span style="font-weight:bold">{{filter_overall[0].TotalProteins}}g</span>
+                                    </span>
+                                    <span>
+                                        <a class="clearfix" style="line-height: 18px; font-size:12px" href="#">Carbs</a>
+                                        <span style="font-weight:bold">{{filter_overall[0].TotalCarbs}}g</span>
+                                    </span>
+                                    <span>
+                                        <a class="clearfix" style="line-height: 18px; font-size:12px" href="#">Fats</a>
+                                        <span style="font-weight:bold">{{filter_overall[0].TotalFats}}g</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <canvas id="Chart"></canvas>
+                    </div>
+                    <div class="col-lg-6">
+                        <table class="table table-bordered" ng-show="SumaryByDate">
+                            <thead>
+                                <tr class="table-success">
+                                    <th>Date</th>
+                                    <th>Calories</th>
+                                    <th>Proteins</th>
+                                    <th>Carbs</th>
+                                    <th>Fats</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="m in SumaryByDate">
+                                    <td>{{m.Date}}</td>
+                                    <td>{{m.TotalCalories.toFixed(1)}}</td>
+                                    <td>{{m.TotalProteins.toFixed(1)}}</td>
+                                    <td>{{m.TotalCarbs.toFixed(1)}}</td>
+                                    <td>{{m.TotalFats.toFixed(1)}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

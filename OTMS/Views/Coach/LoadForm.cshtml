@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Coach.js"></script>
+<div class="mt-3" ng-init="PageLoad('CH-FormReport')" ng-controller="CoachController">
+    <h3 ng-show="FormNameCoach"><span class="text-primary">Form Name: </span>{{FormNameCoach}}</h3><br />
+    <div id="form-render"></div>
+    <hr />
+    <button class="btn btn-danger" ng-show="FormNameCoach.length>0" ng-click="UploadData()">Submit</button>
+</div>
+

@@ -1,0 +1,192 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/printout.js"></script>
+<link href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/Datatable.js"></script>
+<style>
+    th[sortable-column] a {
+        color: #fff;
+    }
+
+    .center-vertical {
+        vertical-align: middle;
+    }
+</style>
+<div ng-controller="coachReportAdminController" ng-init="PageLoad()">
+    <div class="row mb-5">
+        <div class="col-lg-3 mb-3 px-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Season Filter</label>
+                <select class="form-select" ng-model="seasonSelect" ng-change="onUserChange()">
+                    <option value="{{undefined}}">All Season</option>
+                    <option ng-repeat="m in $parent.Seasons" value="{{m.Id}}">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-3 px-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">User Filter</label>
+                <select class="form-select" ng-model="fullname_assignedfixture" ng-change="onUserChange()">
+                    <option value="{{undefined}}">All Users</option>
+                    <option ng-repeat="m in fullnamedd" value="{{m.Userid}}" ng-show="{{m.Userid}}">{{m.ReportedBy}}</option>
+                </select>
+            </div>
+
+        </div>
+        <div class="col-lg-3 mb-3 px-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Camp Filter</label>
+                <select class="form-select" ng-model="matchname_assignedfixture" ng-change="onCampChange()">
+                    <option value="{{undefined}}">All Camps</option>
+                    <option ng-repeat="m in matchNamedd" value="{{m.Camp_ID}}">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mb-3 px-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Age Category Filter</label>
+                <select class="form-select" ng-model="ageCategorySelect">
+                    <option value="{{undefined}}">All Category</option>
+                    <option ng-repeat="m in $parent.ageDD" value="{{m.Name}}" ng-hide="m.Name==='Mixed'">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div ng-show="summary">
+        <div class="app-card mb-4 padding-app-card">
+            <div class="d-flex justify-content-between gap-2 align-items-center appcard-flex">
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Camps Conducted</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{summary.Camps}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Sessions Done</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{summary.Session}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Zones Covered</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{summary.Zone}}</div>
+                </div>
+                <div class="">
+                    <h5 class="mb-1 text-primary fw-600">Players Participated</h5>
+                    <div class="app-text-color-100 fs-5 fw-600 text-center">{{summary.Participants}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="overflow-auto">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th sortable-column="Camp_Name">
+                        Camp Name
+                    </th>
+                    <th>
+                        Camp Duration
+                    </th>
+                    <th sortable-column="ZoneName">
+                        Zone
+                    </th>
+                    <th sortable-column="AgeCategory">
+                        Age Category
+                    </th>
+                    <th></th>
+                    <th>
+
+                    </th>
+                </tr>
+            </thead>
+            <tbody ng-repeat="m in campData|orderBy:sortBy:reverse|filter:(!!matchNamedd || undefined) && ({CampId:matchname_assignedfixture})| filter: ageCategoryFilter">
+                <tr class="table-primary" id="#CampToggle-{{m.CampId}}">
+                    <td>{{m.Camp_Name}}</td>
+                    <td>{{m.dateStart}} - {{m.dateEnd}} @*({{m.NumberOfDays}} Days)*@</td>
+                    <td>{{m.ZoneName}}</td>
+                    <td>{{m.AgeCategory}}</td>
+                    <td data-bs-toggle="modal" data-bs-target="#campReport" ng-click="getAttendatnceReport(m.CampId)" title="View Attendance Report"><i class="fa-sharp fa-solid fa-eye"></i></td>
+                    <td title="Click to Toggle Expand" ng-click="onTableToggle(m.CampId)" data-bs-toggle="collapse" data-bs-target="#Camp-{{m.CampId}}"><i class="fa-solid fa-chevron-down fa-lg"></i></td>
+                </tr>
+                <tr class="collapse transition" id="Camp-{{m.CampId}}">
+                    <td colspan="4">
+                        <table class="table table-bordered mt-4 mb-4" id="table-sort-{{m.CampId}}">
+                            <thead class="table-danger">
+                                <tr>
+                                    <th>Session Name</th>
+                                    <th>Session Date</th>
+                                    <th>Reported By</th>
+                                    <th>View</th>
+                                    <th>Lock/Unlock</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nested-{{m.CampId}}">
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <div class="modal fade" id="campReport" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Attendance Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="Parent">
+                        <h6 class="text-primary fw-600 mb-4 text-center text-uppercase">{{attendanceReportSummary[0].Camp_Name}} - ATTENDANCE REPORT</h6>
+                        <div>
+                            <table class="table table-bordered table-responsive" ng-show="attendanceReportSummary" id="Summary">
+                                <thead>
+                                    <tr class="table-primary">
+                                        <th>Camp Name</th>
+                                        <th>Zone</th>
+                                        <th>Sessions Conducted</th>
+                                        <th>Players Participated</th>
+                                        <th>Staffs Participated</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{attendanceReportSummary[0].Camp_Name}}</td>
+                                        <td>{{attendanceReportSummary[0].Zone}}</td>
+                                        <td>{{attendanceReportSummary[0].Session_Count}}</td>
+                                        <td>{{attendanceReportSummary[0].Participant_Count}}</td>
+                                        <td>{{attendanceReportSummary[0].Staff_Count}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <br />
+                            <div class="overflow-auto">
+                                <table class="table table-bordered table-responsive" ng-show="ReportSummary" id="Session-Breakup">
+                                    <thead>
+                                        <tr class="table-primary">
+                                            <th ng-repeat="(key,value) in ReportSummary[0]">{{key}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in ReportSummary">
+                                            <td ng-repeat="(key,value) in m">{{value}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-sm" name="ur-btn" data-bs-dismiss="modal" onclick="ExportExcel(['Summary','Session-Breakup'])" ng-show="!$parent.isMobile">Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

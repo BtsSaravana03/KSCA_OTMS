@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="PageLoadCheifSelector('CS-DashBoard')">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading">All Category</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    <li class="breadcrumb-item">All Category</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="row pt-4">
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="~/Selector/PlayerInterface">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <span class="fs-4 fw-600">P</span>
+                    </div>
+                    <div class="ur-text">Player</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <span class="fs-4 fw-600">C</span>
+                    </div>
+                    <div class="ur-text">Coach</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <span class="fs-4 fw-600">S</span>
+                    </div>
+                    <div class="ur-text">Medical Staff</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Selector/SelectorInterface">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-violet">
+                        <span class="fs-4 fw-600">S</span>
+                    </div>
+                    <div class="ur-text">Selector</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <span class="fs-4 fw-600">VA</span>
+                    </div>
+                    <div class="ur-text">Video Analyst</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <span class="fs-4 fw-600">A</span>
+                    </div>
+                    <div class="ur-text">Academy</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <span class="fs-4 fw-600">C</span>
+                    </div>
+                    <div class="ur-text">Camps</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4 d-none">
+            <a href="~/Admin/Fixtures">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-violet">
+                        <span class="fs-4 fw-600">T</span>
+                    </div>
+                    <div class="ur-text">Tournment</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

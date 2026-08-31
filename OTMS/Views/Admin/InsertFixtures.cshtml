@@ -1,0 +1,179 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<div ng-init="pageLoadInsertFixture('A-InsertFixtures')">
+    <h5 class=" text-primary">Fixtures Insert</h5>
+    <form autocomplete="off">
+        <div class="my-4 row">
+            @*<div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">MatchID</span>
+                    <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="MatchId_Admin">
+                </div>*@
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">CompetitionName</label>
+                <select class="form-select" id="inputGroupSelect01" ng-model="CompId_Admin" ng-change="onCompSelectedFixture()">
+                    <option value="{{m.CompId}}" ng-repeat="m in CompName">{{m.Name}}</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">ClubA Name</label>
+                <select class="form-select" id="ClubA_Admin01" ng-model="ClubA_Admin">
+                    <option value="{{m.ID}}" ng-repeat="m in clubNames">{{m.Name}}</option>
+
+
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">Stadium Name</label>
+                <select class="form-select" id="StadiumName_Admin02" ng-model="StadiumName_Admin">
+                    <option value="{{m.stadiumId}}" ng-repeat="m in StadiumName">{{m.StadiumName}}</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">ClubB Name</label>
+                <select class="form-select" id="ClubB_Admin01" ng-model="ClubB_Admin">
+                    <option value="{{m.ID}}" ng-repeat="m in clubNames">{{m.Name}}</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text">Date</span>
+                <input type="date" class="form-control" id="model_Date" ng-model="date_Admin">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">MatchType</label>
+                <select class="form-select" id="matchtype_Admin01" ng-model="matchtype_Admin">
+                    <option value="{{m.MatchTypeID}}" ng-repeat="m in Matchtypes">{{m.Matchtype}}</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text">Time</span>
+                <input type="time" class="form-control" id="model_Time" ng-model="time_Admin">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text">Match Status</label>
+                <select class="form-select" id="matchstatus" ng-model="MatchStatus_Admin">
+                    <option value="Post">Post</option>
+                    <option value="UpComing">UpComing</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+            <div class="col-lg-6">
+                <div class="col-lg-2">
+                    <button class="btn btn-sm" name="ur-btn" ng-click="insertFixtures()">SUBMIT</button>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-row-reverse">
+            <div class="input-group input-group-sm mb-3 w-25">
+                <span class="input-group-text" id="inputGroup-sizing-sm"><i class="fa-regular fa-magnifying-glass"></i></span>
+                <input type="search" class="form-control" id="searchInput" placeholder="Search..." ng-model="searchText">
+            </div>
+        </div>
+    </form>
+    <form autocomplete="off">
+        <div class="overflow-auto">
+            <table class="table table-bordered display nowrap datatable cell-borders" id="Table" style="width: 100%;">
+                <thead>
+                    <tr class="bg-dark text-light">
+                        <th class="text-center">Match Id</th>
+                        <th class="text-center">Date</th>
+                        <th class="text-center">Time</th>
+                        <th class="text-center">Match Name</th>
+                        @*<th class="text-center">ClubAName</th>
+                             <th class="text-center">ClubBName</th>
+                            <th class="text-center">Stadium Name</th>*@
+                        <th class="text-center">Competition Name</th>
+                        @*<th class="text-center">Matchtype</th>*@
+                        <th class="text-center">Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in showFixtues_new|filter:searchText" class="table-primary">
+                        <td class="text-center">{{m.MatchID}}</td>
+                        <td class="text-center" data-order="{{m.sortdate}}">{{m.Date_new}}</td>
+                        <td class="text-center">{{m.MatchTime}}</td>
+                        <td class="text-center">{{m.MatchName}}</td>
+                        @*<td class="text-center">{{m.ClubAName}}</td>
+                            <td class="text-center">{{m.ClubBName}}</td>
+                            <td class="text-center">{{m.StadiumName}}</td>*@
+                        <td class="text-center">{{m.CompName}}</td>
+                        @*<td class="text-center">{{m.Matchtype}}</td>*@
+                        <td class="text-center" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="editInsertFixtures(m)"><i class="fa-duotone fa-pen"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </form>
+</div>
+<div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">EDIT</h5>
+                <button type="button" class="btn-close" id="EditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group input-group-sm mb-3 col-lg-1">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">MatchID</span>
+                    <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" disabled ng-model="SelectedMatchId_Admin">
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text">Date</span>
+                    <input type="date" class="form-control" id="Date_modal" ng-model="Selecteddate_Admin">
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text">Time</span>
+                    <input type="time" class="form-control" id="Time_modal" ng-model="Selectedtime_Admin" />
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">ClubA Name</label>
+                    <select class="form-select" id="clubAid01" ng-model="SelectedClubA_Admin">
+                        <option value="{{m.ID}}" ng-repeat="m in clubnameFiltered">{{m.Name}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">ClubB Name</label>
+                    <select class="form-select" id="clubBid01" ng-model="SelectedClubB_Admin">
+                        <option value="{{m.ID}}" ng-repeat="m in clubnameFiltered">{{m.Name}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">StadiumName</label>
+                    <select class="form-select" id="stadiumid01" ng-model="SelectedStadiumName_Admin">
+                        <option value="{{m.stadiumId}}" ng-repeat="m in StadiumName">{{m.StadiumName}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">MatchType</label>
+                    <select class="form-select" id="matchtype01" ng-model="SelectedMatchtype_Admin">
+                        <option value="{{m.MatchTypeID}}" ng-repeat="m in Matchtypes">{{m.Matchtype}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">CompID</label>
+                    <select class="form-select" ng-model="SelectedCompID_Admin">
+                        <option value="{{m.CompId}}" ng-repeat="m in CompName">{{m.Name}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">MatchStatus</label>
+                    <select class="form-select" ng-model="SelectedMatchStatus_Admin">
+                        <option value="Post">Post</option>
+                        <option value="UpComing">UpComing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesInsertFixtures()">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+

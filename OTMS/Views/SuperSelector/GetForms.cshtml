@@ -1,0 +1,37 @@
+﻿
+@{
+    ViewBag.Title = "GetForms";
+    Layout = "~/Views/Shared/SuperSelectorLayout.cshtml";
+}
+
+<div ng-init="PageLoadForms()">
+    <div class="mb-4">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="~/SuperSelector/EvaluatePlayers" style="font-size:17px">Home</a></li>
+                <li class="breadcrumb-item" style="font-size:17px">{{CategoryForHeader}}</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="dropdown">
+        <button style="min-width:fit-content;max-width:300px" class="btn btn-secondary dropdown-toggle mb-4" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            {{FormNameDD}}
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li ng-repeat="m in FormsById_New" class="dropdown-item">
+                <a class="app-submenu" ng-click="RenderForm(m.NAME,m.FORMDATA,m.AUTOID)">
+                    <span class="menu-bullet">
+                        <span class="bullet-dot"></span>
+                    </span>
+                    <span>{{m.NAME}}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="form-render"></div>
+    <hr />
+    <button class="btn btn-danger" ng-show="FormNameCoach.length>0" ng-click="UploadData()">Submit</button>
+</div>
+

@@ -1,0 +1,1233 @@
+﻿
+@{
+    ViewBag.Title = "VideoAnalysis";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Videoannotate.css" rel="stylesheet" />
+<script src="~/Scripts/main/Coach.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.15/umd/ffmpeg.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<div ng-controller="VideoAnalysisController" ng-init="PageLoad('CH-VideoAnalysis')">
+
+    <div ng-show="!IsVideoScreen">
+        <div class="main-card mb-2" ng-show="paraSessionid">
+            <!-- Header -->
+            <div class="app_header_new p-4">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <div class="">
+                                <h5 class="card-title mb-2 ng-binding">{{uploadedVideos[0].GroupName}}</h5>
+                                <span class="sapn_text text-muted ng-binding">• {{uploadedVideos[0].SessionDateTime}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="headerNew mb-2 justify-content-between">
+            <div class="row w-100">
+                <div class="col-md-2 mb-2" ng-show="!paraSessionid">
+                    <label>Session</label>
+                    <select class="form-select" ng-model="groupmodel" ng-change="changeSession(groupmodel)">
+                        <option value="0">All</option>
+                        <option ng-repeat="cs in CoachSessionGroups" value="{{cs.SessionId}}">{{cs.SessionName}}</option>
+                    </select>
+                </div>
+                <!-- Bat Type -->
+                <div class="col-md-4 mb-2">
+                    <label>Batter</label>
+                    <select class="form-select" ng-model="filter.StrikerId"
+                            ng-options="p.id as p.name for p in filterOptions.Batters" ng-change="applyFilter()">
+                        <option value="">All</option>
+                    </select>
+                </div>
+                <!-- Bat Type -->
+                <div class="col-md-4 mb-2">
+                    <label>Bowler</label>
+                    <select class="form-select" ng-model="filter.BowlerId"
+                            ng-options="p.id as p.name for p in filterOptions.Bowlers" ng-change="applyFilter()">
+                        <option value="">All</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2 d-flex" style="align-items:end;">
+                    <button ng-click="OpenFilterModal()" class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('listview')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+                <span>ListView</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('pitchmap')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Pitchmap</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('beehive')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+                <span>Beehive</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('wagonwheel')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+                <span>Wagonwheel</span>
+            </button>
+        </div>
+
+        <div id="listview" class="tab-contentmain active">
+            <div class="data-loader" ng-show="!filteredVideos">
+                <div class="spinner"></div>
+                <div class="loading-text">Loading videos...</div>
+            </div>
+
+            <div class="video-list" ng-if="filteredVideos">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="tabsbelow">
+                        <button class="tab-buttonNew active" onclick="switchsmallTab('tableview')">
+                            <i class="fa-solid fa-table"></i>
+                        </button>
+                        <button class="tab-buttonNew" onclick="switchsmallTab('videoGrid')">
+                            <i class="fa-solid fa-grid"></i>
+                        </button>
+                    </div>
+                    <div>
+                        <h6> showing {{filteredVideos.length}} deliveries</h6>
+                    </div>
+                </div>
+
+                <div class="table-container tab-contentNew active" id="tableview">
+                    <div class="table-responsive-custom">
+                        <table class="table competition-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Video</th>
+                                    <th class="text-start">Details</th>
+                                    <th class="text-start">Tags</th>
+                                    <th class="text-start">Date</th>
+                                    <th class="text-start">Edit</th>
+                                    <th class="text-start">Frames</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="v in filteredVideos track by $index" style="cursor:pointer;">
+                                    <td class="text-start" ng-click="selectVideo(v,($index + 1))"><div class="video-icon"></div></td>
+                                    <td class="text-start player_Name" ng-click="selectVideo(v,($index + 1))">
+                                        <div class="video-name">Video {{$index + 1}}</div>
+                                        <div class="player-name mb-1">
+                                            <i class="fa-solid fa-cricket-bat-ball"></i>
+                                            <span>{{ v.StrikerName}}</span>
+                                        </div>
+                                        <div class="player-name">
+                                            <i class="fa-solid fa-user"></i>
+                                            <span>{{ v.BowlerName }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-start" ng-click="selectVideo(v,($index + 1))">
+                                        <div class="tags-container">
+                                            <div class="tag secondary" ng-repeat="t in TagDefinitions" ng-if="v[t.key] && v[t.key] !== '0' && v[t.key] !== '0.0'">
+                                                <div class="tag-value">{{v[t.key]}}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-start" ng-click="selectVideo(v,($index + 1))">{{v.UploadedDate}}</td>
+                                    <td class="text-start"><span class=""><i class="fa-regular fa-pen-to-square" ng-click="editvideodetails(v)"></i></span></td>
+                                    <td class="text-start">
+                                        <div ng-if="hasFrames(v.VideoId)" class="frames-btn" ng-click="openFramesModal(v,($index + 1))">
+                                            <i class="fa-regular fa-images"></i>
+                                            {{ getFrameCount(v.VideoId) }}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="videoGrid" class="tab-contentNew video-grid">
+                    <div class="video-card" ng-repeat="v in filteredVideos track by $index">
+                        <div class="video-thumbnail" ng-click="selectVideo(v, ($index + 1))">
+                            <video ng-src="{{ v.VideoURL }}" muted class="w-100" loop playsinline preload="metadata" ng-mouseenter="playThumbnail($event)" ng-mouseleave="pauseThumbnail($event)"></video>
+                            <div class="video-overlaymain">
+                                <div class="play-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="video-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
+                                </svg>
+                                Video
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="cardvideo-title">
+                                <span>{{ v.VideoName }} </span>
+                                <span class="ms-2"><i class="fa-regular fa-pen-to-square" ng-click="editvideodetails(v)"></i></span>
+                            </div>
+                            <div class="video-meta">
+                                <div class="meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                    </svg>
+                                    <span>{{ v.PlayerName}}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <span>{{ v.View }}</span>
+                                </div>
+                            </div>
+
+                            <div class="video-tags">
+                                <span class="videotag" ng-if="v.BatType">{{ v.BatType }}</span>
+                                <span class="videotag" ng-if="v.CreaseMoment">{{ v.CreaseMoment }}</span>
+                                <span class="videotag" ng-if="v.Stroke">{{ v.Stroke }}</span>
+                                <span class="videotag" ng-if="v.ShotConnection">{{ v.ShotConnection }}</span>
+                                <span class="videotag" ng-if="v.Speed">{{ v.Speed }}</span>
+                                <span class="videotag" ng-if="v.Length">{{ v.Length }}</span>
+                                <span class="videotag" ng-if="v.Line">{{ v.Line }}</span>
+                                <span class="videotag" ng-if="v.Beehive">{{ v.Beehive }}</span>
+                            </div>
+                            <div class="video-date">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
+                                    </svg>
+                                    <span>{{v.UploadedDate}}</span>
+                                </div>
+                                <div ng-if="hasFrames(v.VideoId)" class="frames-btn" ng-click="openFramesModal(v,($index + 1))">
+                                    <i class="fa-regular fa-images"></i>
+                                    Frames ({{ getFrameCount(v.VideoId) }})
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pitchmap Tab -->
+        <div id="pitchmap" class="tab-contentmain mt-5">
+            <div class="d-flex justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" id="svg_Wrap" viewBox="0 0 297 617" width="497" height="717">
+                    <g transform="translate(0, 0)">
+                        <svg id="pitchmapSVG_Container" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" width="296" height="617" viewBox="0 0 296 617">
+                            <defs>
+                                <style>
+                                    .pm-cls-1, .pm-cls-2, .pm-cls-3, .pm-cls-4 {
+                                        fill: none;
+                                        stroke-miterlimit: 10;
+                                    }
+
+                                    .pm-cls-1 {
+                                        stroke: #ed1c24;
+                                        stroke-dasharray: 4;
+                                    }
+
+                                    .pm-cls-2 {
+                                        stroke: #231f20;
+                                        stroke-width: 0.5px;
+                                    }
+
+                                    .pm-cls-3, .pm-cls-4 {
+                                        stroke: #6d6e71;
+                                    }
+
+                                    .pm-cls-4 {
+                                        stroke-dasharray: 4 4;
+                                    }
+
+                                    .pm-cls-5 {
+                                        fill: #58595b;
+                                    }
+
+                                    .pm-cls-6 {
+                                        font-size: 13px;
+                                        fill: #808285;
+                                        font-weight: 700;
+                                    }
+
+                                    .pm-label-text {
+                                        fill: var(--text-color, #000);
+                                    }
+
+                                    .pm-st13 {
+                                        fill: #231f20;
+                                        font-size: 7.6px;
+                                        isolation: isolate;
+                                    }
+
+                                    .pm-st14 {
+                                        font-size: 9.7px;
+                                    }
+
+                                    .BatIntent-cls-1 {
+                                        fill: #b7b7b7;
+                                    }
+
+                                    .BatIntent-cls-1, .BatIntent-cls-2, .BatIntent-cls-3, .BatIntent-cls-4, .BatIntent-cls-5 {
+                                        stroke: #fff;
+                                        stroke-miterlimit: 10;
+                                        stroke-width: .5px;
+                                    }
+
+                                    .BatIntent-cls-6 {
+                                        letter-spacing: .01em;
+                                    }
+
+                                    .BatIntent-cls-7 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .BatIntent-cls-8 {
+                                        letter-spacing: -.01em;
+                                    }
+
+                                    .BatIntent-cls-9 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .BatIntent-cls-2 {
+                                        fill: #e8bf09;
+                                    }
+
+                                    .BatIntent-cls-10 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .BatIntent-cls-11 {
+                                        letter-spacing: -.01em;
+                                    }
+
+                                    .BatIntent-cls-12 {
+                                        font-family: MyriadPro-Regular, 'Myriad Pro';
+                                        font-size: 10px;
+                                    }
+
+                                    .BatIntent-cls-13 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .BatIntent-cls-3 {
+                                        fill: #38c500;
+                                    }
+
+                                    .BatIntent-cls-4 {
+                                        fill: #1c8eee;
+                                    }
+
+                                    .BatIntent-cls-5 {
+                                        fill: #231f20;
+                                    }
+
+                                    .BatIntent-cls-14 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .BatIntent-cls-15 {
+                                        letter-spacing: -.01em;
+                                    }
+
+                                    .creasemvmt-cls-1 {
+                                        fill: #b7b7b7;
+                                    }
+
+                                    .creasemvmt-cls-1, .creasemvmt-cls-2, .creasemvmt-cls-3, .creasemvmt-cls-4, .creasemvmt-cls-5, .creasemvmt-cls-6 {
+                                        stroke: #fff;
+                                        stroke-miterlimit: 10;
+                                        stroke-width: .5px;
+                                    }
+
+                                    .creasemvmt-cls-7 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .creasemvmt-cls-8 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .creasemvmt-cls-2 {
+                                        fill: #231f20;
+                                    }
+
+                                    .creasemvmt-cls-9 {
+                                        letter-spacing: -.03em;
+                                    }
+
+                                    .creasemvmt-cls-10 {
+                                        font-family: MyriadPro-Regular, 'Myriad Pro';
+                                        font-size: 10px;
+                                    }
+
+                                    .creasemvmt-cls-11 {
+                                        letter-spacing: 0em;
+                                    }
+
+                                    .creasemvmt-cls-3 {
+                                        fill: #38c500;
+                                    }
+
+                                    .creasemvmt-cls-4 {
+                                        fill: #1c8eee;
+                                    }
+
+                                    .creasemvmt-cls-5 {
+                                        fill: #e8bf09;
+                                    }
+
+                                    .creasemvmt-cls-6 {
+                                        fill: #00068d;
+                                    }
+                                </style>
+                            </defs>
+                            <g id="Shade">
+                                <rect id="meter_x5F_2" y="39.8" width="296.4" height="84.2" class="pm-st11" fill="#fff"></rect>
+                                <rect id="meter_x5F_4" y="123" width="296.4" height="84.2" class="pm-st11" fill="#fff"></rect>
+                                <rect id="meter_x5F_6" y="207.2" width="296.4" height="85.2" class="pm-st11" fill="#fff"></rect>
+                                <rect id="meter_x5F_8" y="292.3" width="296.4" height="86.2" class="pm-st11" fill="#fff"></rect>
+                                <rect id="meter_x5F_10" y="377.4" width="296.4" height="84.2" class="pm-st11" fill="#fff"></rect>
+                                <rect id="meter_x5F_12" y="461.5" width="296.4" height="132.5" class="pm-st11" fill="#fff"></rect>
+                            </g>
+                            <rect x="0" y="0" stroke="#d3d3d3" fill="none" stroke-width="1" width="296" height="594"></rect>
+                            <line x1="136.53" y1="39.83" x2="136.53" y2="590.04" class="pm-cls-1"></line>
+                            <line x1="147.93" y1="39.83" x2="147.93" y2="590.04" class="pm-cls-1"></line>
+                            <line x1="159.38" y1="39.83" x2="159.38" y2="590.04" class="pm-cls-1"></line>
+                            <line x1="18.26" y1="39.49" x2="278" y2="39.49" class="pm-cls-2"></line>
+                            <line x1="277.34" y1="0" x2="277.34" class="pm-cls-2" y2="89.5546"></line>
+                            <line x1="0.08" x2="297.48" class="pm-cls-2" y1="89.5546" y2="89.5546"></line>
+                            <line x1="17.94" y1="0" x2="17.94" class="pm-cls-2" y2="89.5546"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="122.65" y2="122.65"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="207.51" y2="207.51"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="292.37" y2="292.37"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="377.23" y2="377.23"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="462.09000000000003" y2="462.09000000000003"></line>
+                            <line x1="0" x2="296.4" class="pm-cls-4" y1="589.38" y2="589.38"></line>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" id="pitchmapSVG" x="0" y="0" width="100%">
+                            </svg>
+                            <rect x="135.3" y="37.79" width="5.53" height="3.7" class="pm-cls-5"></rect>
+                            <rect x="145.6" y="37.79" width="5.53" height="3.7" class="pm-cls-5"></rect>
+                            <rect x="154.7" y="37.79" width="5.53" height="3.7" class="pm-cls-5"></rect>
+                            <text class="pm-cls-6" transform="translate(266, 117.65)">2m</text>
+                            <text class="pm-cls-6" transform="translate(266, 202.51)">4m</text>
+                            <text class="pm-cls-6" transform="translate(266, 287.37)">6m</text>
+                            <text class="pm-cls-6" transform="translate(266, 372.23)">8m</text>
+                            <text class="pm-cls-6" transform="translate(266, 457.09000000000003)">10m</text>
+                            <text class="pm-cls-6" transform="translate(266, 584.38)">13m</text>
+                            <g id="Horizontal" style="display:none;">
+                                <circle fill="#B7B7B7" cx="59.3" cy="610" r="6"></circle>
+                                <text transform="translate(68 613)" class="pm-st14"><tspan x="0" y="0">W</tspan></text>
+                                <circle fill="#000000" cx="87.2" cy="610" r="6"></circle>
+                                <text transform="translate(95.8 613)" class="pm-st14"><tspan x="0" y="0">0</tspan></text>
+                                <circle fill="#E8BF09" cx="111" cy="610" r="6"></circle>
+                                <text transform="translate(119.6 613)" class="pm-st14"><tspan x="0" y="0">1</tspan></text>
+                                <circle fill="#1C8EEE" cx="136.9" cy="610" r="6"></circle>
+                                <text transform="translate(145.5 613)" class="pm-st14"><tspan x="0" y="0">2</tspan></text>
+                                <circle fill="#38C500" cx="162.7" cy="610" r="6"></circle>
+                                <text transform="translate(171.3 613)" class="pm-st14"><tspan x="0" y="0">3</tspan></text>
+                                <circle fill="#00068D" cx="188.5" cy="610" r="6"></circle>
+                                <text transform="translate(197.1 613)" class="pm-st14"><tspan x="0" y="0">4</tspan></text>
+                                <circle fill="#DA6E00" cx="214.4" cy="610" r="6"></circle>
+                                <text transform="translate(223 613)" class="pm-st14"><tspan x="0" y="0">5</tspan></text>
+                                <circle fill="#DE1623" cx="240.2" cy="610" r="6"></circle>
+                                <text transform="translate(248.8 613)" class="pm-st14"><tspan x="0" y="0">6</tspan></text>
+                            </g>
+                        </svg>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Beehive Tab -->
+        <div id="beehive" class="tab-contentmain mt-5">
+            <div class="d-flex justify-content-center">
+                <svg id="svg_beehive" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 459.9" width="654" height="619.9">
+                    <defs>
+                        <style>
+                            .beehive-grid-line {
+                                stroke: #bcb7b7;
+                                opacity: 0.4;
+                            }
+
+                            .beehive-grid-text {
+                                font-size: 10px;
+                            }
+
+                            .beehive-st0 {
+                                stroke-dasharray: 3;
+                            }
+
+                            .beehive-st0, .beehive-st1, .beehive-st2, .beehive-st3, .beehive-st4, .beehive-st5, .beehive-st6, .beehive-st7, .beehive-st8, .beehive-st9 {
+                                stroke-miterlimit: 10;
+                            }
+
+                            .beehive-st0, .beehive-st1, .beehive-st9 {
+                                fill: none;
+                            }
+
+                            .beehive-st0, .beehive-st9 {
+                                stroke: #6d6e71;
+                            }
+
+                            .beehive-st10 {
+                                font-size: 9.1px;
+                            }
+
+                            .beehive-st1 {
+                                stroke: #3d3d3d;
+                            }
+
+                            .beehive-st2 {
+                                fill: #da6e00;
+                            }
+
+                            .beehive-st2, .beehive-st3, .beehive-st4, .beehive-st5, .beehive-st6, .beehive-st7, .beehive-st8 {
+                                stroke: #fff;
+                                stroke-width: .5px;
+                            }
+
+                            .beehive-st13 {
+                                fill: #231f20;
+                                font-size: 12px;
+                                isolation: isolate;
+                                font-weight: bold;
+                            }
+
+                            .beehive-st11 {
+                                fill: #fff;
+                            }
+
+                            .beehive-st11, .beehive-st12 {
+                                font-size: 12px;
+                            }
+
+                            .beehive-st12-sm {
+                                font-size: 10px;
+                            }
+
+                            .beehive-st12 {
+                                fill: #fff;
+                            }
+
+                            .beehive-st3 {
+                                fill: #38c500;
+                            }
+
+                            .beehive-st4 {
+                                fill: #1c8eee;
+                            }
+
+                            .beehive-st14 {
+                                fill: #58595b;
+                            }
+
+                            .beehive-st5 {
+                                fill: #de1623;
+                            }
+
+                            .beehive-st6 {
+                                fill: #e8bf09;
+                            }
+
+                            .beehive-st7 {
+                                fill: #00068d;
+                            }
+
+                            .beehive-st9 {
+                                stroke-width: 2px;
+                            }
+
+                            rect.beehive-st1 {
+                                fill: #807d7d;
+                            }
+
+                            .beehive-stW {
+                                fill: #B7B7B7
+                            }
+
+                            .bh-BatIntent-cls-1 {
+                                fill: #b7b7b7;
+                            }
+
+                            .bh-BatIntent-cls-1, .bh-BatIntent-cls-2, .bh-BatIntent-cls-3, .bh-BatIntent-cls-4, .bh-BatIntent-cls-5 {
+                                stroke: #fff;
+                                stroke-miterlimit: 10;
+                                stroke-width: .5px;
+                            }
+
+                            .bh-BatIntent-cls-6 {
+                                letter-spacing: .01em;
+                            }
+
+                            .bh-BatIntent-cls-7 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-BatIntent-cls-8 {
+                                letter-spacing: -.01em;
+                            }
+
+                            .bh-BatIntent-cls-9 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-BatIntent-cls-2 {
+                                fill: #e8bf09;
+                            }
+
+                            .bh-BatIntent-cls-10 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-BatIntent-cls-11 {
+                                letter-spacing: -.01em;
+                            }
+
+                            .bh-BatIntent-cls-12 {
+                                font-family: MyriadPro-Regular, 'Myriad Pro';
+                                font-size: 10px;
+                            }
+
+                            .bh-BatIntent-cls-13 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-BatIntent-cls-3 {
+                                fill: #38c500;
+                            }
+
+                            .bh-BatIntent-cls-4 {
+                                fill: #1c8eee;
+                            }
+
+                            .bh-BatIntent-cls-5 {
+                                fill: #231f20;
+                            }
+
+                            .bh-BatIntent-cls-14 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-BatIntent-cls-15 {
+                                letter-spacing: -.01em;
+                            }
+
+                            .bh-creasemvmt-cls-1 {
+                                fill: #b7b7b7;
+                            }
+
+                            .bh-creasemvmt-cls-1, .bh-creasemvmt-cls-2, .bh-creasemvmt-cls-3, .bh-creasemvmt-cls-4, .bh-creasemvmt-cls-5, .bh-creasemvmt-cls-6 {
+                                stroke: #fff;
+                                stroke-miterlimit: 10;
+                                stroke-width: .5px;
+                            }
+
+                            .bh-creasemvmt-cls-7 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-creasemvmt-cls-8 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-creasemvmt-cls-2 {
+                                fill: #231f20;
+                            }
+
+                            .bh-creasemvmt-cls-9 {
+                                letter-spacing: -.03em;
+                            }
+
+                            .bh-creasemvmt-cls-10 {
+                                font-family: MyriadPro-Regular, 'Myriad Pro';
+                                font-size: 10px;
+                            }
+
+                            .bh-creasemvmt-cls-11 {
+                                letter-spacing: 0em;
+                            }
+
+                            .bh-creasemvmt-cls-3 {
+                                fill: #38c500;
+                            }
+
+                            .bh-creasemvmt-cls-4 {
+                                fill: #1c8eee;
+                            }
+
+                            .bh-creasemvmt-cls-5 {
+                                fill: #e8bf09;
+                            }
+
+                            .bh-creasemvmt-cls-6 {
+                                fill: #00068d;
+                            }
+                        </style>
+                    </defs>
+                    <g>
+                        <g id="Stumps"><rect x="227.1" y="270.6" width="4.8" height="134.5" rx=".9" ry=".9" class="beehive-st14"></rect><rect x="243.8" y="270.6" width="4.8" height="134.5" rx=".9" ry=".9" class="beehive-st14"></rect><rect x="259.3" y="270.6" width="4.8" height="134.5" rx=".9" ry=".9" class="beehive-st14"></rect><rect x="231.5" y="267.4" width="12.6" height="4.9" rx=".4" ry=".4" class="beehive-st14"></rect><rect x="248.1" y="267.4" width="12.6" height="4.9" rx=".4" ry=".4" class="beehive-st14"></rect></g>
+                        <line x1="29.1" y1="9.9" x2="29.1" y2="405.8" class="beehive-st0"></line><!---->
+                        <line x1="161.4" y1="9.9" x2="161.4" y2="405.8" class="beehive-st0"></line>
+                        <line x1="227.3" y1="9.9" x2="227.3" y2="405.1" class="beehive-st0"></line>
+                        <line x1="264" y1="9.9" x2="264" y2="405.1" class="beehive-st0"></line>
+                        <line x1="330.4" y1="9.9" x2="330.4" y2="405.8" class="beehive-st0"></line>
+                        <line x1="463.7" y1="9.9" x2="463.7" y2="405.8" class="beehive-st0"></line><!----><!----><!---->
+                        <line id="BaseLine" y1="405.8" y2="405.8" class="beehive-st9" x1="0" x2="493.8"></line>
+                    </g>
+                    <g id="Horizontal" style="display:none;">
+                        <g transform="translate(130, 448)"><circle fill="#B7B7B7" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">W</text></g>
+                        <g transform="translate(165, 448)"><circle fill="#000000" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">0</text></g>
+                        <g transform="translate(200, 448)"><circle fill="#E8BF09" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">1</text></g>
+                        <g transform="translate(235, 448)"><circle fill="#1C8EEE" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">2</text></g>
+                        <g transform="translate(270, 448)"><circle fill="#38C500" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">3</text></g>
+                        <g transform="translate(305, 448)"><circle fill="#00068D" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">4</text></g>
+                        <g transform="translate(340, 448)"><circle fill="#DA6E00" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">5</text></g>
+                        <g transform="translate(375, 448)"><circle fill="#DE1623" cx="0" cy="0" r="6"></circle><text x="9" y="4" class="beehive-st16">6</text></g>
+                    </g>
+                    <svg id="beehiveContainer" xmlns="http://www.w3.org/2000/svg" viewBox="-123.5 -472.89 250 535.89" width="494" height="459.9"></svg>
+                    <g id="GridLines">
+                        <text class="beehive-grid-text" transform="translate(472.4, 400)"><tspan x="0" y="0">CM</tspan></text>
+                        @*<line class="beehive-grid-line" x1="30" y1="390" x2="462.4" y2="390"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 390)"><tspan x="0" y="0">10</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="370" x2="462.4" y2="370"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 370)"><tspan x="0" y="0">20</tspan></text>*@
+                        <line class="beehive-grid-line" x1="30" y1="337" x2="462.4" y2="337"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 340)"><tspan x="0" y="0">35</tspan></text>
+                        @*<line class="beehive-grid-line" x1="30" y1="330" x2="462.4" y2="330"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 330)"><tspan x="0" y="0">40</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="310" x2="462.4" y2="310"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 310)"><tspan x="0" y="0">50</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="290" x2="462.4" y2="290"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 290)"><tspan x="0" y="0">60</tspan></text>*@
+                        <line class="beehive-grid-line" x1="30" y1="270" x2="462.4" y2="270"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 270)"><tspan x="0" y="0">70</tspan></text>
+                        @*<line class="beehive-grid-line" x1="30" y1="250" x2="462.4" y2="250"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 250)"><tspan x="0" y="0">80</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="230" x2="462.4" y2="230"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 230)"><tspan x="0" y="0">90</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="210" x2="462.4" y2="210"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 210)"><tspan x="0" y="0">100</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="190" x2="462.4" y2="190"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 190)"><tspan x="0" y="0">110</tspan></text>*@
+                        @*<line class="beehive-grid-line" x1="30" y1="170" x2="462.4" y2="170"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 170)"><tspan x="0" y="0">120</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="150" x2="462.4" y2="150"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 150)"><tspan x="0" y="0">130</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="130" x2="462.4" y2="130"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 130)"><tspan x="0" y="0">140</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="110" x2="462.4" y2="110"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 110)"><tspan x="0" y="0">150</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="90" x2="462.4" y2="90"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 90)"><tspan x="0" y="0">160</tspan></text>*@
+                        <line class="beehive-grid-line" x1="30" y1="70" x2="462.4" y2="70"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 70)"><tspan x="0" y="0">170</tspan></text>
+                        @*<line class="beehive-grid-line" x1="30" y1="50" x2="462.4" y2="50"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 50)"><tspan x="0" y="0">180</tspan></text>*@
+                        @*<line class="beehive-grid-line" x1="30" y1="30" x2="462.4" y2="30"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 30)"><tspan x="0" y="0">190</tspan></text>
+                        <line class="beehive-grid-line" x1="30" y1="10" x2="462.4" y2="10"></line>
+                        <text class="beehive-grid-text" transform="translate(472.4, 10)"><tspan x="0" y="0">200</tspan></text>*@
+                    </g>
+                    <g>
+                        <text transform="translate(323.4 416.8)" class="beehive-grid-text" style="font-weight: bold; font-size: 12px;"><tspan x="0" y="0">34</tspan></text>
+                        <text transform="translate(154.8 416.8)" class="beehive-grid-text" style="font-weight: bold; font-size: 12px;"><tspan x="0" y="0">-34</tspan></text>
+                        <g><text transform="translate(447.2 416.8)" class="beehive-grid-text" style="font-weight: bold; font-size: 12px;"><tspan x="0" y="0">88</tspan></text></g>
+                        <text transform="translate(25.6 416.8)" class="beehive-grid-text" style="font-weight: bold; font-size: 12px;"><tspan x="0" y="0">-88</tspan></text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div id="wagonwheel" class="tab-contentmain mt-5">
+            <div class="d-flex justify-content-center">
+
+                <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 550 612" width="550">
+                    <!-- Generator: Adobe Illustrator 29.2.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 116)  -->
+                    <defs>
+                        <style>
+
+                            .st3 {
+                                font-size: 30.6px;
+                            }
+
+                            .st3, .st4 {
+                                isolation: isolate;
+                            }
+
+                            .st5 {
+                                stroke: #fff;
+                            }
+
+                            .st5, .st6, .st7 {
+                                fill: none;
+                                stroke-miterlimit: 3.6;
+                            }
+
+                            .st5, .st7 {
+                                stroke-width: .9px;
+                            }
+
+                            .st6 {
+                                stroke-dasharray: 9 9;
+                                stroke-width: 1.8px;
+                            }
+
+                            .st6, .st7 {
+                                stroke: #8c8c8c;
+                            }
+                        </style>
+                    </defs>
+                    <path id="reg3" ng-attr-fill="{{regionColors[1]}}" class="st1" d="M269.3,268.5l251.9.6c2.4,22.3,6.2,85.6-30.9,152.3-38.4,69.1-97,99.2-117.1,108.5-34.6-80.5-73.5-158.2-108.1-238.7l4.2-22.7h0Z" />
+                    <path id="reg4" ng-attr-fill="{{regionColors[3]}}" class="st2" d="M18,272l247.1-2-4.8,50.9-94.8,206.2c-22.4-9.7-52.4-26.5-79.9-55.5C13.2,394.9,16.6,294.9,18,272Z" />
+                    <circle class="st6" cx="269.6" cy="300.6" r="251.6" />
+                    <path id="reg1" ng-attr-fill="{{regionColors[0]}}" class="st2" d="M269.6,269.2V49c127.6-1,235.7,93.6,251.6,220.2h-251.6Z" />
+                    <path id="reg31" ng-attr-fill="{{regionColors[2]}}" class="st0" d="M269.6,300.6l107.8,224.7c-68.3,32.4-147.4,32.4-215.7,0l107.8-224.7h0Z" />
+                    <path id="reg5" ng-attr-fill="{{regionColors[4]}}" class="st1" d="M269.6,269.2H18c15.9-126.6,124.1-221.2,251.6-220.2v220.2Z" />
+                    <line class="st7" x1="269.6" y1="49" x2="269.6" y2="345.5" />
+                    <path class="st7" d="M19.7,270.7c165.7-.5,331.3-1,497-1.6" />
+                    <line class="st7" x1="269.6" y1="300.6" x2="161.8" y2="525.3" />
+                    <line class="st7" x1="269.6" y1="300.6" x2="377.5" y2="525.3" />
+                    <g class="st4">
+                        <text class="st3" transform="translate(364.8 210.7)"><tspan x="0" y="0">{{regionValues[0]}}%</tspan></text>
+                    </g>
+                    <g class="st4">
+                        <text class="st3" transform="translate(364.8 390.5)"><tspan x="0" y="0">{{regionValues[1]}}%</tspan></text>
+                    </g>
+                    <g class="st4">
+                        <text class="st3" transform="translate(239 480.3)"><tspan x="0" y="0">{{regionValues[2]}}%</tspan></text>
+                    </g>
+                    <g class="st4">
+                        <text class="st3" transform="translate(113.2 390.5)"><tspan x="0" y="0">{{regionValues[3]}}%</tspan></text>
+                    </g>
+                    <g class="st4">
+                        <text class="st3" transform="translate(113.2 210.7)"><tspan x="0" y="0">{{regionValues[4]}}%</tspan></text>
+                    </g>
+                    <rect class="st8" x="256.1" y="260.7" width="27" height="89.9" rx="2.7" ry="2.7" fill="green"/>
+                    <rect class="st5" x="256.1" y="262.5" width="27" height="7.2" />
+                    <rect class="st5" x="256.1" y="343.4" width="27" height="7.2" />
+                    <line class="st5" x1="265.1" y1="262.5" x2="265.1" y2="269.7" />
+                    <line class="st5" x1="274.1" y1="262.5" x2="274.1" y2="269.7" />
+                    <line class="st5" x1="265.1" y1="350.5" x2="265.1" y2="343.4" />
+                    <line class="st5" x1="274.1" y1="350.5" x2="274.1" y2="343.4" />
+                </svg>
+            </div></div>
+                <!-- Wagonwheel Tab -->
+                <!--<div id="wagonwheel" class="tab-contentmain mt-5">
+            <div class="d-flex justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 612" width="550">-->
+                <!-- Outer dashed circle -->
+                <!--<circle cx="300" cy="300" r="280" fill="#" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="10 10"></circle>-->
+                <!-- REGION 1 (Top-Right) -->
+                <!--<path id="reg1"
+              ng-attr-fill="{{regionColors[0]}}"
+              d="M300,300 L300,20 A280,280 0 0,1 580,300 Z">
+        </path>-->
+                <!-- REGION 2 (Bottom-Right) -->
+                <!--<path id="reg2"
+              ng-attr-fill="{{regionColors[1]}}"
+              d="M300,300 L580,300 A280,280 0 0,1 420,550 Z">
+        </path>-->
+                <!-- REGION 3 (Bottom-Center) -->
+                <!--<path id="reg3"
+              ng-attr-fill="{{regionColors[2]}}"
+              d="M300,300 L420,550 A280,280 0 0,1 180,550 Z">
+        </path>-->
+                <!-- REGION 4 (Bottom-Left) -->
+                <!--<path id="reg4"
+              ng-attr-fill="{{regionColors[3]}}"
+              d="M300,300 L180,550 A280,280 0 0,1 20,300 Z">
+        </path>-->
+                <!-- REGION 5 (Top-Left) -->
+                <!--<path id="reg5"
+              ng-attr-fill="{{regionColors[4]}}"
+              d="M300,300 L20,300 A280,280 0 0,1 300,20 Z">
+        </path>-->
+                <!-- --- Region Lines --- -->
+                <!-- Vertical -->
+                <!--<line x1="300" y1="20" x2="300" y2="350" stroke="#8c8c8c" stroke-width="1"></line>-->
+                <!-- Horizontal -->
+                <!--<line x1="20" y1="300" x2="580" y2="300" stroke="#8c8c8c" stroke-width="1"></line>-->
+                <!-- Bottom Left diagonal -->
+                <!--<line x1="300" y1="300" x2="180" y2="550" stroke="#8c8c8c" stroke-width="1"></line>-->
+                <!-- Bottom Right diagonal -->
+                <!--<line x1="300" y1="300" x2="420" y2="550" stroke="#8c8c8c" stroke-width="1"></line>-->
+                <!-- ---- Region Labels ---- -->
+                <!--<text class="region_1" x="440" y="200" font-size="34" fill="#000" text-anchor="middle">{{regionValues[0]}}%</text>
+        <text class="region_2" x="440" y="400" font-size="34" fill="#000" text-anchor="middle">{{regionValues[1]}}%</text>
+        <text class="region_3" x="300" y="500" font-size="34" fill="#000" text-anchor="middle">{{regionValues[2]}}%</text>
+        <text class="region_4" x="160" y="400" font-size="34" fill="#000" text-anchor="middle">{{regionValues[3]}}%</text>
+        <text class="region_5" x="160" y="200" font-size="34" fill="#000" text-anchor="middle">{{regionValues[4]}}%</text>-->
+                <!-- ---- Center Pitch Rectangle ---- -->
+                <!--<rect x="285" y="250" width="30" height="100" fill="#006b3c" rx="3"></rect>-->
+                <!-- Top & bottom white lines inside pitch -->
+                <!--<rect x="285" y="252" width="30" height="8" fill="none" stroke="#fff" stroke-width="1"></rect>
+                    <rect x="285" y="342" width="30" height="8" fill="none" stroke="#fff" stroke-width="1"></rect>
+
+                    <line x1="295" y1="252" x2="295" y2="260" stroke="#fff" stroke-width="1"></line>
+                    <line x1="305" y1="252" x2="305" y2="260" stroke="#fff" stroke-width="1"></line>
+
+                    <line x1="295" y1="350" x2="295" y2="342" stroke="#fff" stroke-width="1"></line>
+                    <line x1="305" y1="350" x2="305" y2="342" stroke="#fff" stroke-width="1"></line>
+                </svg>
+            </div>
+        </div>-->
+            </div>
+
+
+            <!-- Video Player View -->
+            <div class="video-player-view" ng-class="{'active': IsVideoScreen}">
+                @Html.Partial("~/Views/Coach/Partial/_Videopage.cshtml")
+            </div>
+
+            <div class="modal fade" id="videoModal" data-bs-backdrop="static" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl" role="document">
+                    <div class="modal-content video-analysis-modal">
+                        <div class="modal-header d-flex justify-content-between align-items-center py-2 position-relative">
+                            <!-- LEFT -->
+                            <h5 class="modal-title">
+                                {{selectedVideo.VideoName}} - {{selectedVideo.View}}
+                            </h5>
+
+                            <!-- CENTER (ABSOLUTE TABS) -->
+                            <div class="video-tabs-wrapper d-none">
+                                <button class="nav-btn left" ng-click="sideScroll('videoTabs','left',25,100,368)" id="lefttarrow"> &#10094;</button>
+
+                                <div class="tabs-container" id="videoTabs">
+                                    <div class="video-tab" ng-repeat="(i,v) in filteredVideos" ng-init="$last && checkTabsOverflow()" ng-click="selectVideo(v,(i+1))" ng-class="{'active': selectedVideo === v}">
+                                        {{ 'V ' + (i+1) }}
+                                    </div>
+                                </div>
+
+                                <button class="nav-btn right" ng-click="sideScroll('videoTabs','right',25,100,368)" id="rightarrow">
+                                    &#10095;
+                                </button>
+                            </div>
+
+                            <!-- RIGHT -->
+                            <span class="close-btn" data-bs-dismiss="modal" ng-click="closevideomodal()">&times;</span>
+                        </div>
+
+                        <div class="modal-body pt-2">
+                            <!-- Main video area -->
+                            <div class="video-analysis-container">
+                                <video class="videoplayer" id="videoPlayer" controls crossOrigin="anonymous" ng-if="selectedVideo" ng-src="{{ selectedVideo.VideoURL }}">
+                                </video>
+
+                                <!-- Left overlay (bowler tags) -->
+                                <div class="video-overlay left-overlay">
+                                    <div class="d-flex justify-content-end d-none">
+                                        <i class="fa fa-edit edit-icon" ng-click="openTagEditor('bowler')"></i>
+                                    </div>
+                                    <div class="overlay-item">Speed<br><span>{{ selectedVideo.Speed }}</span></div>
+                                    <div class="overlay-item">Length<br><span>{{ selectedVideo.Length }}</span></div>
+                                    <div class="overlay-item">Line<br><span>{{ selectedVideo.Line }}</span></div>
+                                    <div class="overlay-item">Beehive<br><span>{{ selectedVideo.Beehive }}</span></div>
+                                </div>
+
+                                <!-- Right overlay (batter tags) -->
+                                <div class="video-overlay right-overlay">
+                                    <div class="d-flex justify-content-start d-none">
+                                        <i class="fa fa-edit edit-icon" ng-click="openTagEditor('batter')"></i>
+                                    </div>
+                                    <div class="overlay-item">Batting Type<br><span>{{ selectedVideo.BatType }}</span></div>
+                                    <div class="overlay-item">Crease Movement<br><span>{{ selectedVideo.CreaseMoment }}</span></div>
+                                    <div class="overlay-item">Stroke<br><span>{{ selectedVideo.Stroke }}</span></div>
+                                    <div class="overlay-item">Shot Connection<br><span>{{ selectedVideo.ShotConnection }}</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔵 Filter Modal -->
+            <div class="modal fade" id="filterModal" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Filter Videos</h5>
+                            <span class="close-btn" data-bs-dismiss="modal" ng-click="closevideomodal()">&times;</span>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="row">
+                                <!-- Bat Type -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Bat Type</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="inlineCheckbox1" ng-model="filter.BatType" ng-true-value="'RHB'" ng-false-value="''">
+                                        <label class="form-check-label" for="inlineCheckbox1">RHB</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="inlineCheckbox2" ng-model="filter.BatType" ng-true-value="'LHB'" ng-false-value="''">
+                                        <label class="form-check-label" for="inlineCheckbox2">LHB</label>
+                                    </div>
+                                </div>
+
+                                <!-- Stroke -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Stroke</label>
+                                    <select class="form-select" ng-model="filter.Stroke"
+                                            ng-options="v for v in filterOptions.Stroke">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Shot Connection -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Shot Connection</label>
+                                    <select class="form-select" ng-model="filter.ShotConnection"
+                                            ng-options="v for v in filterOptions.ShotConnection">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Line -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Line</label>
+                                    <select class="form-select" ng-model="filter.Line"
+                                            ng-options="v for v in filterOptions.Line">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Line -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Line</label>
+                                    <select class="form-select" ng-model="filter.Length"
+                                            ng-options="v for v in filterOptions.Length">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Beehive -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Beehive</label>
+                                    <select class="form-select" ng-model="filter.Beehive"
+                                            ng-options="v for v in filterOptions.Beehive">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Category</label>
+                                    <select class="form-select" ng-model="filter.Category"
+                                            ng-options="v for v in filterOptions.Category">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- Crease Moment -->
+                                <div class="col-md-6 mb-2">
+                                    <label>Crease Movement</label>
+                                    <select class="form-select" ng-model="filter.CreaseMoment"
+                                            ng-options="v for v in filterOptions.CreaseMoment">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <!-- View -->
+                                <div class="col-md-6 mb-2 d-none">
+                                    <label>View</label>
+                                    <select class="form-select" ng-model="filter.View"
+                                            ng-options="v for v in filterOptions.View">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" ng-click="resetFilter()">Reset</button>
+                            <button class="btn btn-primary" ng-click="applyFilter()">Apply</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 🔹 Frames Modal -->
+            <div class="modal fade" id="framesModal" data-bs-backdrop="static" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl" role="document">
+                    <div class="modal-content video-analysis-modal">
+
+                        <!-- 🔹 Modal Header -->
+                        <div class="modal-header d-flex align-items-center justify-content-between py-2">
+                            <h5 class="modal-title" id="videoModalLabel">
+                                {{selectedVideo.VideoName}} - Frame Viewer
+                            </h5>
+
+                            <div class="header-actions d-flex align-items-center gap-2">
+                                <!-- Close button -->
+                                <span class="close-btn" data-bs-dismiss="modal" ng-click="closevideomodal()">&times;</span>
+                            </div>
+                        </div>
+
+                        <!-- 🔹 Modal Body -->
+                        <div class="modal-body pt-1">
+                            <!-- Frame Navbar List -->
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="tabs-wrapper">
+                                    <button class="nav-btn" id="btnPrev" ng-click="scrollBackward()" ng-if="showTabNav">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+
+                                    <div class="tabs-container" id="frametabsContainer">
+                                        <button class="tab" ng-repeat="fr in videoframes track by $index" data-index="{{$index}}"
+                                                ng-click="selectFrame(fr, 'existcan', ($index + 1))"
+                                                ng-class="{'active': selectedFrame.FrameId === fr.FrameId}">
+                                            {{ 'F ' + ($index + 1) }}
+                                        </button>
+                                    </div>
+
+                                    <button class="nav-btn" id="btnNext" ng-click="scrollForward()" ng-if="showTabNav">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <button class="btn btn-danger" ng-click="Swithtoframegrid()" data-tooltip-left="{{ !isFrameGrid ? 'Grid View' : 'Switch to Single Frame' }}">
+                                    <i class="fa-solid" ng-class="isFrameGrid ? 'fa-image' : 'fa-grid'"></i>
+                                </button>
+                            </div>
+
+                            <!-- Canvas -->
+                            <div id="cont-box">
+                                <div ng-show="isFrameGrid" class="framegridview">
+                                    <div ng-if="videoframes && videoframes.length >  0" class="frames-grid-container ng-scope">
+                                        <div class="frame-card" ng-repeat="(i, frame) in videoframes">
+                                            <div class="frame-thumb" ng-click="selectFrame(frame, 'existcan',($index + 1))">
+                                                <img class="frame-image" ng-src="{{frame.FrameImageUrl}}">
+                                                <div class="frame-meta-left">
+                                                    {{'Frame' + (i + 1)}}
+                                                </div>
+                                                <div class="frame-meta-right"
+                                                     ng-click="DeleteFrameFromGrid(frame, $event)">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div ng-show="!isFrameGrid">
+                                    <canvas id="existcan" crossOrigin="anonymous" class="drawing-canvasframe drawing-image"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔹 Videos Display Edit Modal -->
+            <div class="modal fade" id="editdetailModal" tabindex="-1" role="dialog">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content edit-tags-modal">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Edit DisplayName</h5>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label>Video Display Name</label>
+                                        <input type="text" ng-model="VideodetailforEdit.VideoName">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label class="fw-600">Category</label>
+                                        <select class="form-select" ng-model="VideodetailforEdit.Category">
+                                            <option value="Batting">Batting</option>
+                                            <option value="Bowling">Bowling</option>
+                                            <option value="WicketKeeper">WicketKeeper</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label class="fw-600">View</label>
+                                        <select class="form-select" ng-model="VideodetailforEdit.View">
+                                            <option value="Top">Top</option>
+                                            <option value="Front">Front</option>
+                                            <option value="Back">Back</option>
+                                            <option value="Side">Side</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success" ng-click="saveVideoediteddetails()">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+<script>
+    // Tab switching
+    function switchTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-contentmain');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.closest('.tab-button').classList.add('active');
+    }
+
+    function switchsmallTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-contentNew');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-buttonNew');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.closest('.tab-buttonNew').classList.add('active');
+    }
+</script>

@@ -1,0 +1,313 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Fixtures.css" rel="stylesheet" />
+<div ng-init="pageLoad_AdminFixtures('A-CreateTournament')">
+    <div class="kadai kadai-widget-theme kadai-blue-bg">
+        <div class="kadai-container">
+            <div class="from-col-box kadai-pb-5">
+                <div>
+                    <label>Season</label>
+                    <select class="form-select" ng-model="seasonSelect">
+                        <option value="{{undefined}}">All Season</option>
+                        <option ng-repeat="m in Seasons" value="{{m.Id}}">{{m.Name}}</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Tournament Name</label>
+                    <select class="form-select form-select-sm" id="TourneySelect_fixtures" ng-model="TourneySelect_fixtures" ng-change="TourneySelect_fixturesChange()">
+                        <option value="{{m.CompId}}" ng-repeat="m in CompetitionNames_Trdo|filter:{Season:seasonSelect}">{{m.Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <!--card-box-->
+
+            <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+                <div class="d-flex plr-tab" name="ur-btn">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">UPCOMING</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <!-- original -->
+                    <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">ONGOING</button>
+                    <!-- added for not to click on Bowling -->
+                    @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+                </li>
+                <li class="nav-item" role="presentation">
+                    <!-- original -->
+                    <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">COMPLETED</button>
+                    <!-- added for not to click on feilding -->
+                    @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button>*@
+                </li>
+            </ul>
+
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+                    <div class="kadai-card-box">
+                        <div class="match-schedule-box" ng-repeat="m in AdminFixturesdata track by $index" ng-show="m.Matchstatus=='2'">
+                            <div>
+                                <div class="list-team-box">
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div class="kadai-md-order">
+                                                    <img ng-src="{{m.HomeTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.FirstBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="vs-circle">VS</div>
+                                    </div>
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div>
+                                                    <img ng-src="{{m.AwayTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.SecondBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kadai-md-flex kadai-text-center">
+                                <div>
+                                    <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                    <div class="m-Stadium kadai-py-1">{{m.GroundName}}</div>
+                                </div>
+                                <div>
+
+                                    <button ng-show="!m.AssignTo" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">Assign User <i class="fa-solid fa-user-plus fa-sm"></i></button>
+                                    <button ng-show="m.AssignTo" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">User Assigned <i class="fa-duotone fa-check fa-sm"></i></button>
+
+                                    <button ng-show="m.CloseStatus=='True' && m.AssignTo" title="UnLock Match" class="btn btn-sm btn-danger" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'0')"><i class="fa-solid fa-lock fa-sm"></i></button>
+                                    <button ng-show="m.CloseStatus=='False' && m.AssignTo" title="Lock Match" class="btn btn-sm btn-success" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'1')"><i class="fa-solid fa-lock-open fa-sm"></i></button>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!---->
+                    </div>
+
+                </div>
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+
+                    <div class="kadai-card-box">
+                        <div class="match-schedule-box" ng-repeat="m in AdminFixturesdata track by $index" ng-show="m.Matchstatus=='1'">
+                            <div>
+                                <div class="list-team-box">
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div class="kadai-md-order">
+                                                    <img ng-src="{{m.HomeTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.FirstBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="vs-circle">VS</div>
+                                    </div>
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div>
+                                                    <img ng-src="{{m.AwayTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.SecondBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kadai-md-flex kadai-text-center">
+                                <div>
+                                    <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                    <div class="m-Stadium kadai-py-1">{{m.GroundName}}</div>
+                                </div>
+                                <div>
+
+                                    <button ng-show="!m.AssignTo" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">Assign User <i class="fa-solid fa-user-plus fa-sm"></i></button>
+                                    <button ng-show="m.AssignTo" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">User Assigned <i class="fa-duotone fa-check fa-sm"></i></button>
+                                    <button ng-show="m.CloseStatus=='True' && m.AssignTo" title="UnLock Match" class="btn btn-sm btn-danger" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'0')"><i class="fa-solid fa-lock fa-sm"></i></button>
+                                    <button ng-show="m.CloseStatus=='False' && m.AssignTo" title="Lock Match" class="btn btn-sm btn-success" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'1')"><i class="fa-solid fa-lock-open fa-sm"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!---->
+                    </div>
+
+                </div>
+                <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
+
+                    <div class="kadai-card-box">
+                        <div class="match-schedule-box" ng-repeat="m in AdminFixturesdata track by $index" ng-show="m.Matchstatus=='0'">
+                            <div>
+                                <div class="list-team-box">
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div class="kadai-md-order">
+                                                    <img ng-src="{{m.HomeTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.FirstBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="vs-circle">VS</div>
+                                    </div>
+                                    <div class="team-score-box">
+                                        <div>
+                                            <div class="team-scoreboard-box">
+
+                                                <div>
+                                                    <img ng-src="{{m.AwayTeamLogo}}" class="team-logo">
+                                                </div>
+                                            </div>
+                                            <div class="team-name kadai-text-center">{{m.SecondBattingTeamName}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kadai-md-flex kadai-text-center">
+                                <div>
+                                    <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                    <div class="m-Stadium kadai-py-1">{{m.GroundName}}</div>
+                                </div>
+                                <div>
+
+                                    <button ng-show="!m.AssignTo" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">Assign User <i class="fa-solid fa-user-plus fa-sm"></i></button>
+                                    <button ng-show="m.AssignTo" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">User Assigned <i class="fa-duotone fa-check fa-sm"></i></button>
+                                    <button ng-show="m.CloseStatus=='True' && m.AssignTo" title="UnLock Match" class="btn btn-sm btn-danger" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'0')"><i class="fa-solid fa-lock fa-sm"></i></button>
+                                    <button ng-show="m.CloseStatus=='False' && m.AssignTo" title="Lock Match" class="btn btn-sm btn-success" ng-click="SetFixturetoLock(m.CompetitionID,m.MatchID,'1')"><i class="fa-solid fa-lock-open fa-sm"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!---->
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+            <!--<div class="kadai-card-box">
+                <div class="match-schedule-box" ng-repeat="m in AdminFixturesdata track by $index">
+                    <div>
+                        <div class="list-team-box">
+                            <div class="team-score-box">
+                                <div>
+                                    <div class="team-scoreboard-box">
+
+                                        <div class="kadai-md-order">
+                                            <img ng-src="{{m.HomeTeamLogo}}" class="team-logo">
+                                        </div>
+                                    </div>
+                                    <div class="team-name kadai-text-center">{{m.FirstBattingTeamName}}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="vs-circle">VS</div>
+                            </div>
+                            <div class="team-score-box">
+                                <div>
+                                    <div class="team-scoreboard-box">
+
+                                        <div>
+                                            <img ng-src="{{m.AwayTeamLogo}}" class="team-logo">
+                                        </div>
+                                    </div>
+                                    <div class="team-name kadai-text-center">{{m.SecondBattingTeamName}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kadai-md-flex kadai-text-center">
+                        <div>
+                            <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                            <div class="m-Stadium kadai-py-1">{{m.GroundName}}</div>
+                        </div>
+                        <div>
+
+                            <button ng-show="!m.AssignTo" class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">Assign User <i class="fa-solid fa-user-plus fa-sm"></i></button>
+                            <button ng-show="m.AssignTo" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#AssignUserFixtureModal" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,m.AssignToRole,m.AssignTo)">User Assigned <i class="fa-duotone fa-check fa-sm"></i></button>
+
+                        </div>
+                    </div>
+                </div>-->
+                <!---->
+            <!--</div>-->
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="AssignUserFixtureModal" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Assign</h5>
+                <button type="button" class="btn-close" id="AssignUserFixtureModal_close" ng-click="CloseEventSelect2()" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group input-group-sm mb-3 col-lg-1">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Match Name</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" disabled aria-describedby="inputGroup-sizing-sm" ng-model="AssignedMatchName_Admin">
+                </div>
+                <div>
+                    @*<div class="input-group mb-3">
+                            <label class="input-group-text" for="AssignRoleSelect_fixtures">Role</label>
+                            <select class="form-select" id="AssignRoleSelect_fixtures" ng-model="AssignToRole">
+                                <option value="5">TRDO</option>
+                                <option value="6">Selector</option>
+                                <option value="7">Chief Selector</option>
+                            </select>
+                        </div>*@
+                    <div class="input-group mb-3">
+                        <select id="FilterMultipleSelect" name="Users[]" multiple="multiple" ng-model="AssignTo_Fixture">
+                            <option value="{{m.USERID}}" ng-repeat="m in AdminTrdoData">{{m.FULLNAME}} ({{m.RoleName}})</option>
+                        </select>
+                    </div>
+                    @*<div class="input-group mb-3">
+                            <label class="input-group-text" for="inputGroupSelect01">UserName</label>
+                            <select class="form-select" id="AssignUserSelect_fixtures" ng-model="AssignTo_Fixture">
+                                <option value="{{m.USERID}}" ng-repeat="m in AdminTrdoData">{{m.FULLNAME}}</option>
+                            </select>
+                        </div>*@
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" name="ur-btn" ng-click="userAssignFixture_Admin()">{{fixturebtn}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $('#FilterMultipleSelect').select2({
+        dropdownParent: $("#AssignUserFixtureModal"),
+        placeholder: "Select User To Assign",
+        allowClear: true,
+        width: '100%',
+
+    });
+
+</script>

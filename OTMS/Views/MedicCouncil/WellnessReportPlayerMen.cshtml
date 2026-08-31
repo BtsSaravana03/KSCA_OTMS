@@ -1,0 +1,217 @@
+﻿
+@{
+    ViewBag.Title = "Wellness Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+
+
+    .sticky-zero {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .stickty-overall {
+        position: sticky;
+        left: 0;
+        z-index: 100;
+    }
+
+    .sticky-not-zero {
+        position: sticky;
+        top: 41px;
+        z-index: 100;
+    }
+
+
+    /* Just common table stuff. Really. */
+    table {
+        width: 100%;
+        border: .5px solid black;
+        border-spacing: 0px;
+        text-wrap: nowrap;
+    }
+
+        table td, table th {
+            border: .5px solid black;
+        }
+
+    .right-scroll {
+        position: sticky;
+        background-color: #cfe2ff !important;
+        left: 0;
+    }
+    /*right-scroll-1 {
+        position: sticky;
+        background-color: #cfe2ff !important;
+        left: 106px;
+    }*/
+</style>
+
+<script src="~/Scripts/main/MedicCouncil.js?v=1.1"></script>
+<div ng-controller="WellnessMenReportController" ng-init="PageLoadPlayer()">
+
+
+    <div class="d-flex justify-content-between mb-5 mt-3">
+        <div>
+            <h5 class="fw-600 text-primary">{{player}}'S REPORT</h5>
+        </div>
+        <div>
+            <button class="btn btn-warning btn-sm" ng-show="CurrView=='GRAPH'" ng-click="CurrView='TABLE'"><i class="fa-regular fa-table fa-lg"></i></button>
+            <button class="btn btn-warning btn-sm" ng-show="CurrView=='TABLE'" ng-click="CurrView='GRAPH'"><i class="fa-solid fa-chart-pie-simple fa-lg"></i></button>
+            <button class="btn btn-danger btn-sm" ng-show="CurrView=='GRAPH' && !$parent.isMobile" title="Download Graph" ng-click="downloadGraph(player)"><i class="fas fa-arrow-alt-to-bottom"></i></button>
+            <button class="btn btn-sm btn-primary" ng-show="CurrView=='GRAPH' && !$parent.isMobile" ng-click="exportPdf()">EXPORT TO PDF</button>
+            <button class="btn btn-sm btn-primary" ng-show="isSummary && !$parent.isMobile" onclick="downloadExcel('SummaryTablePlayer','SummaryOther','Player Summary Report')">EXPORT TO EXCEL</button>
+            <button class="btn btn-sm btn-primary" ng-show="!isSummary && !$parent.isMobile" onclick="downloadExcel('SummaryTablePlayer','SummaryOther','Player Summary Report')">EXPORT TO EXCEL</button>
+            <button class="btn btn-sm btn-primary" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Select Month</label>
+                <select class="form-select form-select-sm" aria-label="Default select example" ng-model="SelectedMonth" ng-change="onMonthChange()">
+                    <option value="{{m.Month}}" ng-repeat="m in DateDropdown">{{m.MonthName}}</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div ng-show="CurrView=='TABLE'">
+
+        <ul class="nav nav-pills mb-3 mt-5 justify-content-center mb-5" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-Rpe" type="button" role="tab" aria-controls="pills-home" aria-selected="true" ng-click="isSummary=true">WORKLOAD</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-other" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ng-click="getOtherSummary()">WELLNESS</button>
+            </li>
+        </ul>
+
+        <div class="tab-content mb-4" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-Rpe" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="overflow-auto tableFixHead" ng-show="SummaryPlayerFiltered">
+                    <table class="table table-bordered text-center align-middle" id="SummaryTablePlayer">
+                        <thead class="table-primary" style="border:1px solid #3d3d3d">
+                            <tr>
+                                <th class="sticky-zero right-scroll">DATE</th>
+                                <th>DAY</th>
+                                <th>SESSION DETAILS</th>
+                                <th>TOTAL LOAD</th>
+                                <th>BALLS BOWLED</th>
+                                <th>BALLS PLAYED</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="m in SummaryPlayerFiltered" ng-show="currWeek==m.WeekNo">
+                                <td style="text-wrap:nowrap" class="right-scroll">{{m.date}}</td>
+                                <td>{{m.Day ?  m.Day : '-'}}</td>
+                                <td>{{m.SessionDetails ?  m.SessionDetails : '-'}}</td>
+                                <td>{{m.DailyLoad ?  m.DailyLoad : '-'}}</td>
+                                <td>{{m.BallsBowled ?  m.BallsBowled : '-'}}</td>
+                                <td>{{m.BallsPlayed ?  m.BallsPlayed : '-'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-other" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div class="overflow-auto" ng-show="SummaryPlayerFiltered">
+                    <table class="table table-bordered text-center align-middle" id="SummaryOther">
+                        <thead class="table-primary" style="border:1px solid #3d3d3d">
+                            <tr>
+                                <th class="sticky-zero right-scroll">DATE</th>
+                                @*<th>PLAYER NAME</th>*@
+                                <th>URINE COLOR</th>
+                                <th>RECOVERY</th>
+                                <th>INJURY/NIGGLES</th>
+                                <th>SLEEP DURATION (in hrs)</th>
+                                <th>PRE-GAME WEIGHT (in kgs)</th>
+                                <th>POST-GAME WEIGHT (in kgs)</th>
+                            </tr>
+
+
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="m in SummaryPlayerFiltered" ng-show="currWeek==m.WeekNo">
+                                <td style="text-wrap:nowrap" class="right-scroll">{{m.date}}</td>
+                                @*<td>{{player}}</td>*@
+                                <td>{{m.UrineColor ?  m.UrineColor : '-'}}</td>
+                                <td>{{m.Recovery ?  m.Recovery : '-'}}</td>
+                                <td>{{m.InjuryNiggles ?  m.InjuryNiggles : '-'}}</td>
+                                <td>{{m.SleepHours ?  m.SleepHours : '-'}}</td>
+                                <td>{{m.PregameWeight ?  m.PregameWeight : '-'}}</td>
+                                <td>{{m.PostgameWeight ?  m.PostgameWeight : '-'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div ng-show="CurrView=='GRAPH'">
+        <div class="graph-container" id="Graph-Weekly-Container">
+            <canvas id="Graph-Weekly" class="canvas-class"></canvas>
+        </div>
+    </div>
+    <div class="d-flex flex-row-reverse mt-4">
+        <button class="btn btn-sm me-2" ng-class="{'btn-outline-primary': currWeek !== $index+1,'btn-primary':currWeek === $index+1}" ng-repeat="x in getNumber(maxWeekCount) track by $index" ng-click="setCurrWeek($index)">Week {{$index+1}}</button>
+    </div>
+
+    <div id="Report" class="d-none">
+        <h5 class="fw-600 text-dark text-center">{{player}}'S REPORT</h5>
+        <table class="table table-bordered text-center align-middle table-sm mt-5" style="text-wrap:wrap">
+            <thead class="table-primary" style="border:1px solid #3d3d3d">
+                <tr>
+                    <th rowspan="2" class="sticky-zero right-scroll" style="z-index:1000!important">Date</th>
+                    <th rowspan="2" class="sticky-zero right-scroll-1">Player Name</th>
+                    <th>DAY</th>
+                    <th>SESSION DETAILS</th>
+                    <th>TOTAL LOAD</th>
+                    <th>BALLS BOWLED</th>
+                    <th>BALLS PLAYED</th>
+                    <th>URINE COLOR</th>
+                    <th>RECOVERY</th>
+                    <th>INJURY/NIGGLES</th>
+                    <th>SLEEP DURATION (in hrs)</th>
+                    <th>PRE-GAME WEIGHT (in kgs)</th>
+                    <th>POST-GAME WEIGHT (in kgs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in SummaryPlayer" ng-show="currWeek==m.WeekNo">
+                    <td class="right-scroll">{{m.date}}</td>
+                    <td class="right-scroll-1">{{m.PlayerName}}</td>
+                    <td>{{m.Day ?  m.Day : '-'}}</td>
+                    <td>{{m.SessionDetails ?  m.SessionDetails : '-'}}</td>
+                    <td>{{m.DailyLoad ?  m.DailyLoad : '-'}}</td>
+                    <td>{{m.BallsBowled ?  m.BallsBowled : '-'}}</td>
+                    <td>{{m.BallsPlayed ?  m.BallsPlayed : '-'}}</td>
+                    <td>{{m.UrineColor ?  m.UrineColor : '-'}}</td>
+                    <td>{{m.Recovery ?  m.Recovery : '-'}}</td>
+                    <td>{{m.InjuryNiggles ?  m.InjuryNiggles : '-'}}</td>
+                    <td>{{m.SleepHours ?  m.SleepHours : '-'}}</td>
+                    <td>{{m.PregameWeight ?  m.PregameWeight : '-'}}</td>
+                    <td>{{m.PostgameWeight ?  m.PostgameWeight : '-'}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="mt-4" id="ReportImgDiv">
+            <img src="" id="MyPix" alt="Alternate Text" width="100%" />
+        </div>
+    </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.0/Chart.min.js"></script>

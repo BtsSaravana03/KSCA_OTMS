@@ -1,0 +1,111 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="pageLoadCreateEvent('A-CreateEvent')">
+    <h5 class=" text-primary">Create New Event</h5>
+    <form autocomplete="off">
+        <div class="my-4 row">
+
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Event Name</span>
+                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Event_Name">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <label class="input-group-text" for="inputGroupSelect01">Event Type</label>
+                <select class="form-select" id="inputGroupSelect01" ng-model="Event_type">
+                    <option value="1">Camp</option>
+                    <option value="2">Tournament</option>
+                </select>
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text">Start Date</span>
+                <input type="date" class="form-control" id="StartDate" ng-model="Event_StartDate">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text">End Date</span>
+                <input type="date" class="form-control" id="EndDate" ng-model="Event_EndDate">
+            </div>
+
+            <div class="col-lg-6"></div>
+            <div class="col-lg-6"></div>
+
+            <div class="col-lg-2">
+                <button class="btn btn-sm" name="ur-btn" ng-click="createEventAdmin(Event_Name,Event_type)">Create Event</button>
+            </div>
+
+        </div>
+    </form>
+    <div class="overflow-auto">
+        <table class="table table-bordered">
+            <thead>
+                <tr class="bg-dark text-light">
+                    @*<th class="text-center">Auto ID</th>*@
+                    <th class="text-center">Event Name</th>
+                    <th class="text-center">Event Type</th>
+                    <th class="text-center">Start Date</th>
+                    <th class="text-center">End Date</th>
+                    @*<th class="text-center">Assigned To</th>*@
+                    <th class="text-center">Edit</th>
+                    @*<th class="text-center">Delete</th>*@
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in CreateEvents_Admin" class="table-primary">
+                    @*<td class="text-center">{{m.Auto_id}}</td>*@
+                    <td class="text-center">{{m.Event_Name}}</td>
+                    <td class="text-center">{{m.Event_Type}}</td>
+                    <td class="text-center">{{m.StartDate}}</td>
+                    <td class="text-center">{{m.EndDate}}</td>
+                    @*<td class="text-center">{{m.Assigned_To}}</td>*@
+                    <td class="text-center" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="editCreateEventAdmin(m.Auto_id,m.Event_Name,m.Event_Type,m.StartDate,m.EndDate)"><i class="fa-duotone fa-pen"></i></td>
+                    @*<td class="text-center" ng-click="deleteCreateEventAdmin()"><i class="fa-duotone fa-trash"></i></td>*@
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">EDIT EVENT</h5>
+                <button type="button" class="btn-close" id="EventEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form autocomplete="off">
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Auto ID</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" disabled ng-model="SelectedEvent_Auto_ID">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Event Name</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedEvent_Name">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text" for="inputGroupSelect01">Event Type</label>
+                        <select class="form-select" id="SelectedBatting_Style_ID" ng-model="SelectedEvent_Type">
+                            @*<option value="0">Choose...</option>*@
+                            <option value="1">Camp</option>
+                            <option value="2">Tournament</option>
+                        </select>
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Start Date</span>
+                        <input type="date" class="form-control" id="SelectedStart_Date" ng-model="Event_SelectedStart_Date">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">End Date</span>
+                        <input type="date" class="form-control" id="SelectedEnd_Date" ng-model="Event_SelectedEnd_Date">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesCreateEventAdmin(SelectedEvent_Auto_ID, SelectedEvent_Name, SelectedEvent_Type)">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+

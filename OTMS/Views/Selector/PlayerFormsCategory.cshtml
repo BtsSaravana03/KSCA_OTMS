@@ -1,0 +1,64 @@
+﻿@using System.Data
+@model DataTable
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div>
+    @*<button class="btn btn-sm btn-primary mb-2" ng-show="RoleID=='2'"><a href="~/Admin/ViewAssignedMatches" class="text-light">Back</a></button>*@
+    @*<button class="btn btn-sm btn-primary mb-2" ng-show="RoleID=='7'"><a href="~/Selector/SelectorInterface" class="text-light">Back</a></button>*@
+    <button class="btn btn-sm btn-primary mb-2" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+    @*<h5 class="text-uppercase text-primary text-center mb-3">@ViewBag.MatchName</h5>*@
+    <div class="overflow-auto">
+        @if (Model.Rows.Count > 0)
+        {
+
+
+            <table class="table table-sm">
+                <tr class="bg-dark text-light table-striped">
+                    <th class="text-center table-style-fixture-header">Form Name</th>
+                    <th class="text-center table-style-fixture-header">Player Name</th>
+                    <th class="text-center table-style-fixture-header">KSCA ID</th>
+                    <th class="text-center table-style-fixture-header">Evaluated By</th>
+                    <th class="text-center table-style-fixture-header">View</th>
+                </tr>
+
+
+                @foreach (DataRow row in Model.Rows)
+                {
+                    <tr>
+                        <td class="text-center table-style-fixture-view">@row["FormName"]</td>
+                        <td class="text-center table-style-fixture-view">@row["PlayerName"]</td>
+                        <td class="text-center table-style-fixture-view">@row["KSCA_ID"]</td>
+                        <td class="text-center table-style-fixture-view">@row["EvaluatedBy"]</td>
+                        <td class="text-center table-style-fixture-view"><a target="_blank" href="~/Selector/ViewForms?aid=@row["AutoId"]&fid=@row["FormID"]" class="text-dark"><i class="fa-sharp fa-solid fa-eye"></i></a></td>
+                    </tr>
+                }
+            </table>
+        }
+    </div>
+
+</div>
+<script>
+    var getCellValue = function (tr, idx) { return tr.children[idx].innerText || tr.children[idx].textContent; }
+
+    var comparer = function (idx, asc) {
+        return function (a, b) {
+            return function (v1, v2) {
+                return v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v1 - v2 : v1.toString().localeCompare(v2);
+            }(getCellValue(asc ? a : b, idx), getCellValue(asc ? b : a, idx));
+        }
+    };
+
+    // do the work...
+    Array.prototype.slice.call(document.querySelectorAll('th')).forEach(function (th) {
+        th.addEventListener('click', function () {
+            var table = th.parentNode
+            while (table.tagName.toUpperCase() != 'TABLE') table = table.parentNode;
+            Array.prototype.slice.call(table.querySelectorAll('tr:nth-child(n+2)'))
+                .sort(comparer(Array.prototype.slice.call(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+                .forEach(function (tr) { table.appendChild(tr) });
+        })
+    });
+</script>
+

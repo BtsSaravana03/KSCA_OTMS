@@ -1,0 +1,69 @@
+﻿<link href="~/Content/CSS/Rehab-Timeline.css" rel="stylesheet" />
+<div>
+    <div class="modal fade custom-model" id="TimeLineModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-lora fw-600" id="exampleModalLabel">Timeline</h5>
+                </div>
+                <div class="modal-body">
+                    <ol class="timeline">
+                        <li class="timeline-item" style="position: sticky; top: 0; background: #fff;">
+                            <span class="timeline-item-icon | avatar-icon">
+                                <i class="avatar">
+                                    <img src="~/Content/images/hat-man.png" ng-show="$parent.Gender=='1'||!$parent.Gender" />
+                                    <img src="~/Content/images/winking-girl.png" ng-show="$parent.Gender=='2'" />
+                                </i>
+                            </span>
+                            <div class="new-comment">
+                                <input type="text" placeholder="Add a comment..." ng-model="RehabComments" />
+                                <button class="btn btn-sm" style="background: #688afd; color: #fff; width: 40px; border-radius: 0 6px 6px 0;" ng-click="submitComment()"><i class="fa-solid fa-paper-plane-top"></i></button>
+                            </div>
+                        </li>
+                        <li class="timeline-item | extra-space" ng-repeat="m in timelineData|limitTo:customLimit" ng-show="m.Comment || m.Files">
+                            <span class="timeline-item-icon | filled-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="none" d="M0 0h24v24H0z" />
+                                    <path fill="currentColor" d="M6.455 19L2 22.5V4a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.455zM7 10v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z" />
+                                </svg>
+                            </span>
+                            <div class="timeline-item-wrapper">
+                                <div class="timeline-item-description">
+                                    <i class="avatar | small">
+                                        <img src="~/Content/images/hat-man.png" ng-show="m.SenderGender=='1'" />
+                                        <img src="~/Content/images/winking-girl.png" ng-show="m.SenderGender=='2'" />
+                                    </i>
+                                    <span><a href="#">{{m.Sender}}</a> {{m.Source}} on <time>{{m.Date}}</time></span>
+                                </div>
+                                <div class="comment">
+                                    <p ng-show="m.Comment" class="mb-0">{{m.Comment}}</p>
+                                    <button class="button | square" title="File Download" ng-click="openfile(m.Files)" ng-show="m.Files">
+                                        <i class="fa-duotone fa-solid fa-cloud-arrow-down"></i>
+                                    </button>
+                                </div>
+                                <button class="show-replies" ng-show="timelineData.length>3 && $last && customLimit==3" ng-click="setCustomLimit()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon-rehab icon-tabler icon-tabler-arrow-forward" width="44" height="44" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                        <path d="M15 11l4 4l-4 4m4 -4h-11a4 4 0 0 1 0 -8h1" />
+                                    </svg>
+                                    Show {{timelineData.length - 3}} replies
+                                    <span class="avatar-list">
+                                        <i class="avatar | small">
+                                            <img src="~/Content/images/hat-man.png" />
+                                        </i>
+                                        <i class="avatar | small">
+                                            <img src="~/Content/images/winking-girl.png" />
+                                        </i>
+                                    </span>
+                                </button>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

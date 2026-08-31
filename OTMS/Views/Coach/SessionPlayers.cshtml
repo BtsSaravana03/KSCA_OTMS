@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewBag.Title = "SessionPlayers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/main/Coach.js"></script>
+<link href="~/Content/Videoannotate.css" rel="stylesheet" />
+
+<div ng-controller="SessionPlayersController" ng-init="PageLoad('CH-SessionPlayers')">
+
+    <div class="main-card mb-3">
+        <!-- Header -->
+        <div class="app_header_new p-4">
+            <div class="row align-items-center">
+                <div class="col" ng-if="selectedSession">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-2 ng-binding">{{selectedSession.SessionName}}</h5>
+                            <span class="sapn_text text-muted ng-binding">• {{selectedSession.SessionDateTime}}</span>
+                        </div>
+                        <div>
+                            <h5 class="mb-2 ng-binding">No of Players {{GroupSessionPlayers.length}}</h5>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="main-card-header">
+            <h6 class="card-title">Session Players</h6>
+
+            <div class="d-flex gap-2">
+                <div class="search-container">
+                    <div class="position-relative">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="search" class="search-input ng-pristine ng-untouched ng-valid ng-empty" placeholder="Player Search..." ng-model="PlayerSearch">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 🔹 Loader Spinner -->
+        <div class="data-loader" ng-show="isLoading">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading players...</div>
+        </div>
+
+        <div ng-if="CoachGroupPlayers && CoachGroupPlayers.length > 0 && !isLoading">
+
+            <div class="table-responsive-custom">
+                <table class="table competition-table">
+                    <thead>
+                        <tr>
+                            <th class="text-start ps-3">SL No.</th>
+                            <th class="text-start ps-3">Player</th>
+                            <th class="text-start ps-3">Role</th>
+                            @*<th class="text-center ps-3">No of Sessions</th>*@
+                            <th class="text-center ps-3">No of Clips</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in CoachGroupPlayers | filter: PlayerSearch track by $index" ng-click="gotoPlayers(m.UID)" style="cursor:pointer;">
+                            <td class="text-start ps-3 ">{{$index + 1}}</td>
+                            <td class="text-start ps-3 player_Name"><a href="~/Player/Info?uid={{m.UID}}"></a>{{m.PlayerName}}</td>
+                            <td class="text-start ps-3 ">{{m.Role || '-'}}</td>
+                            @*<td class="text-center ps-3">{{m.NoofSessions}}</td>*@
+                            <td class="text-center ps-3 player_Name">{{m.NoofVideos}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+

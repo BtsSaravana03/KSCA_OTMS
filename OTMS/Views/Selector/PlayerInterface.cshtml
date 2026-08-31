@@ -1,0 +1,159 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Fixtures.css" rel="stylesheet" />
+<div ng-init="PageLoadSelector('CH-Player')">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            @*<h5 class="page-heading" ng-show="RoleID == '5'">TRDO</h5>
+                <h5 class="page-heading" ng-show="RoleID == '6'">Selector</h5>
+                <h5 class="page-heading" ng-show="RoleID == '7'">Chief Selector</h5>
+                <h5 class="page-heading" ng-show="RoleID == '8'">Management</h5>
+                <h5 class="page-heading" ng-show="RoleID == '2'">Admin</h5>*@
+            <h5 class="page-heading">{{ROLENAME}}</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    @*<li class="breadcrumb-item">G Kirsten</li>*@
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="row pb-5">
+        <div class="col-lg-3 col-md-4 mb-4" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">View Players</div>
+                </div>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-hide="RoleID=='2'">
+            <a href="~/Selector/EvaluatePlayers">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#profile"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Evaluate Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Selector/ComparePlayers">
+                @*<a href="#">*@
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addnote"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Compare Players</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div ng-show="TrdoFixturesData">
+        <div ng-show="RoleID == '8'||RoleID == '7'">
+            <div class="kadai kadai-widget-theme kadai-blue-bg">
+                <div class="kadai-container">
+                    <!--card-box-->
+                    <div class="kadai-card-box">
+
+                        <div class="match-schedule-box" ng-repeat="m in TrdoFixturesData track by $index">
+
+                            @*<span class="badge bg-primary">{{m.ASSIGNEDNAME}}</span>*@
+                            <div>
+                                <a href="~/Selector/EvaluatePlayers?mid={{m.Matchid}}&cid={{m.Competitionid}}">
+                                    <div class="list-team-box">
+                                        <div class="team-score-box">
+                                            <div>
+                                                <div class="team-scoreboard-box">
+
+
+                                                </div>
+                                                <div class="team-name kadai-text-center">{{m.TeamA}}</div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="vs-circle">VS</div>
+                                        </div>
+                                        <div class="team-score-box">
+                                            <div>
+                                                <div class="team-scoreboard-box">
+
+                                                    @*<div>
+                                                            <img ng-src="{{m.AwayTeamLogo}}" class="team-logo">
+                                                        </div>*@
+                                                </div>
+                                                <div class="team-name kadai-text-center">{{m.TeamB}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="kadai-md-flex kadai-text-center">
+                                <div>
+                                    <h6 class="m-date">{{m.MatchDate}} {{m.MatchTime}} IST</h6>
+                                    <div class="m-Stadium kadai-py-1">{{m.Ground}}</div>
+                                </div>
+                                <div>
+                                    @*<select class="form-select-sm w-50 AssignUserSelect" id="AssignUserSelect_fixtures_{{$index}}" ng-model="AssignUserSelect_fixtures">
+                                            <option value="{{m.USERID}}" ng-repeat="m in AdminTrdoData">{{m.USERNAME}}</option>
+                                        </select>*@
+
+                                    @*<button class="btn btn-sm btn-dark rounded-btn" ng-click="UserAssignToFixture(m.CompetitionID,m.MatchID,m.MatchName,m.FirstBattingTeamName,m.SecondBattingTeamName,m.MatchDate,m.MatchTime,m.GroundName,$index)"><i class="fa-solid fa-user-plus"></i></button>*@
+                                </div>
+                            </div>
+
+                        </div>
+                        <!---->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row p-2">
+                        <div class="col-lg-6 mb-4">
+                            <a href="~/Selector/ViewPlayers">
+                                <div class="ur-btn" name="ur-btn">
+                                    <div class="ur-icon icon-color-green">
+                                        <i class="fa-solid fa-magnifying-glass-chart fs-2" style="color:#1c9a03"></i>
+                                    </div>
+                                    <div class="ur-text">View By Tournament</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-6  mb-4">
+                            <a href="~/Player/Profile">
+                                <div class="ur-btn" name="ur-btn">
+                                    <div class="ur-icon icon-color-violet">
+                                        <i class="fa-solid fa-cricket-bat-ball fs-2" style="color:#9d1fcf"></i>
+                                    </div>
+                                    <div class="ur-text">View By Player</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+

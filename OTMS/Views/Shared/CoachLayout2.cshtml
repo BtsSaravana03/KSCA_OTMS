@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+    <!--Alertify.js-->
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/alertify.min.js"></script>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/alertify.min.css" />
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/themes/default.min.css" />
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.11.4/build/css/themes/bootstrap.min.css" />
+    <link href="https://kit-pro.fontawesome.com/releases/v6.3.0/css/pro.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/easy-autocomplete/1.3.5/easy-autocomplete.min.css" integrity="sha512-TsNN9S3X3jnaUdLd+JpyR5yVSBvW9M6ruKKqJl5XiBpuzzyIMcBavigTAHaH50MJudhv5XIkXMOwBL7TbhXThQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/Content/evocalendar.min.css" rel="stylesheet">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-sortablejs@latest/jquery-sortable.js"></script>
+    <script src="https://formbuilder.online/assets/js/form-render.min.js"></script>
+    <script src="~/Scripts/starRating.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.2.0/jquery.rateyo.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/easy-autocomplete/1.3.5/jquery.easy-autocomplete.min.js" integrity="sha512-Z/2pIbAzFuLlc7WIt/xifag7As7GuTqoBbLsVTgut69QynAIOclmweT6o7pkxVoGGfLcmPJKn/lnxyMNKBAKgg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="~/Scripts/angular-linq.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ngStorage/0.3.11/ngStorage.min.js" integrity="sha512-/uxeq6VcJ+do+PtGgWZwRL/Z63r53cK6yek3NzvQwce6aCeheKRD59IuRsEFuNU8b0B/lZ6fUx1fncf0wMIm5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="~/Scripts/evocalendar.min.js"></script>
+    <script src="~/Scripts/main/App.js"></script>
+    <script src="~/Scripts/main/Coach.js?v=2.0"></script>
+    <script src="~/Scripts/main/Login.js"></script>
+</head>
+<body ng-app="myApp" ng-cloak ng-controller="CoachControllerNew" ng-init="loadCoach2Layout()">
+    <div class="d-flex">
+        <!--app side menu-->
+        <div class="app-side-menu offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+            <div class="px-3">
+                <div class="app-menu">
+                    <div class="accordion accordion-flush" id="appmenu">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-1">
+                                <div class="accordion-button collapsed no-drop active" type="button" data-bs-toggle="collapse" data-bs-target="#menu-1" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    <div>
+                                        <svg>
+                                            <use xlink:href="~/Content/images/icon.svg#category"></use>
+                                        </svg>
+                                    </div>
+                                    <span class="menu-name">Category</span>
+                                </div>
+                            </h2>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-2">
+                                <div class="accordion-button collapsed no-drop" type="button" data-bs-toggle="collapse" data-bs-target="#menu-2" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    <div>
+                                        <svg>
+                                            <use xlink:href="~/Content/images/icon.svg#profile"></use>
+                                        </svg>
+                                    </div>
+                                    <span class="menu-name">Player</span>
+                                </div>
+                            </h2>
+                            <!-- <div id="menu-2" class="accordion-collapse collapse" aria-labelledby="menu-heading-2" data-bs-parent="#appmenu">
+                              <div class="accordion-body">
+                                  <ul>
+                                    <li>
+                                      <a href="#" class="app-submenu">
+                                        <span class="menu-bullet">
+                                          <span class="bullet-dot"></span>
+                                        </span>
+                                        <span>sub menu 1</span>
+                                      </a>
+                                    </li>
+                                    <li>
+                                      <a href="#" class="app-submenu">
+                                        <span class="menu-bullet">
+                                          <span class="bullet-dot"></span>
+                                        </span>
+                                        <span>sub menu 2</span>
+                                      </a>
+                                    </li>
+                                  </ul>
+                              </div>
+                            </div> -->
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="menu-heading-3">
+                                <div class="accordion-button collapsed no-drop" type="button" data-bs-toggle="collapse" data-bs-target="#menu-3" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    <div>
+                                        <svg>
+                                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                                        </svg>
+                                    </div>
+                                    <span class="menu-name">Calendar</span>
+                                </div>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--app wrapper-->
+        <div class="app-wrapper">
+            <!--app header-->
+            <div class="app-header sticky-top">
+                <div class="d-flex align-items-center ">
+                    <div class="d-none d-lg-block">
+                        <button type="button" id="sliderMenu" class="menu-toggle-btn menu-slide">
+                            <svg>
+                                <use xlink:href="~/Content/images/icon.svg#toggle-arrow"></use>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="d-lg-none d-block">
+                        <button class="mob-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+                    <div class="d-lg-block d-none ms-lg-4">
+                        <input type="text" class="form-control header-search" placeholder="Search..." id="provider-remote">
+                    </div>
+                    <div class="ms-auto">
+                        <div class="dropdown">
+                            <button class="avatar-img" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="~/Content/images/vs.jpg">
+                                <span class="badge-logdot"></span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <div class="avatar-img">
+                                            <img src="~/Content/images/vs.jpg">
+                                        </div>
+                                        <div>
+                                            <p class="profile-name">{{USERNAME}}</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <hr>
+                                <li><a class="dropdown-item" href="#">My Profile</a></li>
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#ChangePasswordModal">Change Password</a></li>
+                                <li><a class="dropdown-item" href="~/Login/Index">Sign Out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--app cotent-->
+            <div class="app-cotent">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ChangePasswordModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Change Password</h5>
+                    <button type="button" class="btn-close" id="ChangePasswordModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Old Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="OldPassword">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">New Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="NewPassword">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Confirm Password</span>
+                        <input type="password" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="NewConfirmPassword">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" ng-click="ChangePassword_Layout()">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @RenderSection("scripts", required: false)
+    <script>
+        $(document).ready(function () {
+            $(".menu-slide").click(function () {
+
+                $(".app-wrapper").toggleClass("app-wrapper-padd");
+                $(".app-side-menu").toggleClass("side-w");
+                $(".menu-slide").toggleClass("menu-active").trigger('classChange');
+                //initCanvas();
+                timeFunction()
+            });
+        });
+        function timeFunction() {
+            setTimeout(function () {
+                overlay.width = document.getElementById('cont-box').clientWidth;
+                overlay.height = document.getElementById('cont-box').clientHeight - 50;
+                canvas.width = document.getElementById('cont-box').clientWidth;
+                canvas.height = document.getElementById('cont-box').clientHeight - 50;
+                var img = new Image;
+                img.src = cPushArray[cPushArray.length - 1];
+                img.onload = function () {
+                    ctxo.drawImage(img, 0, 0); // Or at whatever offset you like
+                    //cPushArray.pop();
+                };
+            }, 1000);
+        }
+        jQuery(document).ready(function ($) {
+            var alterClass = function () {
+                var ww = document.body.clientWidth;
+                if (ww < 991) {
+                    $('.app-side-menu').addClass('offcanvas');
+                } else if (ww >= 992) {
+                    $('.app-side-menu').removeClass('offcanvas');
+                };
+                overlay.width = document.getElementById('cont-box').clientWidth;
+                overlay.height = document.getElementById('cont-box').clientHeight - 50;
+                canvas.width = document.getElementById('cont-box').clientWidth;
+                canvas.height = document.getElementById('cont-box').clientHeight - 50;
+            };
+            $(window).resize(function () {
+                alterClass();
+            });
+            //Fire it when the page first loads:
+            alterClass();
+        });
+
+                //$('#form-render').formRender({
+                //    formData: `[
+                //    {
+                //        "type": "starRating",
+                //    "label": "Rating",
+                //    "name": "star-1492424082853"
+                //    }
+                //    ]`,
+                //    dataType: 'json',
+                //    render: true
+                //});
+
+    </script>
+</body>
+</html>

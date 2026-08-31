@@ -1,0 +1,489 @@
+﻿
+@{
+    ViewBag.Title = "PlayerProfile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Player.js?v=0.3"></script>
+<div ng-controller="PlayerProfileController" ng-init="PageLoadPlayerProfile()">
+    <div id="RenderMetrics">
+        <div class="app-card mb-4" ng-show="basicDetailsPlayer">
+            <div class="row align-items-center">
+                <div class="col-md-auto">
+                    <img src="~/Content/images/vs.jpg" class="prof-img">
+                </div>
+                <div class="col-md-auto">
+                    <p class="text-label mb-1">Name</p>
+                    <div class="app-text-color-100 fs-5 fw-600">{{basicDetailsPlayer.Name}}</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Category</p>
+                    <div class="app-text-color-100 fs-5 fw-600">{{basicDetailsPlayer.AgeCategory}}</div>
+                </div>
+                <div class="col-md-auto col-6 mx-md-auto">
+                    <p class="text-label mb-1">Bat Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">{{basicDetailsPlayer.BattingStyle}}</div>
+                </div>
+                <div class="col-md-auto col-12 mx-md-auto">
+                    <p class="text-label mb-1">Bowl Style</p>
+                    <div class="app-text-color-100 fs-5 fw-600">{{basicDetailsPlayer.BowlingStyle}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-end mb-5" data-html2canvas-ignore ng-show="view!='mobile'">
+            <button class="btn btn-sm" name="ur-btn" ng-click="exportPlayerReport(basicDetailsPlayer.Name)" ng-hide="$parent.MasterLayout =='Player' && $parent.isMobile">EXPORT TO PDF</button>
+            <button class="btn btn-sm " name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+
+
+        <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist" data-html2canvas-ignore>
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation" ng-show="$parent.MasterLayout !='Player'">
+                <button class="nav-link " ng-class="{'active': $parent.MasterLayout !='Player'}" id="pills-metrics-tab" data-bs-toggle="pill" data-bs-target="#pills-metrics" type="button" role="tab" aria-controls="pills-home" aria-selected="true">EVALUATION METRICS</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <!-- original -->
+                <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" ng-class="{'active': $parent.MasterLayout=='Player'}" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">PERFORMANCE STATS</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade " ng-class="{'active': $parent.MasterLayout !='Player','show':$parent.MasterLayout !='Player'}" id="pills-metrics" role="tabpanel" tabindex="0">
+                <div class="app-card mb-4" ng-show="EvaluationStats && MasterLayout!='Player'">
+                    <div class="row align-items-center">
+                        <div class="col-md-auto col-lg-3 text-center text-uppercase">
+                            <p class="text-label mb-1">Total Evaluations</p>
+                            <div class="app-text-color-100 fs-5 fw-600"><a href="~/Selector/PlayerFormsCategory?uid={{uid}}" class="text-dark hover-underline">{{EvaluationStats.Evaluated}}</a></div>
+                        </div>
+                        <div class="col-md-auto col-6 mx-md-auto col-lg-3 text-center text-uppercase">
+                            <p class="text-label mb-1">Batting Forms</p>
+                            <div class="app-text-color-100 fs-5 fw-600"><a href="~/Selector/PlayerFormsCategory?uid={{uid}}&t=Batting" class="text-dark hover-underline">{{EvaluationStats.Batting_Form_Count}}</a></div>
+                        </div>
+                        <div class="col-md-auto col-6 mx-md-auto col-lg-3 text-center text-uppercase">
+                            <p class="text-label mb-1">Bowling Forms</p>
+                            <div class="app-text-color-100 fs-5 fw-600"><a href="~/Selector/PlayerFormsCategory?uid={{uid}}&t=Batting" class="text-dark hover-underline">{{EvaluationStats.Bowling_Form_Count}}</a></div>
+                        </div>
+                        <div class="col-md-auto col-6 mx-md-auto col-lg-3 text-center text-uppercase">
+                            <p class="text-label mb-1">Wicket-Keeping Forms</p>
+                            <div class="app-text-color-100 fs-5 fw-600"><a href="~/Selector/PlayerFormsCategory?uid={{uid}}&t=Wk" class="text-dark hover-underline">{{EvaluationStats.Wk_Form_Count}}</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 mb-4 row">
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label>Format</label><br />
+                        <select id="Format_new" class="Format_new" ng-model="formatDD_profile" ng-change="changeofFormat()">
+                            <option value="TWODAY">Multiday</option>
+                            <option value="ONEDAY">1 day League</option>
+                            <option value="T20">T20</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="PlayerGrade">
+                    <div class="row margin-top-25" ng-show="EvaluationStats.Batting_Form_Count != '0'">
+                        <h5 class="text-center text-primary margin-top-25">BATTING</h5>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-overallBatting"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-Last5Batting"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-12 col-sm-12  margin-top-25 position-relative" id="Overall_Gauge">
+                            <canvas id="Gauge-overall"></canvas>
+                            <label class="gauge-rating" ng-show="gauge1value != 0">{{gauge1Rating}}<br /><span>{{gauge1value}}%</span></label>
+                        </div>
+                    </div>
+                    <div class="row margin-top-25" ng-show="EvaluationStats.Bowling_Form_Count!='0'">
+                        <h5 class="text-center text-primary margin-top-25">BOWLING</h5>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-overallBowling"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-Last5Bowling"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-12 col-sm-12 margin-top-25 position-relative" id="Bowling_Gauge">
+                            <canvas id="Gauge-last5"></canvas>
+                            <label class="gauge-rating" ng-show="gauge2value != 0">{{gauge2Rating}}<br /><span>{{gauge2value}}%</span></label>
+                        </div>
+                    </div>
+                    <div class="row margin-top-25" ng-show="EvaluationStats.Wk_Form_Count!='0'">
+                        <h5 class="text-center text-primary margin-top-25">WICKET KEEPING</h5>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-overallWk"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12  margin-top-25">
+                            <canvas id="barChart-Last5Wk"></canvas>
+                        </div>
+                        <div class="col-lg-4 col-md-12 col-sm-12 margin-top-25 position-relative">
+                            <canvas id="Gauge-last5Wk"></canvas>
+                            <label class="gauge-rating" ng-show="gauge3value != 0">{{gauge3Rating}}<br /><span>{{gauge3value}}%</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" ng-class="{'active': $parent.MasterLayout =='Player','show':$parent.MasterLayout =='Player'}" id="pills-profile" role="tabpanel" tabindex="0">
+                <div class="mt-3 mb-4 row">
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label>Format</label><br />
+                        <select id="Format" class="Format" ng-model="formatDD" ng-change="getPlayerProfileStats()">
+                            <option value="TWODAY">Multiday</option>
+                            <option value="ONEDAY">1 day League</option>
+                            <option value="T20">T20</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="PlayerStats">
+                    <div ng-show="bestBattingPerformance.length>0">
+                        <h2 class="text-center text-primary margin-top-25 fw-600">BATTING</h2>
+                        <div class="row margin-top-25">
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Matches</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BattingStats[0].Match}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Innings</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BattingStats[0].Innings}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Runs</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BattingStats[0].Runs}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Average</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BattingStats[0].Average}}</div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row margin-top-25">
+
+                            <div class="col-lg-12 col-md-12 col-sm-12 mt-4 overflow-auto">
+                                <h5 class="mt-2 mb-3 text-center text-primary">RECENT MATCH STATS</h5>
+                                <table class="table-border table table-sm" @*id="keywords"*@>
+                                    <thead>
+                                        <tr class="table-primary">
+                                            <th>MATCH</th>
+                                            <th>VENUE</th>
+                                            <th>DATE</th>
+                                            <th>RUNS</th>
+                                            <th>BALLS</th>
+                                            <th>4S</th>
+                                            <th>6S</th>
+                                            <th>SR</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in bestBattingPerformance">
+                                            <td>{{m.Match}}</td>
+                                            <td>{{m.Venue}}</td>
+                                            <td>{{m.Date}}</td>
+                                            <td>{{m.Score}}</td>
+                                            <td>{{m.Balls}}</td>
+                                            <td>{{m._4s}}</td>
+                                            <td>{{m._6s}}</td>
+                                            <td>{{m.SR}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-2 mt-4 d-none"></div>
+                            <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BatDismissal.length>0">
+                                <canvas id="pieChart-batwkt"></canvas>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BattingSuggestionPie.length>0">
+                                <canvas id="pieChart-BattingSugession"></canvas>
+                            </div>
+                            <div class="col-lg-2 mt-4 d-none"></div>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div ng-show="bestBowlingPerformance.length>0">
+                        <h2 class="text-center text-primary margin-top-25 fw-600">BOWLING</h2>
+                        <div class="row margin-top-25">
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Matches</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BowlingStats[0].Mts}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Overs</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BowlingStats[0].Overs}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Wickets</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BowlingStats[0].Wkts}}</div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4">
+                                <div class="app-card dash-widgets">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="widg-name">Economy</span>
+                                        <div class="widg-icon">
+                                            <img src="~/Content/images/graph-5.svg" class="img-fluid">
+                                        </div>
+                                    </div>
+                                    <div class="widg-value">{{BowlingStats[0].Econ}}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row margin-top-25">
+
+                            <div class="col-lg-12 col-md-12 col-sm-12 mt-4 overflow-auto">
+                                <h5 class="mt-2 mb-3 text-center text-primary">RECENT MATCH STATS</h5>
+                                <table class="table-border table table-sm" @*id="keywords"*@>
+                                    <thead>
+                                        <tr class="table-primary">
+                                            <th>MATCH</th>
+                                            <th>VENUE</th>
+                                            <th>DATE</th>
+                                            <th>OVERS</th>
+                                            <th>MAIDEN</th>
+                                            <th>WKT/RUNS</th>
+                                            <th>ECONOMY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in bestBowlingPerformance">
+                                            <td>{{m.Match}}</td>
+                                            <td>{{m.Venue}}</td>
+                                            <td>{{m.Date}}</td>
+                                            <td>{{m.Overs}}</td>
+                                            <td>{{m.Maiden}}</td>
+                                            <td>{{m.BBI}}</td>
+                                            <td>{{m.Econ}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-2 mt-4 d-none"></div>
+                            <div class="col-lg-5 col-md-8 col-sm-8 mt-4 d-none" ng-show="RhbvsLhb.length>0">
+                                <canvas id="barChart-RHBLHBBowling"></canvas>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BowlDismissal.length>0">
+                                <canvas id="pieChart-bowlDismissal"></canvas>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-4 mt-4 mx-auto" ng-show="BowlingSuggestionPie.length>0">
+                                <canvas id="pieChart-BowlingSugession"></canvas>
+                            </div>
+                            <div class="col-lg-2 mt-4 d-none"></div>
+                        </div>
+                    </div>
+                    <br /><br />
+                    <div class="mb-4 margin-top-25 d-none">
+                        <div class="" ng-show="bestBattingPerformance.length>0">
+                            <h3 class="box-heading">CAREER STATISTICS</h3>
+
+                            <div class="row">
+                                <div class="col-lg-2"></div>
+                                <div class=" col-lg-4 white-box me-2 text-center">
+                                    <h6 class="text-primary">OVERALL</h6>
+                                    <div class="d-flex box-wrap mt-3 ">
+                                        <div class="box">
+                                            <h2>{{statsOverall[0]._50s100s}}</h2>
+                                            <p>50s/100s</p>
+                                        </div>
+                                        <div class="box">
+                                            <h2>{{statsOverall[0].SR}}</h2>
+                                            <p>SR</p>
+                                        </div>
+                                        <div class="box">
+                                            <h2>{{statsOverall[0].Avg}}</h2>
+                                            <p>AVG</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class=" col-lg-4 white-box text-center">
+                                    <h6 class="text-primary">IN WINS</h6>
+                                    <div class="d-flex box-wrap mt-3">
+                                        <div class="box">
+                                            <h2>{{statsInWins[0]._50s100s}}</h2>
+                                            <p>50s/100s</p>
+                                        </div>
+                                        <div class="box">
+                                            <h2>{{statsInWins[0].SR}}</h2>
+                                            <p>SR</p>
+                                        </div>
+                                        <div class="box">
+                                            <h2>{{statsInWins[0].Avg}}</h2>
+                                            <p>AVG</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-1"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--REPORT SECTION-->
+    <div id="PlayerReport" class="d-none">
+        <div class="mb-3">
+            <h4 class="fw-600 text-dark">Format: <span class="text-primary">{{formatDD_profile=='TWODAY'?'MULTI-DAY':formatDD_profile}}</span></h4>
+        </div>
+        <section id="Report_Batting">
+
+            <h4 class="fw-600 text-primary text-center">BATTING</h4>
+            <div class="mt-4" ng-show="BattingStats.length>0">
+                <table class="table table-bordered">
+                    <tr class="table-primary">
+                        <th>MATCHES</th>
+                        <th>INNINGS</th>
+                        <th>RUNS</th>
+                        <th>AVERAGE</th>
+                    </tr>
+                    <tr>
+                        <td>{{BattingStats[0].Match}}</td>
+                        <td>{{BattingStats[0].Innings}}</td>
+                        <td>{{BattingStats[0].Runs}}</td>
+                        <td>{{BattingStats[0].Average}}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="mt-3" ng-show="bestBattingPerformance.length>0">
+                <h5 class="mb-3 text-center text-primary fw-600">RECENT MATCH STATS</h5>
+                <table class="table-border table table-sm" @*id="keywords"*@>
+                    <thead>
+                        <tr class="table-primary">
+                            <th>MATCH</th>
+                            <th>VENUE</th>
+                            <th>DATE</th>
+                            <th>RUNS</th>
+                            <th>BALLS</th>
+                            <th>4S</th>
+                            <th>6S</th>
+                            <th>SR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in bestBattingPerformance">
+                            <td>{{m.Match}}</td>
+                            <td>{{m.Venue}}</td>
+                            <td>{{m.Date}}</td>
+                            <td>{{m.Score}}</td>
+                            <td>{{m.Balls}}</td>
+                            <td>{{m._4s}}</td>
+                            <td>{{m._6s}}</td>
+                            <td>{{m.SR}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <section id="Report_Batting_img" ng-show="EvaluationStats.Batting_Form_Count != '0'" style="display:grid;grid-template-columns:auto auto;gap:10px"></section>
+        </section>
+        <section id="Report_Bowling" style="margin-top:30px" ng-show="bestBowlingPerformance.length>0">
+            <h4 class="fw-600 text-primary text-center">BOWLING</h4>
+            <div class="mt-4">
+                <table class="table table-bordered">
+                    <tr class="table-primary">
+                        <th>MATCHES</th>
+                        <th>OVERS</th>
+                        <th>WICKETS</th>
+                        <th>ECONOMY</th>
+                    </tr>
+                    <tr>
+                        <td>{{BowlingStats[0].Mts}}</td>
+                        <td>{{BowlingStats[0].Overs}}</td>
+                        <td>{{BowlingStats[0].Wkts}}</td>
+                        <td>{{BowlingStats[0].Econ}}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="mt-3">
+                <h5 class="mb-3 text-center text-primary fw-600">RECENT MATCH STATS</h5>
+                <table class="table-border table table-sm" @*id="keywords"*@>
+                    <thead>
+                        <tr class="table-primary">
+                            <th>MATCH</th>
+                            <th>VENUE</th>
+                            <th>DATE</th>
+                            <th>OVERS</th>
+                            <th>MAIDEN</th>
+                            <th>WKT/RUNS</th>
+                            <th>ECONOMY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in bestBowlingPerformance">
+                            <td>{{m.Match}}</td>
+                            <td>{{m.Venue}}</td>
+                            <td>{{m.Date}}</td>
+                            <td>{{m.Overs}}</td>
+                            <td>{{m.Maiden}}</td>
+                            <td>{{m.BBI}}</td>
+                            <td>{{m.Econ}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <section ng-show="EvaluationStats.Bowling_Form_Count!='0'" id="Report_Bowling_img" style="display:grid;grid-template-columns:auto auto;gap:10px"></section>
+        </section>
+        <section id="Report_Wk" style="margin-top:30px" ng-show="EvaluationStats.Wk_Form_Count!='0'">
+            <h4 class="fw-600 text-primary text-center">WICKET KEEPING</h4>
+            <section id="Report_Wk_img" style="display:grid;grid-template-columns:auto auto;gap:10px"></section>
+        </section>
+    </div>
+</div>
+<script>
+
+    $('.Format').select2({
+        width: '100%',
+    });
+    $('#Format_new').select2({
+        width: '100%',
+    });
+</script>
+<script src="~/Scripts/Gauge.js"></script>
+<script src="~/Scripts/chart.js"></script>
+<script src="~/Scripts/chartLabels.js"></script>

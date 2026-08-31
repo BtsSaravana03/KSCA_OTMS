@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "ViewPlayers";
+    Layout = "~/Views/Shared/SuperSelectorLayout.cshtml";
+}
+
+<div ng-init="PageLoadViewPlayer()">
+    <div class="mb-4 d-flex justify-content-between">
+        <div class="input-group mb-3" style="width:50%">
+            <label class="input-group-text" for="inputGroupSelect01">Tournament Name</label>
+            <select class="form-select" aria-label="Default select example" id="inputGroupSelect01" ng-change="changecompetition()" ng-model="compid">
+                <option value="1" selected>ListA-Recent Performance</option>
+                <option value="150">KSCA - GROUP II - I DIVISION - 2022-23</option>
+                <option value="149">KSCA MYSORE ZONE T-20 KNOCK OUT TOURNAMENT 2022-23</option>
+                <option value="148">SOUTH ZONE UNDER-23 MENS INVITIONAL TOURNAMENT 2022-23</option>
+                <option value="147">KSCA BTR SHIELD FOR UNDER 14 YEARS I DIVISION 2022 - 23 (SUPER LEAGUE)</option>
+                <option value="146">KSCA TOURNAMENT FOR GROUP I - V DIVISION -2022  FOR SRI JB MALLARADHYA TROPHY 2022-23</option>
+                <option value="145">KSCA 3RD DIVISION LEAGUE 2022-23</option>
+                <option value="144">KSCA LEAGUE CUM KNOCKOUT TOURNAMENT FOR METRO SHIELD SUPER LEAGUE - 2022-23</option>
+                <option value="142">KSCA BTR SHIELD FOR UNDER 14 YEARS - II DIVISION - 2022-23</option>
+                <option value="141">KSCA BTR SHIELD FOR UNDER 14 YEARS - I DIVISION - 2022-23</option>
+                <option value="140">SELECTION MATCHES FOR UNDER 14 SOUTH ZONE TOURNAMENT 2022 - 23</option>
+            </select>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-primary"><a class="text-light" href="~/Selector/SelectorInterface">Back</a></button>
+        </div>
+        @*<nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="~/Selector/SelectorInterface" style="font-size:17px">Dashboard</a></li>
+                <li class="breadcrumb-item" style="font-size:17px">View Players</li>
+            </ol>
+        </nav>*@
+    </div>
+    <div style="overflow:auto" ng-show="ViewPlayerStats">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Player Name">Player</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Matches">Mts</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Innings">Inn</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Runs">Runs</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Balls">Balls</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Average">Avg</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Strike Rate">SR</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Not Out">NO</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="High Score">HS</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="50s">50s</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="100s">100s</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Ducks">Ducks</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Fours">4s</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Sixes">6s</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Boundary">Bdry</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Balls Per Dismissal">BPD</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Balls Per Boundary">BPB</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Balls Per Sixes">BPS</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Boundary percentage">Bdry%</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Fours and Sixes Percentage">4&6%</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Coach Rating">Coach Rating</th>
+                    <th class="playertable" scope="col" data-toggle="tooltip" title="Add to List">Add</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in ViewPlayerStats">
+
+                    <td><a href="~/SuperSelector/PlayerDetails?pid={{m.PlayerID}}">{{m.Player}}</a></td>
+                    <td>{{m.Match}}</td>
+                    <td>{{m.Innings}}</td>
+                    <td>{{m.Runs}}</td>
+                    <td>{{m.Balls}}</td>
+                    <td>{{m.Average}}</td>
+                    <td>{{m.StrikeRate}}</td>
+                    <td>{{m.NotOut}}</td>
+                    <td>{{m.HighScore}}</td>
+                    <td>{{m._50s}}</td>
+                    <td>{{m._100s}}</td>
+                    <td>{{m.Ducks}}</td>
+                    <td>{{m._4s}}</td>
+                    <td>{{m._6s}}</td>
+                    <td>{{m.Boundaries}}</td>
+                    <td>{{m.BallsPerDismissal}}</td>
+                    <td>{{m.BallsPerBoundary}}</td>
+                    <td>{{m.BallsPerSixes}}</td>
+                    <td>{{m.BoundaryPer}}</td>
+                    <td>{{m.FourSixPer}}</td>
+                    <td><img style="width: 110px;" src="~/Content/images/star{{m.CoachRating}}.png" /></td>
+                    <td class="text-center" ng-click="AddPlayersToList(m.PlayerID,m.Player)"><i style="cursor:pointer" class="fa-regular fa-circle-plus"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+

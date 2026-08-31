@@ -1,0 +1,363 @@
+﻿@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .compare {
+        width: 30%;
+        background-color: #0948b3 !important;
+        color: white;
+    }
+
+    .select2-container {
+        width: 100% !important;
+    }
+</style>
+<div ng-init="PageLoadComparePlayers()">
+    <div class="d-flex flex-wrap gap-3">
+        <!--<div class=" mb-3 col-lg-3 col-md-12 col-sm-12">
+    <label class="" for="inputGroupSelect01">Player A</label>-->
+        @*<select class="form-select" id="PlayerA">
+            <option ng-repeat="m in ViewPlayerList" value="{{m.Playerid}}">{{m.PlayerName}}</option>
+        </select>*@
+        <div class="mb-3">
+            <label class="" for="inputGroupSelect01">Format</label>
+            <select class="form-select" id="format" ng-model="ComparePlayersFormatDD" ng-change="ComparePlayersFormatDD_change()">
+                <option value="6">T20</option>
+                <option value="3,5">1 Day League</option>
+                <option value="4,7">2 Day League</option>
+                @*<option ng-repeat="m in ViewPlayerList  | orderBy:'-Playerid'" value="{{m.Playerid}}">{{m.PlayerName}}</option>*@
+            </select>
+        </div>
+        <div class="mb-3 flex-lg-fill">
+            <label class="" for="inputGroupSelect01">Tournament</label>
+            <select class="form-select" id="CompetitionName" ng-model="ComparePlayersTournamentDD" ng-change="ComparePlayersTournamentDD_change()">
+                <option value="null"></option>
+                <option ng-repeat="m in ViewCompList" value="{{m.Id}}">{{m.Name}}</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="" for="inputGroupSelect01">Category</label>
+            <select class="form-select" id="Category">
+                <option value="Batting">Batting</option>
+                <option value="Bowling">Bowling</option>
+                <option value="Fielding">Fielding</option>
+                @*<option ng-repeat="m in ViewPlayerList  | orderBy:'-Playerid'" value="{{m.Playerid}}">{{m.PlayerName}}</option>*@
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="" for="inputGroupSelect01">From date</label><br />
+            <input type="date" name="name" value="" id="fromDate" />
+        </div>
+        <div class="mb-3 ">
+            <label class="" for="inputGroupSelect01">To date</label><br />
+            <input type="date" name="name" value="" id="toDate" />
+        </div>
+        <div style="margin-top:22px" class="">
+            <button class="btn btn-sm btn-primary" ng-click="getPlayercompare()">Compare</button>
+        </div>
+    </div>
+
+</div>
+<br>
+<br>
+<div class="col p-0 table-responsive" style=" margin: 0 auto;">
+    <table class="table table-bordered" style="border: 1px solid;">
+        <thead data-toggle="collapse" data-target="#collapseme">
+            <tr>
+                <th scope="col" class="text-center compare">KPIs</th>
+                <th scope="col" class="text-center" style="width:35%">
+                    <select class="form-select w-100" id="PlayerA" ng-model="PlayerAChange">
+                        <option ng-repeat="m in ViewPlayerList" value="{{m.Player_ID}}">{{m.PlayerName}}</option>
+                    </select>
+                </th>
+
+                <th scope="col" class="text-center" style="width:35%">
+                    <select class="form-select" id="PlayerB" ng-model="PlayerBChange">
+                        <option ng-repeat="m in ViewPlayerList  | orderBy:'-Player_ID'" value="{{m.Player_ID}}">{{m.PlayerName}}</option>
+                    </select>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody ng-show="(player1 || player2) &&Category=='Batting'">
+            <tr>
+                <td class="text-center compare">Matches</td>
+                <td class="text-center">{{player1.Mat}}</td>
+                <td class="text-center">{{player2.Mat}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Innings</td>
+                <td class="text-center">{{player1.Inns}}</td>
+                <td class="text-center">{{player2.Inns}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Runs</td>
+                <td class="text-center">{{player1.Runs}}</td>
+                <td class="text-center">{{player2.Runs}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Balls</td>
+                <td class="text-center">{{player1.Balls}}</td>
+
+                <td class="text-center">{{player2.Balls}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Average</td>
+                <td class="text-center">{{player1.Avg}}</td>
+
+                <td class="text-center">{{player2.Avg}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">StrikeRate</td>
+                <td class="text-center">{{player1.SR}}</td>
+
+                <td class="text-center">{{player2.SR}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">4s</td>
+                <td class="text-center">{{player1.Fours}}</td>
+
+                <td class="text-center">{{player2.Fours}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">6s</td>
+                <td class="text-center">{{player1.Sixes}}</td>
+
+                <td class="text-center">{{player2.Sixes}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Boundary%</td>
+                <td class="text-center">{{player1.BdryPer}}</td>
+
+                <td class="text-center">{{player2.BdryPer}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">BPD</td>
+                <td class="text-center">{{player1.BPD}}</td>
+
+                <td class="text-center">{{player2.BPD}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">50s</td>
+                <td class="text-center">{{player1.Fiftys}}</td>
+
+                <td class="text-center">{{player2.Fiftys}}</td>
+            </tr>
+
+            <tr>
+                <td class="text-center compare">100s</td>
+                <td class="text-center">{{player1.Hundreds}}</td>
+
+                <td class="text-center">{{player2.Hundreds}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">HighScore</td>
+                <td class="text-center">{{player1.HS}}</td>
+
+                <td class="text-center">{{player2.HS}}</td>
+            </tr>
+        </tbody>
+
+
+        <tbody ng-show="(player1 || player2) && Category=='Fielding'">
+            <tr>
+                <td class="text-center compare">Matches</td>
+                <td class="text-center">{{player1.Mts}}</td>
+                <td class="text-center">{{player2.Mts}}</td>
+            </tr>
+
+            <tr>
+                <td class="text-center compare">Catches</td>
+                <td class="text-center">{{player1.Catch}}</td>
+
+                <td class="text-center">{{player2.Catch}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Stumping</td>
+                <td class="text-center">{{player1.Stumping}}</td>
+
+                <td class="text-center">{{player2.Stumping}}</td>
+            </tr>
+        </tbody>
+
+        <tbody ng-show="(player1 || player2) && Category=='Bowling'">
+            <tr>
+                <td class="text-center compare">Matches</td>
+                <td class="text-center">{{player1.Mts}}</td>
+
+                <td class="text-center">{{player2.Mts}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Innings</td>
+                <td class="text-center">{{player1.Inns}}</td>
+
+                <td class="text-center">{{player2.Inns}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Overs</td>
+                <td class="text-center">{{player1.Overs}}</td>
+
+                <td class="text-center">{{player2.Overs}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Runs</td>
+                <td class="text-center">{{player1.Runs}}</td>
+
+                <td class="text-center">{{player2.Runs}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Wickets</td>
+                <td class="text-center">{{player1.Wkts}}</td>
+
+                <td class="text-center">{{player2.Wkts}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Extras</td>
+                <td class="text-center">{{player1.Extras}}</td>
+
+                <td class="text-center">{{player2.Extras}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Wides</td>
+                <td class="text-center">{{player1.Wides}}</td>
+
+                <td class="text-center">{{player2.Wides}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Maiden</td>
+                <td class="text-center">{{player1.Maiden}}</td>
+
+                <td class="text-center">{{player2.Maiden}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Economy</td>
+                <td class="text-center">{{player1.Econ}}</td>
+
+                <td class="text-center">{{player2.Econ}}</td>
+            </tr>
+            <tr>
+                <td class="text-center compare">Average</td>
+                <td class="text-center">{{player1.Avg}}</td>
+
+                <td class="text-center">{{player2.Avg}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+</div>
+
+<div class="col p-0 table-responsive" style="width: 70%; margin: 0 auto;">
+    <table class="table " style="border: 1px solid;">
+        @*<thead data-toggle="collapse" data-target="#collapseme">
+                <tr>
+                    <th scope="col" class="text-center compare">KPIs</th>
+                    <th scope="col" class="text-center">{{player1.Bowler}}</th>
+
+                    <th scope="col" class="text-center">{{player2.Bowler}}</th>
+                </tr>
+            </thead>*@
+
+        @*<tbody ng-show="Category=='Bowling'">
+                <tr>
+                    <td class="text-center compare">Matches</td>
+                    <td class="text-center">{{player1.Mts}}</td>
+
+                    <td class="text-center">{{player2.Mts}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Innings</td>
+                    <td class="text-center">{{player1.Inns}}</td>
+
+                    <td class="text-center">{{player2.Inns}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Overs</td>
+                    <td class="text-center">{{player1.Overs}}</td>
+
+                    <td class="text-center">{{player2.Overs}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Runs</td>
+                    <td class="text-center">{{player1.Runs}}</td>
+
+                    <td class="text-center">{{player2.Runs}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Wickets</td>
+                    <td class="text-center">{{player1.Wkts}}</td>
+
+                    <td class="text-center">{{player2.Wkts}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Extras</td>
+                    <td class="text-center">{{player1.Extras}}</td>
+
+                    <td class="text-center">{{player2.Extras}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Wides</td>
+                    <td class="text-center">{{player1.Wides}}</td>
+
+                    <td class="text-center">{{player2.Wides}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Maiden</td>
+                    <td class="text-center">{{player1.Maiden}}</td>
+
+                    <td class="text-center">{{player2.Maiden}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Economy</td>
+                    <td class="text-center">{{player1.Econ}}</td>
+
+                    <td class="text-center">{{player2.Econ}}</td>
+                </tr>
+                <tr>
+                    <td class="text-center compare">Average</td>
+                    <td class="text-center">{{player1.Avg}}</td>
+
+                    <td class="text-center">{{player2.Avg}}</td>
+                </tr>
+            </tbody>*@
+    </table>
+
+
+
+</div>
+
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#PlayerA').select2({
+            placeholder: "Select Player A",
+            allowClear: true,
+            width: 'resolve'
+        });
+        $('#PlayerB').select2({
+            placeholder: "Select Player B",
+            allowClear: true,
+            width: 'resolve'
+        });
+        $('#Category').select2({
+            placeholder: "Select Category",
+            allowClear: true
+        });
+        $('#format').select2({
+            placeholder: "Select Format",
+            allowClear: true
+        });
+        $('#CompetitionName').select2({
+            placeholder: "Select Tournament",
+            allowClear: true
+        });
+    });
+</script>

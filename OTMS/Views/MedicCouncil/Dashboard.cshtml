@@ -1,0 +1,361 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .ur-btn:hover, .ur-btn.active {
+        color: #0948b3 !important;
+    }
+
+    .ng-table th {
+        background-color: aquamarine;
+    }
+
+    .table-height {
+        max-height: 480px;
+        overflow-y: auto;
+    }
+</style>
+<div ng-controller="MedicalCouncellor" ng-init="PageLoadMedic('MD-Dashboard')">
+    <div class="row pb-2">
+        <div class="col-lg-3 col-md-4 mb-4" ng-hide="RoleID=='10'">
+            <a href="#">
+                <div class="ur-btn active" name="ur-btn">
+                    <!-- <div class="ur-btn active" name="ur-btn"> -->
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Dashboard</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID=='9'">
+            <a href="~/MedicCouncil/Assessment">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Assessment</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID=='11'">
+            <a href="~/MedicCouncil/PhysioEvaluate">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Assessment</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID=='10'">
+            <a href="~/MedicCouncil/FormGenerator">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-violet">
+                        <i class="fa-solid fa-file-lines fs-2" style="color: #9911d0;"></i>
+                    </div>
+                    <div class="ur-text">Assessment &amp; <br />Fitness Testing</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID=='10'">
+            <a href="~/MedicCouncil/WellnessReportMen" ng-show="Gender == '1'">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#rehab"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Wellness &amp;<br /> Workload Form</div>
+                </div>
+            </a>
+            <a href="~/MedicCouncil/WellnessReport" ng-show="Gender == '2'">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#rehab"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Wellness &amp;<br /> Workload Form</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4 mb-4" ng-show="RoleID=='11'||RoleID=='10'">
+            <a href="~/MedicCouncil/DailyOutputForm?d={{todayDate}}">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-duotone fa-indent fs-2"></i>
+                    </div>
+                    <div class="ur-text">Daily Output Form</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" ng-show="RoleID=='10'">
+            <a href="~/MedicCouncil/Report">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <i class="fa-solid fa-flag-swallowtail fs-2" style="color:#2e5dea"></i>
+                    </div>
+                    <div class="ur-text">Report</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 mb-4 d-none" ng-show="RoleID=='10'">
+            <a href="~/Coach/CoachReport">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#uploadreports"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Session Reports</div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+    @*<div ng-if="RoleID=='10'">
+            <div id="calendar"></div>
+        </div>*@
+    <div ng-show="RoleID=='9'">
+        <ul class="nav nav-pills mb-3 mt-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-2" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SAVED</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <!-- original -->
+                <button class="nav-link active" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-closed-2" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">SUBMITTED</button>
+                <!-- added for not to click on Bowling -->
+                @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+            </li>
+        </ul>
+
+
+        <div class="tab-content mb-4" id="pills-tabContent">
+            <div class="tab-pane fade " id="pills-ongoing-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+                <div class="overflow-auto mt-5">
+                    <table class="table table-sm table-bordered">
+                        <tr class="text-light table-striped table-bg-row" name="ur-btn">
+                            <th class="text-center table-style-fixture-header ">Player Name</th>
+                            <th class="text-center table-style-fixture-header">KSCA ID</th>
+                            <th class="text-center table-style-fixture-header">Form Name</th>
+                            <th class="text-center table-style-fixture-header">Submitted On</th>
+                            <th class="text-center table-style-fixture-header"></th>
+                        </tr>
+
+
+                            <tr class="table-bordered" ng-repeat="m in dashboardInjury">
+                                <td class="text-center table-style-fixture">{{m.PLAYERNAME}}</td>
+                                <td class="text-center table-style-fixture">{{m.KSCA_ID}}</td>
+                                <td class="text-center table-style-fixture">{{m.FORMNAME}}</td>
+                                <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                                <td class="text-center table-style-fixture"><a href="~/Superselector/Editform?aid={{m.AUTOID}}&fid={{m.FORMID}}" target="_blank">Edit</a></td>
+                            </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade show active" id="pills-closed-2" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+                <div class="overflow-auto mt-5">
+                    <table class="table table-sm table-bordered">
+                        <tr class="text-light table-striped table-bg-row " name="ur-btn">
+                            <th class="text-center table-style-fixture-header ">Player Name</th>
+                            <th class="text-center table-style-fixture-header">KSCA ID</th>
+                            @*<th class="text-center table-style-fixture-header">Form Name</th>*@
+                            <th class="text-center table-style-fixture-header">ABILITY TO HANDLE PRESSURE</th>
+                            <th class="text-center table-style-fixture-header">ACHIEVEMENT MOTIVATION</th>
+                            <th class="text-center table-style-fixture-header">COMMITMENT</th>
+                            <th class="text-center table-style-fixture-header">FOCUS</th>
+                            <th class="text-center table-style-fixture-header">MENTAL TOUGHNESS</th>
+                            <th class="text-center table-style-fixture-header">SELF ESTEEM</th>
+                            @*<th class="text-center table-style-fixture-header">Forms submitted</th>*@
+                            <th class="text-center table-style-fixture-header">Submitted On</th>
+                            <th class="text-center table-style-fixture-header"></th>
+                            <th class="text-center table-style-fixture-header"></th>
+                        </tr>
+
+                            <tr class="table-bordered" ng-repeat="m in dashboardMSK">
+                            <td class="text-center table-style-fixture">{{m.PLAYERNAME}}</td>
+                            <td class="text-center table-style-fixture">{{m.KSCA_ID}}</td>
+                            <td class="text-center table-style-fixture">{{m.ABILITY_TO_HANDLE_PRESSURE}}</td>
+                            <td class="text-center table-style-fixture">{{m.ACHIEVEMENT_MOTIVATION}}</td>
+                            <td class="text-center table-style-fixture">{{m.COMMITMENT}}</td>
+                            <td class="text-center table-style-fixture">{{m.FOCUS}}</td>
+                            <td class="text-center table-style-fixture">{{m.MENTAL_TOUGHNESS}}</td>
+                            <td class="text-center table-style-fixture">{{m.SELF_ESTEEM}}</td>
+                            <td class="text-center table-style-fixture">{{m.LASTSUBMITTED}}</td>
+                            <td class="text-center table-style-fixture-view"><a href="~/Selector/ViewForms?aid={{m.AutoId}}&fid={{m.FORMID}}" class="text-dark"><i class="fa-sharp fa-solid fa-eye"></i></a></td>
+                            <td class="text-center table-style-fixture-view"><a href="~/MedicCouncil/PlayerReport?aid={{m.AutoId}}&ab={{m.ABILITY_TO_HANDLE_PRESSURE}}&am={{m.ACHIEVEMENT_MOTIVATION}}&c={{m.COMMITMENT}}&f={{m.FOCUS}}&mt={{m.MENTAL_TOUGHNESS}}&se={{m.SELF_ESTEEM}}" class="text-dark">View Report</a></td>
+                            </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div ng-show="RoleID=='11'||RoleID=='10'" class="mt-4">
+        <!--FOR S&C COACH-->
+        <div class="overflow-auto">
+            <ul class="nav nav-pills mb-5 justify-content-center" id="pills-tab" role="tablist">
+                <div class="d-flex plr-tab" name="ur-btn">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-3" type="button" role="tab" ng-click="appliedFilter('INJURED')">CURRENT INJURIES</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-teamA-tab2" data-bs-toggle="pill" data-bs-target="#pills-ongoing-3" type="button" role="tab" ng-click="appliedFilter('CLOSED')">CLOSED INJURIES</button>
+                </li>
+                <li class="nav-item" role="presentation" ng-show="RoleID=='10'">
+                    <button class="nav-link " id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-1" type="button" role="tab">MSK FINDINGS</button>
+
+                </li>
+            </ul>
+            @*<div class="w-100 text-center" style="background-color: #0948b3" ng-show="RoleID=='11'">
+                    <h4 class="fw-600 text-light">INJURY STATUS</h4>
+                </div>*@
+        <div class="w-25 d-flex justify-content-end">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Season</label>
+                <select class="form-select" ng-model="currSeason" ng-change="getInjured()">
+                    <option value="{{m.Id}}" ng-repeat="m in Seasons">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-ongoing-3" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <div class="mt-3 table-height">
+                        <table class="table table-bordered text-center customTable" ng-show="filteredData.length>0">
+                            <thead>
+                                <tr>
+                                    <th sortable-column="PlayerName" class="sortable">Player</th>
+                                    <th sortable-column="KSCA_ID" class="sortable">UID</th>
+                                    <th sortable-column="Camp_Name" class="sortable">Camp</th>
+                                    <th sortable-column="InjuryDate" class="sortable">Injury</th>
+                                    <th sortable-column="USERNAME" class="sortable">Reported By</th>
+                                    <th>Next Assessment</th>
+                                    <th ng-hide="injuredFilter == 'CLOSED' || $parent.RoleID !='11'"></th>
+                                    <th>View</th>
+									@*<th ng-show="$parent.RoleID =='11'"></th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="user in filteredData| orderBy:sortBy:reverse">
+                                    <td>{{user.PlayerName}}</td>
+                                    <td>{{user.KSCA_ID}}</td>
+                                    <td class="text-uppercase">{{user.Camp_Name}}</td>
+                                    <td>{{user.InjuryDate}}</td>
+                                    <td>{{user.USERNAME}}</td>
+                                    <td>{{user.DateOfAssessment}}</td>
+                                    <td ng-hide="injuredFilter == 'CLOSED' || $parent.RoleID !='11'"><a href="~/MedicCouncil/PhysioForm?uid={{user.KSCA_ID}}&pn={{user.PlayerName}}&c=ReturnToPlay&camp={{user.CampId}}">Return To Play</a></td>
+                                    <td> <a target="_blank" href="~/Selector/ViewForms?aid={{user.AutoId}}&fid={{user.FormID}}" class="text-dark"><i class="fa-sharp fa-solid fa-eye"></i></a></td>
+									 @*<td ng-show="$parent.RoleID =='11'" ng-click="closeInjury(user.AutoId)" title="Close Injury"><i class="fa-solid fa-lock text-success"></i></td>*@
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div ng-show="filteredData.length==0" class="my-5">
+                            <h6 class="fw-600 text-center text-dark">NO ITEMS TO SHOW</h6>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="tab-pane fade show" id="pills-ongoing-1" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <!--KEY Findings-->
+                    <div class="mt-3 table-height">
+                        <table class="table table-bordered text-center customTable" ng-show="MsktableParams.length>0">
+                            <thead>
+                                <tr>
+                                    <th sortable-column="PlayerName" class="sortable">Player</th>
+                                    <th sortable-column="KSCA_ID" class="sortable">UID</th>
+                                    <th sortable-column="Camp_Name" class="sortable">Camp</th>
+                                    <th sortable-column="DATESUBMITTED" class="sortable">Submitted</th>
+                                    <th sortable-column="USERNAME" class="sortable">Reported By</th>
+                                    <th ng-hide="injuredFilter == 'CLOSED' || $parent.RoleID !='11'"></th>
+                                    <th>View</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="user in MsktableParams| orderBy:sortBy:reverse">
+                                    <td>{{user.PlayerName}}</td>
+                                    <td>{{user.KSCA_ID}}</td>
+                                    <td class="text-uppercase">{{user.Camp_Name}}</td>
+                                    <td>{{user.DATESUBMITTED}}</td>
+                                    <td>{{user.USERNAME}}</td>
+                                    <td data-title="'View'"> <a target="_blank" href="~/Selector/ViewForms?aid={{user.AutoId}}&fid={{user.FormID}}" class="text-dark"><i class="fa-sharp fa-solid fa-eye"></i></a></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                        <div ng-show="MsktableParams.length==0">
+                            <h6 class="fw-600 text-center text-dark">NO ITEMS TO SHOW</h6>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        @*<hr />*@
+        @*<div class="w-100 text-center p-0 mt-4" style="background-color: #0948b3">
+                <h4 class="fw-600 text-light">CALENDAR</h4>
+            </div>*@
+        @*<div class="mt-4">
+                <div id="calendar"></div>
+            </div>*@
+    </div>
+
+</div>
+
+
+
+
+
+@*<div ng-show="RoleID=='11'||RoleID=='10'">
+        <ul class="nav nav-pills mb-3 mt-3 justify-content-center mb-5" id="pills-tab" role="tablist" ng-show="RoleID=='11'">
+            <div class="d-flex plr-tab"name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-ongoing-3" type="button" role="tab" aria-controls="pills-home" aria-selected="true">DAILY REPORT</button>
+            </li>
+            <li class="nav-item" role="presentation" >
+                <button class="nav-link " id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-closed-3" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">SUMMARY</button>
+
+            </li>
+        </ul>
+        <div class="tab-content mb-4" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-ongoing-3" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                <div>
+                    <div id="calendar"></div>
+                </div>
+
+            </div>
+            <div class="tab-pane fade " id="pills-closed-3" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0" ng-show="RoleID=='11'">
+                <div class="overflow-auto">
+                    <table class="table table-sm table-bordered">
+                        <tr class="text-light table-striped table-bg-row" name="ur-btn">
+                            <th class="text-center table-style-fixture-header text-uppercase" ng-repeat="(key,value) in Summary[0]">{{key}}</th>
+                        </tr>
+
+                        <tr class="table-bordered" ng-repeat="day in Summary">
+                            <td ng-repeat="(key,value) in day" class="p-3 text-center text-uppercase">{{value}}</td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+        <h4 class="text-uppercase text-primary fw-600">SUMMARY</h4>
+
+    </div>*@

@@ -1,0 +1,242 @@
+﻿body.dark > #page-container > .app-wrapper > .app-cotent {
+    box-sizing: border-box;
+    min-height: 90vh;
+    background-color: #1B2531 !important;
+}
+
+    body.dark > #page-container > .app-wrapper > .app-cotent button.btn.btn-primary, body.dark > #page-container > .app-wrapper > .app-cotent a.btn.btn-light {
+        background-color: #fff !important;
+        color: #273143 !important;
+        border: none;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent button.btn.btn-primary a {
+            color: #273143 !important;
+        }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent button.btn.btn-outline-primary {
+        border: 1px solid #fff;
+        color: #fff;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent button.btn.btn-outline-primary:hover {
+            background-color: #fff;
+            color: #273143;
+        }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent table {
+        border: 1px solid #fff !important;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent table thead th, body.dark > #page-container > .app-wrapper > .app-cotent table th {
+            background-color: #6c757d !important;
+            color: #fff !important;
+            /*border: 1px solid #fff !important;*/
+        }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent table tbody tr td, body.dark > #page-container > .app-wrapper > .app-cotent table tr td {
+            background-color: #fff !important;
+            color: #273143 !important;
+            border: 1px solid #273143 !important;
+        }
+
+            body.dark > #page-container > .app-wrapper > .app-cotent table tr td a {
+                background-color: #fff !important;
+                color: #273143 !important;
+                text-decoration: underline;
+            }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent a {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .plr-tab {
+        border: 2px solid #fff !important;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent .plr-tab .nav-link.active {
+            color: #273143;
+            background-color: #fff;
+        }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent .plr-tab .nav-link {
+            color: #fff;
+        }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .breadcrumb-item > a, body.dark > #page-container > .app-wrapper > .app-cotent .breadcrumb-item.text-primary {
+        color: #fff !important;
+        text-decoration: underline
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .input-group-text {
+        background-color: #6c757d !important;
+        border: 1px solid #6c757d !important;
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent h1, body.dark > #page-container > .app-wrapper > .app-cotent h2, body.dark > #page-container > .app-wrapper > .app-cotent h3, body.dark > #page-container > .app-wrapper > .app-cotent h4, body.dark > #page-container > .app-wrapper > .app-cotent h5, body.dark > #page-container > .app-wrapper > .app-cotent h6 {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .player-info h1, body.dark > #page-container > .app-wrapper > .app-cotent .player-info h2, body.dark > #page-container > .app-wrapper > .app-cotent .player-info h3, body.dark > #page-container > .app-wrapper > .app-cotent .player-info h4, body.dark > #page-container > .app-wrapper > .app-cotent .player-info h5, body.dark > #page-container > .app-wrapper > .app-cotent .player-info h6 {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .timeline-container p, body.dark > #page-container > .app-wrapper > .app-cotent .timeline-container h2 {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .modal-content {
+        background-color: #1B2531 !important;
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .accordion-button {
+        background-color: #fff !important;
+        color: #273143 !important;
+    }
+
+
+
+    body.dark > #page-container > .app-wrapper > .app-cotent canvas {
+        background-color: #fff;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .app-text-color-100 a.text-dark {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent label {
+        color: #fff;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .app-card label {
+        color: #273143;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .dropdown-item > .app-submenu span {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .kadai.kadai-blue-bg {
+        background-color: #1B2531 !important;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent .kadai.kadai-blue-bg .kadai-card-box {
+            background-color: #1B2531 !important;
+        }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent .kadai.kadai-blue-bg h6 {
+            color: #273143 !important;
+        }
+
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .app-card {
+        background-color: #aaa !important;
+    }
+
+        body.dark > #page-container > .app-wrapper > .app-cotent .app-card .select-dd {
+            border: none;
+        }
+
+            body.dark > #page-container > .app-wrapper > .app-cotent .app-card .select-dd::after {
+                background-color: #273143 !important;
+                color: #fff !important;
+                top: -3px !important;
+            }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .timeline-container .date {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .timeline::after {
+        background: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .timeline-container .icon {
+        background: #273143;
+        color: #fff;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .timeline-container .content {
+        background: #fff;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #RenderMetrics .app-card {
+        background-color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent table tbody tr.transition.collapse td {
+        background-color: #273143 !important;
+        color: #fff !important;
+        border: 1px solid #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent table tbody tr.transition.collapse th {
+        background-color: #fff !important;
+        color: #273143 !important;
+        border: 1px solid #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent label.text-primary {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .modal .select2-selection__choice__display {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .selectdropdown span, body.dark > #page-container > .app-wrapper > .app-cotent .dropdownfilter_setup label {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #tbl_exporttable_to_xls .ignore-cell label {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .min-scroll {
+        background-color: #2986ce !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #list {
+        border-bottom: 1px solid #fff;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .frm-holder label, body.dark > #page-container > .app-wrapper > .app-cotent .field-label {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent label.text-dark {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .col-md-4.col-lg-3 > .from-group > .form-label {
+        color: #fff !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #can, body.dark > #page-container > .app-wrapper > .app-cotent #tempcan, body.dark > #page-container > .app-wrapper > .app-cotent #can_1, body.dark > #page-container > .app-wrapper > .app-cotent #tempcan_1, body.dark > #page-container > .app-wrapper > .app-cotent #can_2, body.dark > #page-container > .app-wrapper > .app-cotent #tempcan_2 {
+        background-color: transparent !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .comment-head .comment-name a {
+        color: #273143 !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent h6 {
+        color: #615656!important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent .food-header, body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .no-items, body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .custom-model .form-text {
+        color: #fff;
+    }
+    body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .food-child {
+        background: transparent;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent table tr td, body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .card {
+        border: none !important;
+    }
+
+    body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .custom-model .modal-header .modal-title, body.dark > #page-container > .app-wrapper > .app-cotent #Meal-Planner-Parent .food-name h5 {
+        color: #008080 !important;
+    }

@@ -1,0 +1,364 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-init="PageLoadPlayerDetails()" ng-show="RecentMatches.length>0">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading">{{BattingStats.Player}}</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="~/Selector/SelectorInterface">Home</a></li>
+                    <li class="breadcrumb-item">{{BattingStats.Player}}</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <!-- <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#injuryform">Injury form</button>
+              <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#conditioningform">Conditioning Form</button>
+            </div> -->
+            <button class="btn btn-sm btn-primary"><a class="text-light" href="~/Selector/ViewPlayers">Back</a></button>
+        </div>
+    </div>
+    <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+        <div class="d-flex plr-tab" name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">BATTING</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button>
+            <!-- added for not to click on feilding -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">FIELDING</button>*@
+        </li>
+    </ul>
+    <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="row">
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Matches</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.Mat}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Innings</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.Inns}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Runs</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.Runs}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Average</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.Avg}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Strike Rate</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-5.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.SR}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Highest</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-6.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BattingStats.HS}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card mb-4">
+                <div class="app-card-head">RECENT MATCHES</div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4" ng-repeat="m in RecentMatches|limitTo :3">
+                        <div class="mch-box-bdr">
+                            <div class="d-flex gap-3 btm-bdr pb-3">
+                                <h6 class="app-text-color-100 fw-500 mb-0">{{m.TeamName}}</h6>
+                                <div class="fs-7 app-text-gray ms-auto">{{m.Date}}</div>
+                            </div>
+                            <div class="d-flex gap-4 pt-3">
+                                <div class="fs-7">
+                                    <p class="app-text-color-100 fw-500 mb-2">{{m.Player}} <span class=" ps-3">{{m.Runs}}({{m.Balls}})</span></p>
+                                    @*<p class="mb-0">Not Out</p>*@
+                                </div>
+                                <div class="ms-auto d-flex gap-3 align-items-center">
+                                    <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                    @*<span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>*@
+                                </div>
+                            </div>
+                            <div class="table-responsive mt-4">
+                                <table class="app-table text-center">
+                                    <thead>
+                                        <tr class="row-color">
+                                            <th>S/R</th>
+                                            <th>4's</th>
+                                            <th>6's</th>
+                                            <th>0's</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-600">{{m.SR}}</td>
+                                            <td class="fw-600">{{m.Fours}}</td>
+                                            <td class="fw-600">{{m.Sixes}}</td>
+                                            <td class="fw-600">{{m.Dots}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+
+            <div class="row">
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Matches</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Mts}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Overs</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Overs}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Wickets</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Wkts}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Runs</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-6.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Runs}}</div>
+
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Average</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-5.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Avg}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Economy</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-4.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{BowlingStats.Econ}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card mb-4">
+                <div class="app-card-head">RECENT MATCHES</div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4" ng-repeat="m in RecentMatchesbowl|limitTo :3">
+                        <div class="mch-box-bdr">
+                            <div class="d-flex gap-3 btm-bdr pb-3">
+                                <h6 class="app-text-color-100 fw-500 mb-0">{{m.TeamName}}</h6>
+                                <div class="fs-7 app-text-gray ms-auto">{{m.Date}}</div>
+                            </div>
+                            <div class="d-flex gap-4 pt-3">
+                                <div class="fs-7">
+                                    <p class="app-text-color-100 fw-500 mb-2">{{m.Bowler}} @*<span class=" ps-3">{{m.Runs}}({{m.Balls}})</span>*@</p>
+                                    @*<p class="mb-0">Not Out</p>*@
+                                </div>
+                                <div class="ms-auto d-flex gap-3 align-items-center">
+                                    <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                    @*<span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>*@
+                                </div>
+                            </div>
+                            <div class="table-responsive mt-4">
+                                <table class="app-table text-center">
+                                    <thead>
+                                        <tr class="row-color">
+                                            <th>Overs</th>
+                                            <th>Runs</th>
+                                            <th>Wkts</th>
+                                            <th>Econ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-600">{{m.Overs}}</td>
+                                            <td class="fw-600">{{m.Runs}}</td>
+                                            <td class="fw-600">{{m.Wkts}}</td>
+                                            <td class="fw-600">{{m.Econ}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
+
+            <div class="row">
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Matches</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{FieldingStats.Mts}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Catches</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-2.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{FieldingStats.Catch}}</div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-md-4">
+                    <div class="app-card dash-widgets">
+                        <div class="d-flex justify-content-between">
+                            <span class="widg-name">Stumping</span>
+                            <div class="widg-icon">
+                                <img src="~/Content/images/graph-3.svg" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="widg-value">{{FieldingStats.Stumping}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card mb-4">
+                <div class="app-card-head">RECENT MATCHES</div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4" ng-repeat="m in RecentMatchesfield|limitTo :3">
+                        <div class="mch-box-bdr">
+                            <div class="d-flex gap-3 btm-bdr pb-3">
+                                <h6 class="app-text-color-100 fw-500 mb-0">{{m.TeamName}}</h6>
+                                <div class="fs-7 app-text-gray ms-auto">{{m.Date}}</div>
+                            </div>
+                            <div class="d-flex gap-4 pt-3">
+                                <div class="fs-7">
+                                    <p class="app-text-color-100 fw-500 mb-2">{{m.Player}} @*<span class=" ps-3">{{m.Runs}}({{m.Balls}})</span>*@</p>
+                                    @*<p class="mb-0">Not Out</p>*@
+                                </div>
+                                <div class="ms-auto d-flex gap-3 align-items-center">
+                                    <span class="alert alert-danger fs-7 px-3 py-1 fw-600 rounded-5 bg">FC</span>
+                                    @*<span><a href="#"><i class="bi bi-play-circle-fill fs-5"></i></a></span>*@
+                                </div>
+                            </div>
+                            <div class="table-responsive mt-4">
+                                <table class="app-table text-center">
+                                    <thead>
+                                        <tr class="row-color">
+                                            <th>Catch</th>
+                                            <th>Stumping</th>
+                                            @*<th>6's</th>
+                                            <th>0's</th>*@
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-600">{{m.Catch}}</td>
+                                            <td class="fw-600">{{m.Stumping}}</td>
+                                            @*<td class="fw-600">{{m.Sixes}}</td>
+                                            <td class="fw-600">{{m.Dots}}</td>*@
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div ng-show="RecentMatches.length==0">
+    <h5 class="text-center">No data Found <i class="fa-regular fa-folder-open"></i> </h5>
+</div>

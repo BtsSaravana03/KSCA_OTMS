@@ -1,0 +1,14 @@
+﻿
+@{
+    ViewBag.Title = "EditForm";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div ng-controller="EditFormController" class="container mt-5 ">
+    <span class="page-heading-style" id="FormName"></span>
+    <div id="form-render-New" class="mt-4"></div>
+    <hr />
+    <button class="btn btn-primary btn-sm" ng-click="UpdateForm('Save')">Save as Draft</button>
+    <button class="btn btn-success btn-sm"  ng-click="UpdateForm('Submit')">Submit</button>
+</div>
+

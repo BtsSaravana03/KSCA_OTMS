@@ -1,0 +1,224 @@
+﻿
+<link href="~/Content/CSS/blue-scorecard.css" rel="stylesheet" />
+<div class="popup-content-custom" ng-controller="ScorecardController as vm">
+    <section id="Scorecard" class="container">
+        <div id="Scoreboard-Header mb-3">
+            <div class="two">
+                <h1>
+                    {{ vm.scoreCardMatch.HomeShortName }}
+                    <span class="fw-600 fs-5 text-lowercase vs">v</span>
+                    {{ vm.scoreCardMatch.AwayShortName }}
+                    <span class="sub-head">
+                        {{ vm.scoreCardMatch.MatchType }}
+                        <i class="fa-solid fa-circle-small"></i>
+                        {{ vm.scoreCardMatch.Date }}
+                        <i class="fa-solid fa-circle-small"></i>
+                        {{ vm.scoreCardMatch.Venue }} <br>
+                        <strong>{{ vm.scoreCardMatch.status }}</strong>
+                    </span>
+                </h1>
+            </div>
+        </div>
+
+        <div id="scorecardCard">
+            <div class="match-tab-box">
+                <div class="match-tab" ng-if="vm.scoreCardMatch && vm.scoreCardMatch.innings.length > 0">
+                    <a role="button" class="match-link"
+                       ng-click="vm.CurrentInnSelected = 1"
+                       ng-class="{ 'active': vm.CurrentInnSelected === 1 }"
+                       title="{{ vm.scoreCardMatch.HomeTeam }}">
+                        {{ vm.scoreCardMatch.innings[0].BatClubPrefix }}
+                    </a>
+                    <a role="button" class="match-link"
+                       ng-click="vm.CurrentInnSelected = 2"
+                       ng-class="{ 'active': vm.CurrentInnSelected === 2 }"
+                       title="{{ vm.scoreCardMatch.AwayTeam }}">
+                        {{ vm.scoreCardMatch.innings[0].BowlClubPrefix }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Batting Table -->
+            <div ng-if="vm.scoreCardData.ltinning && vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].ltbattingcard.length > 0">
+                <table class="kadai-table">
+                    <thead>
+                        <tr>
+                            <th>Batsmen</th>
+                            <th>R</th>
+                            <th>B</th>
+                            <th>4s</th>
+                            <th>6s</th>
+                            <th>SR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat-start="m in vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].ltbattingcard">
+                            <td class="pb-0">
+                                <div class="payer-box">
+                                    <div class="td-none">
+                                        <img src="~/images/palyer-small.png" class="player-img" />
+                                    </div>
+                                    <div>
+                                        <a class="player-box-name" href="~/shared/playerprofile?id={{m.id}}" target="_blank">{{ m.playerFullName }}</a>
+
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ m.runs }}</td>
+                            <td>{{ m.balls }}</td>
+                            <td>{{ m._4s }}</td>
+                            <td>{{ m._6s }}</td>
+                            <td>{{ m.sr }}</td>
+                        </tr>
+                        <tr ng-repeat-end class="border-bottom dismissal-container">
+                            <td colspan="6" style="padding-top: 0px;" ng-style="{ 'padding-left': vm.paddingLeft }">
+                                <div class="dismissal-text">
+                                    {{ m.dismissal }}
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Extras row -->
+                        <tr>
+                            <td>Extras</td>
+                            <td class="kadai-text-start">{{ vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].ltextras.extra }}</td>
+                            <td>{{ vm.scoreCardData.ltinning.ltinn[0].ltextras.total }}</td>
+                            <td class="td-none"></td>
+                            <td class="td-none"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="team-total">
+                    TOTAL: {{ vm.scoreCardMatch.innings[0].Runs }}-{{ vm.scoreCardMatch.innings[vm.CurrentInnSelected-1].Wickets }}
+                    ({{ vm.scoreCardMatch.innings[vm.CurrentInnSelected-1].Overs }} Overs)
+                </div>
+                <div class="team-info text-theme-color-100">
+                    <span class="text-theme-color">Fall of wickets:</span>
+                    {{ vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].fallofwicketsstr }}
+                </div>
+            </div>
+
+            <!-- Bowling Table -->
+            <div ng-if="vm.scoreCardData.ltinning && vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].ltbowlingcard.length > 0">
+                <table class="kadai-table">
+                    <thead>
+                        <tr>
+                            <th>Bowling</th>
+                            <th>O</th>
+                            <th class="td-none">M</th>
+                            <th>R</th>
+                            <th>W</th>
+                            <th>ECON</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="custom_border" ng-repeat="m in vm.scoreCardData.ltinning.ltinn[vm.CurrentInnSelected-1].ltbowlingcard">
+                            <td>
+                                <div class="payer-box">
+                                    <div class="td-none">
+                                        <img src="~/images/palyer-small.png" class="player-img" />
+                                    </div>
+                                    <div>
+                                        <a class="player-box-name" href="~/shared/playerprofile?id={{m.id}}" target="_blank">{{ m.playerFullName }}</a>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ m.overs }}</td>
+                            <td class="td-none">{{ m.maiden }}</td>
+                            <td>{{ m.runs }}</td>
+                            <td>{{ m.wickets }}</td>
+                            <td>{{ m.econ }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+<script type="text/javascript">
+    app.controller('ScorecardController', function ($scope, $window, appService) {
+        var vm = this;
+
+        vm.scoreCardData = {};
+        vm.scoreCardMatch = {};
+        vm.CurrentInnSelected = 1;
+        vm.paddingLeft = '65px';
+
+        vm.checkScreenSize = function () {
+            if ($window.innerWidth <= 767) {
+                vm.popupWidth = '100%';
+                vm.popupHeight = '100%';
+            } else {
+                vm.popupWidth = '50%';
+                vm.popupHeight = '80%';
+            }
+        };
+
+        vm.updatePadding = function () {
+            vm.paddingLeft = ($window.innerWidth <= 576) ? '1.2rem' : '65px';
+        };
+
+        vm.getScorecard = function (fsaID) {
+            if (!fsaID) return;
+            let url = `https://cloud.cricket-21.com/cricketapi/api/otms/fullscorecard?format=t20&matchid=${fsaID}`;
+            if (vm.isPracticeMatch && vm.practiceMatchScorecardApi) {
+                url = vm.practiceMatchScorecardApi.replaceAll('{matchid}', fsaID)
+            }
+            appService.getData(url)
+                .then(res => {
+                    vm.scoreCardData = res.data;
+                    return getScorecardMatch(fsaID); // will now return a promise
+                })
+                .then(function (matchData) {
+                    vm.scoreCardMatch = matchData;
+                })
+                .catch(function (err) {
+                    console.error('Error fetching scorecard', err);
+                });
+        };
+
+        function getScorecardMatch(fsaID) {
+            let url = `https://cloud.cricket-21.com/cricketapi/api/otms/scoreboard?format=t20&matchid=${fsaID}`;
+            if (vm.isPracticeMatch && vm.practiceMatchScoreboardApi) {
+                url = vm.practiceMatchScoreboardApi.replaceAll('{matchid}', fsaID)
+            }
+            return appService.getData(url)
+                .then(res => {
+                    return res.data;
+                });
+
+        }
+        vm.$onInit = function () {
+            vm.checkScreenSize();
+            vm.updatePadding();
+
+            angular.element($window).on('resize', function () {
+                $scope.$apply(function () {
+                    vm.checkScreenSize();
+                    vm.updatePadding();
+                });
+            });
+        };
+
+        $scope.$on('$destroy', function () {
+            angular.element($window).off('resize');
+        });
+
+        $scope.$on('loadScorecard', function (event, data) {
+            if (data.matchid) {
+                vm.isPracticeMatch = data.isPracticeMatch ? data.isPracticeMatch : false;
+                vm.getScorecard(data.matchid);
+                if (vm.isPracticeMatch) {
+                    vm.practiceMatchScorecardApi = data.practiceMatchScorecardApi
+                    vm.practiceMatchScoreboardApi = data.practiceMatchScoreboardApi
+                }
+            }
+
+        });
+
+        vm.$onInit();
+    });
+
+</script>

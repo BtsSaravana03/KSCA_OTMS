@@ -1,0 +1,332 @@
+﻿
+@{
+    ViewBag.Title = "Wellness Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/main/MedicCouncil.js?v=1.1"></script>
+<div ng-controller="WellnessMenReportController" ng-init="PageLoad('MD-WellnessReportMen')">
+    <div class="d-flex justify-content-between mb-3 mt-3">
+        <h5 class="fw-600 text-primary">WELLNESS AND WORKLOAD REPORT</h5>
+
+    </div>
+
+    @*<div ng-show="Summary.length==0" class="mt-5 text-center">
+            <h6>No Records To Show</h6>
+        </div>*@
+
+    <div class="d-flex flex-row-reverse mb-4" style="flex-flow: wrap; gap: 7px;">
+
+        <a class="btn btn-sm" name="ur-btn" href="~/MedicCouncil/Dashboard"><i class="fa-solid fa-chevron-left fa-xl"></i></a>
+        <button ng-show="Summary.length > 0 && Visible == 'RECENT' && !$parent.isMobile" class="btn btn-sm me-2" name="ur-btn" onclick="tableToExcel('SummaryTable','Summary Report')">EXPORT TO EXCEL</button>
+        <button ng-show="SummaryDaily.length > 0 && Visible == 'TODAY' && !$parent.isMobile" class="btn btn-sm me-2" name="ur-btn" onclick="downloadExcel('SummaryTableToday', null, 'SummaryReport')">EXPORT TO EXCEL</button>
+        <button ng-show="SummaryFull.length > 0 && Visible == 'ALL' && !$parent.isMobile" class="btn btn-sm me-2" name="ur-btn" onclick="tableToExcel('FullSummaryTable','Full Summary Report')">EXPORT TO EXCEL</button>
+        <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop" title="Today Workload Status"><i class="fa-solid fa-bolt fa-beat-fade fa-lg"></i></button>
+        <button class="btn btn-sm btn-warning me-2" ng-click="CurrView='TABLE'" ng-show="CurrView=='GRAPH'"><i class="fa-regular fa-table fa-lg"></i> </button>
+        <button class="btn btn-sm btn-warning me-2" ng-click="CurrView='GRAPH'" ng-show="CurrView=='TABLE' && Visible!='TODAY'"><i class="fa-solid fa-chart-pie-simple fa-lg"></i></button>
+
+        <div class="me-2">
+            <select class="form-select" aria-label="Default select example" ng-model="Visible">
+                <option value="RECENT">View Recent Weekly</option>
+                <option value="TODAY" ng-hide="CurrView=='GRAPH'">View Today</option>
+                <option value="ALL">View All</option>
+            </select>
+        </div>
+
+        <div class="me-2">
+            <select class="form-select" aria-label="Default select example" ng-model="AdditionalFilter" ng-show="Visible=='ALL'" ng-change="onMonthChangeCustom(AdditionalFilter)">
+                <option value="3">Last 3 Months</option>
+                <option value="6">Last 6 Months</option>
+                <option value="Custom">Custom</option>
+            </select>
+        </div>
+
+        <div class="me-2">
+            <select class="form-select" aria-label="Default select example" ng-model="Agecategory" ng-change="Getdatabycategory(Agecategory)">
+                <option value="">Select AgeCategory</option>
+                <option ng-repeat="a in AgecategoryMaster" value="{{a.ID}}" ng-hide="a.ID===6">{{a.Name}}</option>
+            </select>
+        </div>
+
+        <button ng-show="Visible=='ALL' && AdditionalFilter=='Custom'" class="btn btn-sm btn-primary me-2" ng-click="getSummaryMen()"><i class="fa-solid fa-filter"></i></button>
+
+        <div class="me-2">
+            <div class="input-group" ng-show="Visible=='ALL' && AdditionalFilter=='Custom'">
+                <label class="input-group-text">To Date</label>
+                <input type="date" class="form-control" id="toDate" value="" />
+            </div>
+        </div>
+        <div class="me-2">
+            <div class="input-group" ng-show="Visible=='ALL' && AdditionalFilter=='Custom'">
+                <label class="input-group-text">From Date</label>
+                <input type="date" class="form-control" id="fromDate" value="" />
+            </div>
+        </div>
+
+
+    </div>
+    <div class="overflow-auto" ng-show="Summary.length>0 && Visible=='RECENT' && CurrView=='TABLE'">
+        <table class="table table-bordered text-center align-middle" id="SummaryTable">
+            <thead class="table-primary" style="border:1px solid #3d3d3d">
+                <tr>
+                    <th rowspan="2">Player Name</th>
+                    <th colspan="5">PREVIOUS WEEK</th>
+                    <th colspan="5">THIS WEEK</th>
+
+                </tr>
+                <tr>
+                    <th>RPE</th>
+                    <th>DURATION</th>
+                    <th>BALLS PLAYED</th>
+                    <th>BALLS BOWLED</th>
+                    <th class="customcolor">TOTAL</th>
+                    <th>RPE</th>
+                    <th>DURATION</th>
+                    <th>BALLS PLAYED</th>
+                    <th>BALLS BOWLED</th>
+                    <th class="customcolor">TOTAL</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in Summary">
+
+                    <td><a href="~/MedicCouncil/WellnessReportPlayerMen?id={{m.Userid}}&p={{m.PlayerName}}">{{m.PlayerName}}</a></td>
+                    <td>{{m.RPEScale_Week_2}}</td>
+                    <td>{{m.SessionDuration_Week_2}}</td>
+                    <td>{{m.BattingWeek_2}}</td>
+                    <td>{{m.BowlingWeek_2}}</td>
+                    <td class="customcolor" ng-class="GetWeeklyLoadColor(m.WeekLoad_2,m.AgeCategory,m.Gender)">{{m.WeekLoad_2}}</td>
+                    <td>{{m.RPEScale_Week_1}}</td>
+                    <td>{{m.SessionDuration_Week_1}}</td>
+                    <td>{{m.BattingWeek_1}}</td>
+                    <td>{{m.BowlingWeek_1}}</td>
+                    <td class="customcolor" ng-class="GetWeeklyLoadColor(m.WeekLoad_1,m.AgeCategory,m.Gender)">{{m.WeekLoad_1}}</td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+    <div class="overflow-auto" ng-show="SummaryFull.length>0 && Visible=='ALL' && CurrView=='TABLE'">
+        @*<table class="table table-bordered text-center align-middle" style="text-wrap: nowrap;" id="FullSummaryTable">
+                <thead class="table-primary" style="border:1px solid #3d3d3d" id="TableHaed">
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in SummaryFull">
+                        <td ng-repeat="(key,value) in m" ng-show="key != 'UID' && key!='Userid'" data-id="{{m['Userid']}}" data-column="{{key}}" data-val="{{value?value:0}}">
+                            <span ng-show="key !== 'PlayerName'">{{value}}</span>
+                            <a href="~/MedicCouncil/WellnessReportPlayerMen?id={{m['Userid']}}&p={{m['PlayerName']}}" ng-show="key=='PlayerName'">{{value}}</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>*@
+
+        <table class="table table-bordered text-center align-middle" style="text-wrap: nowrap;" id="FullSummaryTable">
+            <thead class="table-primary" style="border:1px solid #3d3d3d" id="TableHaed">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>PlayerName</th>
+                    <th>Strength Session</th>
+                    @*<th>Conditioning Session</th>*@
+                    <th>No.of balls bowled Match</th>
+                    @*<th>No.of balls bowled Practice</th>*@
+                    <th>No.of balls Played</th>
+                    @*<th>No.of Throws</th>*@
+                    <th>Weekly Load</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in SummaryFull">
+                    <td>{{$index + 1}}</td>
+                    <td><a href="~/MedicCouncil/WellnessReportPlayerMen?id={{m['Userid']}}&p={{m['PlayerName']}}">{{m.PlayerName}}</a></td>
+                    <td>{{m.StrengthSession}}</td>
+                    @*<td>{{m.ConditioningSession}}</td>*@
+                    <td>{{m.NoofBallsMatch}}</td>
+                    @*<td>{{m.NoofBallspractice}}</td>*@
+                    <td>{{m.NoofBallsplayed}}</td>
+                    @*<td>{{m.FieldingThrows}}</td>*@
+                    <td>{{m.WeekLoad}}</td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    @*<ul class="nav nav-pills my-4 justify-content-center" id="pills-tab" role="tablist" ng-if="Visible==='TODAY'">
+            <div class="d-flex plr-tab" name="ur-btn">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-teamA-tab" data-bs-toggle="pill" data-bs-target="#pills-Rpe" type="button" role="tab" aria-controls="pills-home" aria-selected="true" ng-click="isSummary=true">WORKLOAD</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-teamB-tab" data-bs-toggle="pill" data-bs-target="#pills-other" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" ">WELLNESS</button>
+            </li>
+        </ul>*@
+
+
+    <div class="tab-content mb-4" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="pills-Rpe" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+
+            <div class="overflow-auto" ng-show="SummaryDaily.length>0 && Visible=='TODAY' && CurrView=='TABLE'">
+                <table class="table table-bordered text-center align-middle" id="SummaryTableToday">
+                    <thead class="table-primary" style="border:1px solid #3d3d3d">
+                        <tr>
+                            <th rowspan="2" onclick="sortBy('SummaryTableToday')">Player Name</th>
+                            <th colspan="5">TODAY</th>
+                            @*<th colspan="5">YESTERDAY</th>*@
+                        </tr>
+                        <tr>
+                            <th>RPE</th>
+                            <th>DURATION</th>
+                            <th>BALLS PLAYED</th>
+                            <th>BALLS BOWLED</th>
+                            <th class="customcolor">TOTAL</th>
+                            <th>URINE COLOR</th>
+                            <th>RECOVERY</th>
+                            <th>INJURY/NIGGLES</th>
+                            <th>SLEEP DURATION (in hrs)</th>
+                            <th>PRE-GAME WEIGHT (in kgs)</th>
+                            <th>POST-GAME WEIGHT (in kgs)</th>
+                            @*<th>RPE</th>
+                                <th>DURATION</th>
+                                <th>BALLS PLAYED</th>
+                                <th>BALLS BOWLED</th>
+                                <th class="customcolor">TOTAL</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in SummaryDaily">
+
+                            <td><a href="~/MedicCouncil/WellnessReportPlayerMen?id={{m.Userid}}&p={{m.PlayerName}}">{{m.PlayerName}}</a></td>
+                            <td>{{m.RPEScaleDaily_1}}</td>
+                            <td>{{m.SessionDurationDaily_1}}</td>
+                            <td>{{m.BattingDaily_1}}</td>
+                            <td>{{m.BowlingDaily_1}}</td>
+                            <td class="customcolor">{{m.DailyLoad_1}}</td>
+                            <td>{{m.UrineColorDaily_1 ?  m.UrineColorDaily_1 : '-'}}</td>
+                            <td>{{m.RecoveryDaily_1 ?  m.RecoveryDaily_1 : '-'}}</td>
+                            <td>{{m.InjuryorNigglesDaily_1 ?  m.InjuryorNigglesDaily_1 : '-'}}</td>
+                            <td>{{m.SleepHoursDaily_1 ?  m.SleepHoursDaily_1 : '-'}}</td>
+                            <td>{{m.PregameWeightDaily_1 ?  m.PregameWeightDaily_1 : '-'}}</td>
+                            <td>{{m.PostgameWeightDaily_1 ?  m.PostgameWeightDaily_1 : '-'}}</td>
+                            @*<td>{{m.RPEScaleDaily_2}}</td>
+                                <td>{{m.SessionDurationDaily_2}}</td>
+                                <td>{{m.BattingDaily_2}}</td>
+                                <td>{{m.BowlingDaily_2}}</td>
+                                <td class="customcolor">{{m.DailyLoad_2}}</td>*@
+
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+
+        </div>
+
+        @*<div class="tab-pane fade" id="pills-other" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+            <div class="overflow-auto" ng-show="SummaryDaily.length>0 && Visible=='TODAY' && CurrView=='TABLE'">
+                <table class="table table-bordered text-center align-middle" id="SummaryOtherDaily">
+                    <thead class="table-primary" style="border:1px solid #3d3d3d">
+                        <tr>
+                            <th rowspan="2" onclick="sortBy('SummaryTableToday')">Player Name</th>
+                            <th colspan="6">TODAY</th>
+                            <th colspan="6">YESTERDAY</th>
+                        </tr>
+                        <tr>
+                            <th>URINE COLOR</th>
+                            <th>RECOVERY</th>
+                            <th>INJURY/NIGGLES</th>
+                            <th>SLEEP DURATION (in hrs)</th>
+                            <th>PRE-GAME WEIGHT (in kgs)</th>
+                            <th>POST-GAME WEIGHT (in kgs)</th>
+
+                            <th>URINE COLOR</th>
+                            <th>RECOVERY</th>
+                            <th>INJURY/NIGGLES</th>
+                            <th>SLEEP DURATION (in hrs)</th>
+                            <th>PRE-GAME WEIGHT (in kgs)</th>
+                            <th>POST-GAME WEIGHT (in kgs)</th>
+                        </tr>
+
+
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="m in SummaryDaily">
+                            <td><a href="~/MedicCouncil/WellnessReportPlayerMen?id={{m.Userid}}&p={{m.PlayerName}}">{{m.PlayerName}}</a></td>
+
+                            <td>{{m.UrineColorDaily_1 ?  m.UrineColorDaily_1 : '-'}}</td>
+                            <td>{{m.RecoveryDaily_1 ?  m.RecoveryDaily_1 : '-'}}</td>
+                            <td>{{m.InjuryorNigglesDaily_1 ?  m.InjuryorNigglesDaily_1 : '-'}}</td>
+                            <td>{{m.SleepHoursDaily_1 ?  m.SleepHoursDaily_1 : '-'}}</td>
+                            <td>{{m.PregameWeightDaily_1 ?  m.PregameWeightDaily_1 : '-'}}</td>
+                            <td>{{m.PostgameWeightDaily_1 ?  m.PostgameWeightDaily_1 : '-'}}</td>
+
+                            <td>{{m.UrineColorDaily_2 ?  m.UrineColorDaily_2 : '-'}}</td>
+                            <td>{{m.RecoveryDaily_2 ?  m.RecoveryDaily_2 : '-'}}</td>
+                            <td>{{m.InjuryorNigglesDaily_2 ?  m.InjuryorNigglesDaily_2 : '-'}}</td>
+                            <td>{{m.SleepHoursDaily_2 ?  m.SleepHoursDaily_2 : '-'}}</td>
+                            <td>{{m.PregameWeightDaily_2 ?  m.PregameWeightDaily_2 : '-'}}</td>
+                            <td>{{m.PostgameWeightDaily_2 ?  m.PostgameWeightDaily_2 : '-'}}</td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>*@
+    </div>
+
+
+
+    <div class="box-container" style="overflow-x:auto">
+        <div class="box-container-all graph-container" id="Graph-Container" ng-show="Visible=='ALL' && CurrView=='GRAPH'">
+            <canvas id="Graph"></canvas>
+        </div>
+    </div>
+
+    <div class="box-container">
+        <div class="box-container-weekly graph-container" id="Graph-Weekly-Container" ng-show="Visible=='RECENT' && CurrView=='GRAPH'">
+            <canvas id="Graph-Weekly"></canvas>
+        </div>
+    </div>
+
+    <div class="modal fade" id="staticBackdrop" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-600 text-primary">Today Workload Status </h5> <input type="date" name="name" id="todayDate" value="" ng-change="GetDailyStatus()" ng-model="today" />
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>UID</th>
+                                <th>Player Name</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="m in DailyStatus">
+                                <td>{{m.UID}}</td>
+                                <td>{{m.PlayerName}}</td>
+                                <td>
+                                    <span class="badge bg-danger" ng-show="m.Status===null">Not Filled</span>
+                                    <span class="badge bg-warning" ng-show="m.Status===false">Saved</span>
+                                    <span class="badge bg-success" ng-show="m.Status===true">Submitted</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm" name="ur-btn" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+

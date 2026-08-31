@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="pageLoadFSAPlayerList('A-Master')">
+    <h5 class=" text-primary">FSA Player List</h5>
+    @*<div class="col-lg-12"></div>
+        <div class="col-lg-12"></div>*@
+    <form autocomplete="off" class="mt-5">
+        <div class="d-flex justify-content-between">
+            <div class="d-flex w-75">
+                <div class="me-3">
+                    <select class="form-select form-select-sm" aria-label="Default select example" ng-change="getFsaList()" ng-model="selectedCompid">
+                        <option value="{{m.CompId}}" ng-repeat="m in showcompetition_new">{{m.Name}}</option>
+                    </select>
+                </div>
+                <div class="me-3">
+                    <select class="form-select form-select-sm" aria-label="Default select example" ng-model="selectedTeamId">
+                        <option value="{{undefined}}">SELECT TEAM</option>
+                        <option value="{{m.ClubID}}" ng-repeat="m in Teams">{{m.ClubName}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group input-group-sm mb-3 w-25">
+                <span class="input-group-text" id="inputGroup-sizing-sm"><i class="fa-regular fa-magnifying-glass"></i></span>
+                <input type="search" class="form-control" id="searchInput" placeholder="Search..." ng-model="searchText">
+            </div>
+        </div>
+    </form>
+    <div class="overflow-auto">
+        <table class="table table-bordered">
+            <thead>
+                <tr class="bg-dark text-light">
+                    <th class="text-center">FSA ID</th>
+                    <th class="text-center">Player Name</th>
+                    <th class="text-center">Batting Type</th>
+                    <th class="text-center">Bowling Type</th>
+                    <th class="text-center">Role</th>
+                    <th class="text-center">Add</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in fsaPlayerList|filter:searchText|filter:(!!selectedTeamId|| undefined)&&({ClubID:selectedTeamId})" class="table-primary">
+                    <td class="text-center">{{m.FSA_ID}}</td>
+                    <td class="text-center">{{m.PlayerName}}</td>
+                    <td class="text-center">{{m.BattingType}}</td>
+                    <td class="text-center">{{m.BowlingType}}</td>
+                    <td class="text-center">{{m.Role}}</td>
+                    <td class="text-center" data-bs-toggle="modal" data-bs-target="#FSAPlayerAddModal" ng-click="addFSAPlayerListAdmin(m.FSA_ID,m.PlayerName,m.BattingType,m.BowlingType,m.Role)"><i class="fa-solid fa-plus"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+

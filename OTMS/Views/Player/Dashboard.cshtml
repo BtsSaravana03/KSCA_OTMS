@@ -1,0 +1,142 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Player.js"></script>
+<div ng-controller="PlayerController" ng-init="PageLoad('P-Dashboard')">
+    <div class="row pb-5">
+        @*<div class="col-lg-3 col-md-4 mb-4">
+            <a href="#">
+                <div class="ur-btn active" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Dashboard</div>
+                </div>
+            </a>
+        </div>*@
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="~/Player/WorkLoadMonitoring?d={{todayDate}}">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <i class="fa-duotone fa-staff-snake fs-1" style="--fa-primary-color: #ea6c6c; --fa-secondary-color: #cc8e95;"></i>
+                    </div>
+                    <div class="ur-text">File Today Wellness</div>
+                </div>
+            </a>
+        </div>
+        @*<div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Player/PlayerTestReport">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <i class="fa-solid fa-flag-swallowtail fs-2" style="color:#2e5dea"></i>
+                    </div>
+                    <div class="ur-text">Fitness Report</div>
+                </div>
+            </a>
+        </div>*@
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Selector/PlayerProfile?pid={{PlayerUID_New}}">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-solid fa-chart-line fs-2" style="color:#1c9a03"></i>
+                    </div>
+                    <div class="ur-text">View Stats</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Player/PlayerVideoAnalysis">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-violet">
+                        <i class="fa-solid fa-clapperboard-play fs-2" style="color:#9d1fcf"></i>
+                    </div>
+                    <div class="ur-text">View Videos</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            <a href="#">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <i class="fa-duotone fa-notes fs-2" style="color:#2e5dea"></i>
+                    </div>
+                    <div class="ur-text">WRC Feedback</div>
+                </div>
+            </a>
+        </div>
+        @*<div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/Player/PlayerVideoAnalysis">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <i class="fa-solid fa-clapperboard-play fs-2" style="color:#ea6c6c"></i>
+                    </div>
+                    <div class="ur-text">Video Report</div>
+                </div>
+            </a>
+        </div>*@
+    </div>
+    <div class="app-card mb-4">
+        <div id='calendar-player'></div>
+    </div>
+    <style>
+        .modal {
+            z-index: 2001 !important;
+           
+        }
+        .modal-backdrop{
+            z-index:2000!important
+        }
+        .modal-header {
+            padding: 0px !important;
+        }
+        .modal-content {
+            background-color: #F5F8FA;
+        }
+        @@media
+        (min-width: 576px) {
+            .modal-dialog {
+                max-width:700px!important;
+            }
+        }
+        
+    </style>
+    <!--MODAL-->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row p-2">
+                        <div class="col-lg-6 mb-4">
+                            <a ng-click="redirect('CoachAnalysis')">
+                                <div class="ur-btn" name="ur-btn">
+                                    <div class="ur-icon icon-color-green">
+                                        <i class="fa-solid fa-magnifying-glass-chart fs-2" style="color:#1c9a03"></i>
+                                    </div>
+                                    <div class="ur-text">Coach Analysis</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-6  mb-4">
+                            <a ng-click="redirect('SuggestedDrills')">
+                                <div class="ur-btn" name="ur-btn">
+                                    <div class="ur-icon icon-color-violet">
+                                        <i class="fa-solid fa-cricket-bat-ball fs-2" style="color:#9d1fcf"></i>
+                                    </div>
+                                    <div class="ur-text">Suggested Drills</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

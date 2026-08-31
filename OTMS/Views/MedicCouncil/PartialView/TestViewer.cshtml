@@ -1,0 +1,26 @@
+﻿@*<div class="d-flex flex-row-reverse">
+        <div>
+            <button class="btn btn-primary btn-sm" ng-click="showTest='false'"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+    </div>*@
+<div ng-show="formName && CampName_selected && SessionName_selected">
+    <h5 class="text-primary text-center mb-3 mt-2 text-uppercase fw-600">{{FormNameDisplay}}</h5>
+</div>
+<div>
+    <div class="d-flex mt-3 mb-3 justify-content-between flex-wrap gap-3">
+        <div>
+            <input type="text" id="myInput" value="" placeholder="Search" class="form-control form-control-sm" ng-keyup="searchPlayers()" />
+        </div>
+        @*<div class="d-flex gap-2 flex-wrap">
+                <div ng-repeat="m in allUsers">
+                    <div>
+                        <button class="btn btn-sm text-uppercase test-class btn-primary" id="Test{{m.Userid}}" ng-click="">{{m.Name}}</button>
+                    </div>
+                </div>
+            </div>*@
+
+    </div>
+    <div class="container-class" style="height:75vh;overflow: auto;">
+        <table id="Table" class="table table-hover custom-border"></table>
+    </div>
+</div>

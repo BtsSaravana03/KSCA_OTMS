@@ -1,0 +1,21 @@
+﻿
+@{
+    ViewBag.Title = "FormRender";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="HomeController" ng-init="pageLoad()">
+    <div class="d-flex">
+        @*<button ng-click="resetForm()"><i class="fa-solid fa-plus"></i> Create New Form</button>*@
+        <div ng-repeat="m in FormsById">
+            <a href="#" ng-click="RenderForm(m.NAME,m.FORMDATA)" style="font-size:16px;padding-right:10px">{{m.NAME}} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+    </div>
+    <div class="mt-3">
+        <h1>Form Render</h1><br />
+        <div id="form-render"></div>
+    </div>
+    @*<hr />
+        <button ng-click="loadForm()">Load Form</button>*@
+</div>
+

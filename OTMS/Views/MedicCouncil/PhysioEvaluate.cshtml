@@ -1,0 +1,154 @@
+﻿
+@{ ViewBag.Title = "Physio Module";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<script src="~/Scripts/main/Physio.js?v=0.1"></script>
+
+<style>
+    .ur-btn:hover, .ur-btn.active {
+        color: #0948b3 !important;
+    }
+</style>
+
+<div ng-controller="PhysioController" ng-init="PageLoadMedic('MD-Assessment')">
+    <div class="d-flex mb-3 justify-content-end">
+        <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+    </div>
+    <div class="row pb-5">
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="~/MedicCouncil/PhysioCampPlayers?c=MSKScreeningForm">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-solid fa-screen-users fs-1"></i>
+                    </div>
+                    <div class="ur-text">MSK Screening Form</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="~/MedicCouncil/PhysioCampPlayers?c=InjuryForm">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-solid fa-ballot-check fs-1"></i>
+                    </div>
+                    <div class="ur-text">Injury Form</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4 mb-4 d-none">
+            <a href="~/MedicCouncil/PhysioCampPlayers?c=ReturnToPlay">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-solid fa-user-nurse fs-1"></i>
+                    </div>
+                    <div class="ur-text">Return To Play</div>
+                </div>
+            </a>
+        </div>
+
+
+    </div>
+    <div class="mb-3 mt-3 row">
+        <div class="col-lg-3 col-sm-12">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Season Filter</label>
+                <select class="form-select" ng-model="seasonSelected">
+                    <option value="{{undefined}}">All Seasons</option>
+                    <option value="{{m.Id}}" ng-repeat="m in Season">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-12">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Form Status</label>
+                <select class="form-select" ng-model="savedStatusSelected">
+                    <option value="{{undefined}}">Saved & Submitted</option>
+                    <option value="false">Saved</option>
+                    <option value="true">Submitted</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-lg-3"></div>
+
+        <div class="col-lg-3" style="display: flex; justify-content: space-evenly;" ng-show="ReviewForm.length>0">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" ng-click="ChangeCategory('InjuryForm')" checked>
+                <label class="form-check-label" for="flexRadioDefault1">
+                    InjuryForm
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" ng-click="ChangeCategory('MSKScreeningForm')">
+                <label class="form-check-label" for="flexRadioDefault2">
+                    MSKForm
+                </label>
+            </div>
+        </div>
+
+    </div>
+    <div style="overflow-x:auto">
+        <table ng-show="ReviewForm.length>0" id="dtBasic" class="table table-sm table-striped table-bordered table-responsive-md" cellspacing="0" style="width:100%;overflow-x: auto;white-space: nowrap;">
+            <thead class="rgba-blue-grey-strong white-text" style="text-align:center;text-transform:uppercase; ">
+                <tr>
+                    <th ng-click="orderByField='PLAYER_NAME'; reverseSort = !reverseSort">
+                        PLAYER NAME
+                    </th>
+                    <th ng-click="orderByField='KSCA_Id'; reverseSort = !reverseSort">
+                        KSCA UID
+                    </th>
+                    <th ng-click="orderByField='dateSort'; reverseSort = !reverseSort">
+                        DATE OF ASSESSMENT
+                    </th>
+                    <th ng-click="orderByField='CATEGORY'; reverseSort = !reverseSort">
+                        CATEGORY
+                    </th>
+                    @*<th>
+                            SELECTOR
+                        </th>*@
+                    <th>
+                        Edit
+                    </th>
+                    <th>
+                        View
+                    </th>
+                    <th>
+                        Delete
+                    </th>
+                </tr>
+            </thead>
+            <tbody style="text-align:center;">
+                <tr ng-repeat="day in ReviewFormFilter|filter:(seasonSelected || savedStatusSelected|| undefined)&&({SeasonId:seasonSelected, ShowStatus:savedStatusSelected})|orderBy:orderByField:reverseSort">
+                    <td>
+                        {{day.PLAYER_NAME}}
+                    </td>
+                    <td>
+                        {{day.KSCA_Id}}
+                    </td>
+                    <td date-sort="{{day.DATE_OF_ASSESSMENT|customDateFormat}}">
+                        {{day.DATE_OF_ASSESSMENT}}
+                    </td>
+                    <td>
+                        {{day.CATEGORY}}
+                    </td>
+                    @*<td>
+                            {{day.USERNAME}}
+                        </td>*@
+                    <td>
+                        @*<a href="~/Superselector/Editform?aid={{day.AutoID}}&fid={{day.FormID}}" target="_blank" ng-show="day.ShowStatus=='1'"><i class="fa-regular fa-pen-to-square" style="color: #0282e3;"></i></a>*@
+                        <a ng-show="!day.FormLock" href="~/Superselector/Editform?aid={{day.AutoID}}&fid={{day.FormID}}" target="_blank"><i class="fa-regular fa-pen-to-square" style="color: #0282e3;"></i></a>
+                        <i ng-show="day.FormLock" class="fa-solid fa-lock fa-sm text-danger"></i>
+                        @*<a href="#" ng-show="day.ShowStatus=='0'" ng-click="errormsg('Form Submitted Cannot be Edited')"><i class="fa-regular fa-lock" style="color: #0282e3;"></i></a>*@
+                    </td>
+                    <td>
+                        <a target="_blank" href="~/Selector/ViewForms?aid={{day.AutoID}}&fid={{day.FormID}}" class="text-dark"><i class="fa-sharp fa-solid fa-eye"></i></a>
+                    </td>
+                    <td class="text-danger">
+                        <i ng-click="onFormDelete(day.AutoID)" class="fa-solid fa-trash" ng-if="!day.ShowStatus"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+

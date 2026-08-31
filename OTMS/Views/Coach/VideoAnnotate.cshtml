@@ -1,0 +1,1041 @@
+﻿
+@{
+    ViewBag.Title = "VideoAnnotate";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Videoannotate.css" rel="stylesheet" />
+<script src="~/Scripts/main/Coach.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.15/umd/ffmpeg.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<style>
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    @@media (min-width: 768px) {
+        .video-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (min-width: 1024px) {
+        .video-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (min-width: 1280px) {
+        .video-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+</style>
+
+<div class="container-fluid" ng-controller="PreviousVideoController" ng-init="pageLoad()">
+    <h4>Session Assignment</h4>
+    <hr />
+    <div style="display:flex;align-items:start;gap:2rem;">
+        <button class="btn btn-secondary ms-2" ng-click="openAssignPlayersModal()">Create Session</button>
+        <button class="btn btn-primary" ng-click="openuploadvideomodal()">Upload Video</button>
+    </div>
+    <hr />
+
+    <!-- Uploading Video Section -->
+    <div class="uploading-video-section">
+        <!-- 🔹 Tab Navigation -->
+        <div class="section-tabs">
+            <div class="tab"
+                 ng-class="{ 'active': VideosactiveTab === 'videos' }"
+                 ng-click="VideosactiveTab = 'videos'">
+                Videos
+            </div>
+            @*<div class="tab"
+                     ng-class="{ 'active': VideosactiveTab === 'matchVideos' }"
+                     ng-click="VideosactiveTab = 'matchVideos'">
+                    Match Videos
+                </div>
+                <div class="tab"
+                     ng-class="{ 'active': VideosactiveTab === 'sessionVideos' }"
+                     ng-click="VideosactiveTab = 'sessionVideos'">
+                    Session Videos
+                </div>*@
+        </div>
+
+        <!-- 🔹 Loader Spinner -->
+        <div class="data-loader" ng-show="isLoading">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading videos...</div>
+        </div>
+
+        <div ng-if="VideosactiveTab === 'videos'" ng-show="!isLoading">
+            <!-- 🔹 Match Videos Tab -->
+            <div class="video-list" ng-if="uploadedVideos.length == 0">
+                <div class="placeholder-message">No Videos Found!</div>
+            </div>
+
+            <div id="videoGrid" class="video-grid" style="display: grid;">
+                <div class="video-card" ng-repeat="v in uploadedVideos">
+                    <div class="video-thumbnail" ng-click="openVideoModal(v)">
+                        <video ng-src="{{ v.VideoURL }}" muted class="w-100"></video>
+                        <div class="video-overlaymain">
+                            <div class="play-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="video-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"></path>
+                            </svg>
+                            Video
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="cardvideo-title">
+                            <span>{{ v.VideoName }} </span>
+                            <span class="ms-2"><i class="fa-regular fa-pen-to-square" ng-click="editvideodetails(v)"></i></span>
+                        </div>
+                        <div class="video-meta">
+                            <div class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                                <span>{{ v.PlayerName}}</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>{{ v.View }}</span>
+                            </div>
+                        </div>
+
+                        <div class="video-tags">
+                            <span class="videotag" ng-if="v.BatType">{{ v.BatType }}</span>
+                            <span class="videotag" ng-if="v.CreaseMoment">{{ v.CreaseMoment }}</span>
+                            <span class="videotag" ng-if="v.Stroke">{{ v.Stroke }}</span>
+                            <span class="videotag" ng-if="v.ShotConnection">{{ v.ShotConnection }}</span>
+                            <span class="videotag" ng-if="v.Speed">{{ v.Speed }}</span>
+                            <span class="videotag" ng-if="v.Length">{{ v.Length }}</span>
+                            <span class="videotag" ng-if="v.Line">{{ v.Line }}</span>
+                            <span class="videotag" ng-if="v.Beehive">{{ v.Beehive }}</span>
+                        </div>
+                        <div class="video-date">
+                            <div>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
+                                </svg>
+                                <span>{{v.UploadedDate}}</span>
+                            </div>
+                            <div ng-if="hasFrames(v.VideoId)" class="frames-btn" ng-click="openFramesModal(v)">
+                                <i class="fa-regular fa-images"></i> Frames
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 🔹 Match Videos Tab -->
+        <div class="video-list" ng-if="VideosactiveTab === 'matchVideos'">
+            <div class="placeholder-message">Match Videos section coming soon...</div>
+        </div>
+
+        <!-- 🔹 Session Videos Tab -->
+        <div class="video-list" ng-if="VideosactiveTab === 'sessionVideos'">
+            <div class="placeholder-message">Session Videos section coming soon...</div>
+        </div>
+    </div>
+
+    <!-- Session Group Edit Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="title-row">
+                        <div class="iconusers"><i class="fa-solid fa-users"></i></div>
+                        <div class="title">Assign Players to Session</div>
+                    </div>
+                </div>
+                <div id="modalBody">
+                    <div class="card">
+                        <div class="form-group">
+                            <label class="label" for="sessionName">Session Name</label>
+                            <input class="input" id="sessionName" placeholder="Enter session name..." ng-model="sessiongroup" />
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="sessionDate">Session Date</label>
+                            <input class="input" id="sessionDate" type="date" ng-model="sessionDate" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label" for="sessionTime">Session Time</label>
+                            <input class="input" id="sessionTime" type="time" ng-model="sessionTime" />
+                        </div>
+                        <div class="list-card">
+                            <div class="list-header">
+                                Assign Players ({{selectedPlayers.length}} selected)
+                            </div>
+
+                            <div class="list" id="playersList">
+                                <div class="listrow" ng-repeat="player in CoachPlayerMappingMaster" ng-click="togglePlayerSelection(player)">
+                                    <input class="check" type="checkbox" id="player-{{player.PlayerId}}" ng-checked="selectedPlayers.includes(player.PlayerId)">
+                                    <label for="player-{{player.PlayerId}}" class="name">
+                                        {{player.PlayerName}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-wrap">
+                            <button class="btn btn-dark" data-bs-dismiss="modal">close</button>
+                            <button class="btn btn-success" ng-click="createSession()" ng-disabled="selectedPlayers.length == 0">Create Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Videos Upload Modal -->
+    <div class="modal fade bd-example-modal-lg" id="videouploadmodal" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Upload Multiple Videos</h4>
+                    <span class="close-btn" data-bs-dismiss="modal">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Group Dropdown -->
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Select Session</label>
+                                <select class="form-select" ng-model="groupmodel" ng-change="changeGroup(groupmodel)">
+                                    <option value="0">All Players</option>
+                                    <option ng-repeat="cs in CoachSessionGroups" value="{{cs.SessionId}}">{{cs.SessionName}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Player Dropdown -->
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Players</label>
+                                <select class="form-select" ng-model="selectedplayer">
+                                    <option value="">Select Player</option>
+                                    <option ng-repeat="p in CoachGroupPlayers" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Videos</label>
+                        <input type="file" id="videoInput" multiple accept="video/*" ng-model="videoInput" onchange="angular.element(this).scope().handleFiles(this.files)">
+                    </div>
+
+                    <div id="videoList">
+                        <div class="form-section" ng-repeat="video in videos track by $index">
+                            <div class="video-header">
+                                <div class="video-info">
+                                    <div class="video-title"><i class="fa-regular fa-circle-play"></i> <span>{{ video.name }}</span></div>
+                                    <div class="video-size">{{ (video.size / (1024 * 1024)).toFixed(2) }} MB</div>
+                                </div>
+
+                                <!-- Status section (only visible if uploading or uploaded/failed) -->
+                                <div class="video-status" ng-if="video.status">
+                                    <div class="data-loader" ng-show="video.status === 'Uploading...'">
+                                        <div class="spinner"></div>
+                                    </div>
+                                    <span ng-class="{'uploading': video.status === 'Uploading...','success': video.status === 'Uploaded','error': video.status === 'Failed'}">
+                                        {{ video.status }}
+                                    </span>
+                                </div>
+
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" ng-click="toggleEdit($index)">
+                                        {{ video.editing ? 'Cancel' : 'Edit' }}
+                                    </button>
+                                    <button class="btn btn-outline-danger" ng-click="removeVideo($index)">Remove</button>
+                                </div>
+                            </div>
+
+                            <div class="edit-form" id="edit-{{$index}}" ng-show="video.editing">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label>Video Display Name</label>
+                                            <input type="text" ng-model="video.displayName">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="fw-600">Category</label>
+                                            <select class="form-select" ng-model="video.Category">
+                                                <option value="Batting">Batting</option>
+                                                <option value="Bowling">Bowling</option>
+                                                <option value="WicketKeeper">WicketKeeper</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="fw-600">View</label>
+                                            <select class="form-select" ng-model="video.Viewselect">
+                                                <option value="Top">Top</option>
+                                                <option value="Front">Front</option>
+                                                <option value="Back">Back</option>
+                                                <option value="Side">Side</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="fw-600">Batter</label>
+                                            <select class="form-select" ng-model="selectedbatter">
+                                                <option value="">Select Player</option>
+                                                <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="fw-600">Bowler</label>
+                                            <select class="form-select" ng-model="selectedbowler">
+                                                <option value="">Select Player</option>
+                                                <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mt-3">Tags</h5>
+
+                                    <div class="col-lg-6" ng-repeat="tagField in ['Batting Type','Crease Movement','Stroke','Shot Connection','Speed','Length','Line','Beehive']">
+                                        <div class="form-group">
+                                            <label>{{tagField}}</label>
+                                            <div ng-show="tagField == 'Batting Type'">
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="exampleRadios1" value="LHB" ng-model="video['BattingType']">
+                                                    <label class="form-check-label" for="exampleRadios1">
+                                                        LHB
+                                                    </label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="exampleRadios2" value="RHB" ng-model="video['BattingType']">
+                                                    <label class="form-check-label" for="exampleRadios2">
+                                                        RHB
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Crease Moment Dropdown -->
+                                            <div ng-if="tagField === 'Crease Movement'">
+                                                <select class="form-select" ng-model="video['CreaseMoment']">
+                                                    <option ng-repeat="cm in CreaseMovementArray" value="{{cm.DisplayName}}">
+                                                        {{cm.DisplayName}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Stroke Dropdown -->
+                                            <div ng-if="tagField === 'Stroke'">
+                                                <select class="form-select" ng-model="video['Stroke']">
+                                                    <option ng-repeat="s in StrokeArray" value="{{s.DisplayName}}">
+                                                        {{s.DisplayName}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Shot Connection Dropdown -->
+                                            <div ng-if="tagField === 'Shot Connection'">
+                                                <select class="form-select" ng-model="video['ShotConnection']">
+                                                    <option ng-repeat="sc in ShotConnectionArray" value="{{sc.Description}}">
+                                                        {{sc.Description}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Text Inputs for remaining fields -->
+                                            <div ng-if="['Speed'].includes(tagField)">
+                                                <input type="text" class="form-control" ng-model="video[tagField]" placeholder="{{tagField}}">
+                                            </div>
+
+                                            <!-- Length Dropdown -->
+                                            <div ng-if="tagField === 'Length'">
+                                                <select class="form-select" ng-model="video['Length']">
+                                                    <option value="Yorker">Yorker</option>
+                                                    <option value="Full/half volley">Full/half volley</option>
+                                                    <option value="Length">Length</option>
+                                                    <option value="Back of length">Back of length</option>
+                                                    <option value="Short">Short</option>
+                                                    <option value="Full toss">Full toss</option>
+                                                    <option value="Back of length/Short">Back of length/Short</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Line Dropdown -->
+                                            <div ng-if="tagField === 'Line'">
+                                                <select class="form-select" ng-model="video['Line']">
+                                                    <option value="Wide Outside Off">Wide Outside Off</option>
+                                                    <option value="Wide Outside Leg">Wide Outside Leg</option>
+                                                    <option value="Outside Off">Outside Off</option>
+                                                    <option value="Outside Leg">Outside Leg</option>
+                                                    <option value="Wicket to Wicket">Wicket to Wicket</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Beehive Dropdown -->
+                                            <div ng-if="tagField === 'Beehive'">
+                                                <select class="form-select" ng-model="video['Beehive']">
+                                                    <option value="Above Stumps">Above Stumps</option>
+                                                    <option value="Below Stumps">Below Stumps</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary" ng-click="uploadVideosSequentially()">Upload All</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Videos Display Edit Modal -->
+    <div class="modal fade" id="editdetailModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content edit-tags-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit DisplayName</h5>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Video Display Name</label>
+                                <input type="text" ng-model="VideodetailforEdit.VideoName">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="fw-600">Category</label>
+                                <select class="form-select" ng-model="VideodetailforEdit.Category">
+                                    <option value="Batting">Batting</option>
+                                    <option value="Bowling">Bowling</option>
+                                    <option value="WicketKeeper">WicketKeeper</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="fw-600">View</label>
+                                <select class="form-select" ng-model="VideodetailforEdit.View">
+                                    <option value="Top">Top</option>
+                                    <option value="Front">Front</option>
+                                    <option value="Back">Back</option>
+                                    <option value="Side">Side</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" ng-click="saveVideoediteddetails()">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Frames Modal -->
+    <div class="modal fade" id="framesModal" data-bs-backdrop="static" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content video-analysis-modal">
+
+                <!-- 🔹 Modal Header -->
+                <div class="modal-header d-flex align-items-center justify-content-between py-2">
+                    <h5 class="modal-title" id="videoModalLabel">
+                        {{selectedVideo.VideoName}} - Frame Viewer
+                    </h5>
+
+                    <div class="header-actions d-flex align-items-center gap-2">
+                        <!-- Close button -->
+                        <span class="close-btn" data-bs-dismiss="modal" ng-click="closevideomodal()">&times;</span>
+                    </div>
+                </div>
+
+                <!-- 🔹 Modal Body -->
+                <div class="modal-body pt-1">
+                    <!-- Frame Navbar List -->
+                    <div class="d-flex align-items-center justify-content-between py-1">
+                        <div class="video-top-list">
+                            <div class="navbarlist">
+                                <div class="video-num"
+                                     ng-repeat="(i, v) in videoframes"
+                                     ng-click="selectFrame(v,'existcan')"
+                                     ng-class="{'active': selectedFrame.FrameId === v.FrameId}">
+                                    {{ ('F ' + (i + 1)) }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Comment button -->
+                        <div class="d-flex gap-2" ng-if="videoframes && videoframes.length > 0">
+                            <button class="tag-btn position-relative" ng-click="DeleteFrame(v)" data-tooltip-left="Delete Frame">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <button class="tag-btn position-relative" ng-click="openFrameComments()" data-tooltip-left="Comment Inbox">
+                                <i class="fa-solid fa-comment"></i>
+                                <span class="badge-count" ng-if="ExistingcommentsCopy.length > 0">
+                                    {{ ExistingcommentsCopy.length }}
+                                </span>
+                            </button>
+                        </div>
+
+
+                    </div>
+                    <!-- Canvas -->
+                    <div id="cont-box" class="text-center">
+                        <canvas id="existcan" crossOrigin="anonymous" class="drawing-canvasframe drawing-image"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  Videos and Picture drawing Modal -->
+    <div class="modal fade" id="videoModal" data-bs-backdrop="static" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" id="modal-xl" role="document">
+            <div class="modal-content video-analysis-modal">
+                <div class="modal-header d-flex justify-content-between align-items-center py-2 position-relative">
+
+                    <!-- LEFT -->
+                    <h5 class="modal-title">
+                        {{ isDrawingMode ? 'Frames List — Analyze Each Frame' : 'Available Videos' }}
+                    </h5>
+
+                    <!-- RIGHT -->
+                    <span class="close-btn" data-bs-dismiss="modal" ng-click="closevideomodal()">&times;</span>
+
+                </div>
+
+                <div class="modal-body pt-2">
+                    <div ng-show="!isDrawingMode">
+                        <!-- Top bar for video numbers -->
+                        <div class="video-top-list d-none">
+                            <div class="navbarlist">
+                                <div class="video-num"
+                                     ng-repeat="(i, v) in uploadedVideos"
+                                     ng-click="selectVideo(v)"
+                                     ng-class="{'active': selectedVideo === v}">
+                                    {{ ('V ' + (i + 1))}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main video area -->
+                        <div class="video-analysis-container">
+                            <video class="main-video" id="videoPlayer" controls autoplay crossOrigin="anonymous" controlslist="nofullscreen novolume"
+                                   ng-if="selectedVideo"
+                                   ng-src="{{ selectedVideo.VideoURL }}" muted>
+                            </video>
+
+                            <!-- Left overlay (bowler tags) -->
+                            <div class="video-overlay left-overlay">
+                                <div class="d-flex justify-content-end">
+                                    <i class="fa fa-edit edit-icon" ng-click="openTagEditor('bowler')"></i>
+                                </div>
+                                <div class="overlay-item">Speed<br><span>{{ selectedVideo.Speed }}</span></div>
+                                <div class="overlay-item">Length<br><span>{{ selectedVideo.Length }}</span></div>
+                                <div class="overlay-item">Line<br><span>{{ selectedVideo.Line }}</span></div>
+                                <div class="overlay-item">Beehive<br><span>{{ selectedVideo.Beehive }}</span></div>
+                                <div class="overlay-item">Bowler<br><span>{{ selectedVideo.Bowler }}</span></div>
+                            </div>
+
+                            <!-- Right overlay (batter tags) -->
+                            <div class="video-overlay right-overlay">
+                                <div class="d-flex justify-content-start">
+                                    <i class="fa fa-edit edit-icon" ng-click="openTagEditor('batter')"></i>
+                                </div>
+                                <div class="overlay-item">Batting Type<br><span>{{ selectedVideo.BatType }}</span></div>
+                                <div class="overlay-item">Crease Movement<br><span>{{ selectedVideo.CreaseMoment }}</span></div>
+                                <div class="overlay-item">Stroke<br><span>{{ selectedVideo.Stroke }}</span></div>
+                                <div class="overlay-item">Shot Connection<br><span>{{ selectedVideo.ShotConnection }}</span></div>
+                                <div class="overlay-item">Batter<br><span>{{ selectedVideo.Batter }}</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drawing Canvas Container -->
+                    <div class="drawing-container" ng-show="isDrawingMode">
+                        <!-- Canvas overlay -->
+                        <div class="video-top-list">
+                            <div class="navbarlist">
+                                <div class="video-num" ng-repeat="(i, v) in videoframes" ng-click="selectFrame(v,'can')" ng-class="{'active': selectedFrame.FrameId === v.FrameId}">
+                                    {{ ('F ' + (i + 1)).slice(-3) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cont-box" style="height:80vh;">
+                            <canvas id="can" class="drawing-canvas drawing-image" crossOrigin="anonymous" style="position: absolute;z-index: 3"></canvas>
+                            <canvas id="tempcan" class="drawing-canvas drawing-image" crossOrigin="anonymous" style="position: absolute;z-index: 2;"></canvas>
+                        </div>
+
+                        <!-- Drawing Tools - LEFT SIDE like reference -->
+                        <div class="drawing-tools overlay-toolbar" id="drawingTools">
+                            <div class="tool-button active" id="penTool" data-tooltip="Draw">
+                                <i class="fa-solid fa-pencil"></i>
+                            </div>
+
+                            <div class="tool-button" id="rectangleTool" data-tooltip="Rectangle">
+                                <i class="fa-regular fa-rectangle-wide"></i>
+                            </div>
+
+                            <div class="tool-button" id="circleTool" data-tooltip="Circle">
+                                <i class="fa-regular fa-circle"></i>
+                            </div>
+
+                            <div class="tool-button" id="arrowTool" data-tooltip="Arrow">
+                                <i class="fa-light fa-arrow-pointer"></i>
+                            </div>
+
+                            <div class="tool-button text-tool" id="textTool" data-tooltip="Text">
+                                <i class="fa-light fa-text"></i>
+                            </div>
+
+                            <div class="tool-button color-tool" id="colorTool" data-tooltip="Color">
+                                <div class="color-preview" id="colorPreview" style="background: #FFFF00;"></div>
+                            </div>
+
+                            <div class="tool-button" id="brushSizeTool" data-tooltip="Brush Size">
+                                <i class="fa-solid fa-circle-dot"></i>
+                            </div>
+
+                            <div class="tool-button close-tool" id="closeTool" data-tooltip="Clear Drawing" ng-click="clearCurrentFrameDrawing('can')">
+                                <i class="fa-solid fa-xmark"></i>
+                            </div>
+
+                            <div class="tool-button" id="undoBtn" data-tooltip="Undo">
+                                <i class="fa-solid fa-arrow-turn-left"></i>
+                            </div>
+                            <div class="tool-button" id="redoBtn" data-tooltip="Redo">
+                                <i class="fa-solid fa-arrow-turn-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- Color Panel -->
+                        <div class="color-panel" id="colorPanel">
+                            <div class="color-grid">
+                                <div class="color-option" data-color="#FFFF00" style="background: #FFFF00;"></div>
+                                <div class="color-option" data-color="#FF0000" style="background: #FF0000;"></div>
+                                <div class="color-option" data-color="#00FF00" style="background: #00FF00;"></div>
+                                <div class="color-option" data-color="#0000FF" style="background: #0000FF;"></div>
+                                <div class="color-option" data-color="#FFFFFF" style="background: #FFFFFF;"></div>
+                                <div class="color-option" data-color="#000000" style="background: #000000;"></div>
+                                <div class="color-option" data-color="#FF00FF" style="background: #FF00FF;"></div>
+                                <div class="color-option" data-color="#00FFFF" style="background: #00FFFF;"></div>
+                                <div class="color-option" data-color="#FFA500" style="background: #FFA500;"></div>
+                                <div class="color-option" data-color="#800080" style="background: #800080;"></div>
+                            </div>
+                            <input type="color" class="color-custom" id="customColor" value="#FFFF00">
+                        </div>
+
+                        <!-- Width Panel -->
+                        <div class="width-panel" id="widthPanel">
+                            <div class="width-label">Brush Size: <span id="widthValue">1</span>px</div>
+                            <input type="range" class="width-slider" id="widthSlider" min="1" max="30" value="1">
+                            <div class="width-preview">
+                                <div class="width-dot" id="widthDot" style="width: 10px; height: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Text Panel -->
+                        <div class="text-panel" id="textPanel">
+                            <input type="text" class="text-input" id="textInput" placeholder="Enter text...">
+                            <div class="width-label">Font Size: <span id="textSizeValue">14</span>px</div>
+                            <input type="range" class="text-size-slider" id="textSizeSlider" min="8" max="72" value="14">
+
+                            <div class="text-style-options">
+                                <button class="text-style-btn" id="boldBtn">
+                                    <strong>B</strong>
+                                </button>
+                                <button class="text-style-btn" id="italicBtn">
+                                    <em>I</em>
+                                </button>
+                            </div>
+
+                            <div class="text-outline-option">
+                                <input type="checkbox" class="text-outline-checkbox" id="textOutline">
+                                <label for="textOutline" style="color:white !important;">Text Outline</label>
+                            </div>
+
+                            <div class="text-actions">
+                                <button class="text-btn text-btn-cancel" id="cancelTextBtn">Cancel</button>
+                                <button class="text-btn text-btn-apply" id="applyTextBtn">Add Text</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Always-visible overlay buttons -->
+                    <div class="right-overlay-buttons">
+                        <button class="tag-btn"
+                                ng-click="toggleDrawingMode($event)"
+                                data-tooltip-left="{{ isDrawingMode ? 'View Video Frame' : 'Annotate the Frame' }}"
+                                tabindex="-1">
+                            <i class="fa-solid" ng-class="isDrawingMode ? 'fa-circle-video' : 'fa-pen-circle'"></i>
+                        </button>
+                        <button class="tag-btn" ng-click="openComments()" data-tooltip-left="Give Comments here">
+                            <i class="fa-solid fa-comment"></i>
+                            <!-- Notification badge -->
+                            <span class="badge-count" ng-if="ExistingcommentsCopy.length > 0">
+                                {{ ExistingcommentsCopy.length }}
+                            </span>
+                        </button>
+                        <div class="tag-btn" id="downloadBtn" ng-show="isDrawingMode" data-tooltip-left="Download" ng-click="downloadCanvasImage()">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-none">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal" ng-click="closevideomodal()">Close</button>
+                    @*<button type="button" class="btn btn-success" ng-if="isDrawingMode" ng-click="uploadAllFramesToServer('can')">SaveAll</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Videos Tags Eidt Modal -->
+    <div class="modal fade" id="editTagsModal" data-bs-backdrop="static" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content edit-tags-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Tags</h5>
+                    <span class="close-btn" data-bs-dismiss="modal">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Bowler Fields -->
+                    <div class="row">
+                        <h4 class="mb-3">Batter Tags</h4>
+                        <div class="col-lg-6" ng-repeat="edittagField in ['Batter','Batting Type','Crease Movement','Stroke','Shot Connection']">
+                            <div class="form-group">
+                                <label>{{edittagField}}</label>
+                                <!-- Crease Moment Dropdown -->
+                                <div ng-if="edittagField === 'Batter'">
+                                    <select class="form-select" ng-model="editableTags.Batter">
+                                        <option value="">Select Player</option>
+                                        <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                    </select>
+                                </div>
+                                <div ng-if="edittagField == 'Batting Type'">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="exampleRadios" id="LHBID" value="LHB" ng-model="editableTags.BatType">
+                                        <label class="form-check-label" for="LHBID">
+                                            LHB
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="exampleRadios" id="RHBID" value="RHB" ng-model="editableTags.BatType">
+                                        <label class="form-check-label" for="RHBID">
+                                            RHB
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Crease Moment Dropdown -->
+                                <div ng-if="edittagField === 'Crease Movement'">
+                                    <select class="form-select" ng-model="editableTags.CreaseMoment">
+                                        <option ng-repeat="cm in CreaseMovementArray" value="{{cm.DisplayName}}">
+                                            {{cm.DisplayName}}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- Stroke Dropdown -->
+                                <div ng-if="edittagField === 'Stroke'">
+                                    <select class="form-select" ng-model="editableTags.Stroke">
+                                        <option ng-repeat="s in StrokeArray" value="{{s.DisplayName}}">
+                                            {{s.DisplayName}}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <!-- Shot Connection Dropdown -->
+                                <div ng-if="edittagField === 'Shot Connection'">
+                                    <select class="form-select" ng-model="editableTags.ShotConnection">
+                                        <option ng-repeat="sc in ShotConnectionArray" value="{{sc.Description}}">
+                                            {{sc.Description}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="mt-2">Bowler Tags</h4>
+                        <div class="col-lg-6" ng-repeat="edittagField in ['Bowler','Speed','Length','Line','Beehive']">
+                            <label>{{edittagField}}</label>
+
+                            <div class="form-group">
+                                <!-- Length Dropdown -->
+                                <div ng-if="edittagField === 'Bowler'">
+                                    <select class="form-select" ng-model="editableTags.Bowler">
+                                        <option value="">Select Player</option>
+                                        <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                    </select>
+                                </div>
+
+                                <!-- Text Inputs for remaining fields -->
+                                <div ng-if="['Speed'].includes(edittagField)">
+                                    <input type="text" class="form-control" ng-model="editableTags[edittagField]" placeholder="{{edittagField}}">
+                                </div>
+
+                                <!-- Length Dropdown -->
+                                <div ng-if="edittagField === 'Length'">
+                                    <select class="form-select" ng-model="editableTags['Length']">
+                                        <option value="Yorker">Yorker</option>
+                                        <option value="Full/half volley">Full/half volley</option>
+                                        <option value="Length">Length</option>
+                                        <option value="Back of length">Back of length</option>
+                                        <option value="Short">Short</option>
+                                        <option value="Full toss">Full toss</option>
+                                        <option value="Back of length/Short">Back of length/Short</option>
+                                    </select>
+                                </div>
+
+                                <!-- Line Dropdown -->
+                                <div ng-if="edittagField === 'Line'">
+                                    <select class="form-select" ng-model="editableTags['Line']">
+                                        <option value="Wide Outside Off">Wide Outside Off</option>
+                                        <option value="Wide Outside Leg">Wide Outside Leg</option>
+                                        <option value="Outside Off">Outside Off</option>
+                                        <option value="Outside Leg">Outside Leg</option>
+                                        <option value="Wicket to Wicket">Wicket to Wicket</option>
+                                    </select>
+                                </div>
+
+                                <!-- Beehive Dropdown -->
+                                <div ng-if="edittagField === 'Beehive'">
+                                    <select class="form-select" ng-model="editableTags['Beehive']">
+                                        <option value="Above Stumps">Above Stumps</option>
+                                        <option value="Below Stumps">Below Stumps</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" ng-click="saveTags()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Comments Modal -->
+    <div class="modal fade" id="commentsModal" data-bs-backdrop="static" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content edit-tags-modal">
+                <div class="modal-body">
+                    <!-- Header -->
+                    <div class="header">
+                        <div class="header-content">
+                            <div class="d-flex gap-2">
+                                <div class="header-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h1>Comment section</h1>
+                                    <p>Share your thoughts with text or audio</p>
+                                </div>
+                            </div>
+                            <span class="close-btn" data-bs-dismiss="modal" ng-click="closecommentmodal()">&times;</span>
+                        </div>
+                    </div>
+                    <hr />
+
+                    <!-- Normal Input UI -->
+                    <div id="normalInput" class="input-container">
+                        <textarea class="message-input" id="messageInput" placeholder="Type a message" rows="1" ng-model="newComment" ng-keydown="checkEnter($event,newComment)"></textarea>
+
+                        <button class="icon-btn mic" id="micBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" />
+                            </svg>
+                        </button>
+
+                        <button class="icon-btn primary hidden" id="sendTextBtn" ng-click="sendTextComment(newComment)">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Recording UI -->
+                    <div id="recordingInput" class="input-container recording-ui hidden">
+                        <button class="icon-btn delete" id="deleteBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6" />
+                            </svg>
+                        </button>
+
+                        <button class="icon-btn secondary" id="playPauseBtn">
+                            <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+                            </svg>
+                            <svg id="playIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </button>
+
+                        <div class="waveform" id="waveform"></div>
+
+                        <div class="timer" id="timer">0:00</div>
+
+                        <button class="icon-btn red" id="stopMicBtn">
+                            <span class="pulse-ring" id="pulseRing"></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" />
+                            </svg>
+                        </button>
+
+                        <button class="icon-btn primary hidden" id="sendAudioBtn" ng-click="saveComments()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <hr />
+                    <!--Exist Comments List -->
+                    <div class="comments-card">
+                        <div class="comments-header">
+                            <h2>{{ExistingcommentsCopy.length}} {{ExistingcommentsCopy.length === 1 ? 'Saved Comment' : 'Saved Comments'}}</h2>
+                        </div>
+                        <div class="empty-state" ng-if="ExistingcommentsCopy.length === 0">
+                            <div class="empty-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <p class="empty-text">No comments yet. Be the first to comment!</p>
+                        </div>
+
+                        <div id="commentsList">
+                            <div class="comment-item" ng-repeat="c in ExistingcommentsCopy">
+                                <div class="comment-avatar">{{ getInitials(c.userName) }}</div>
+                                <div class="comment-content">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">{{c.userName}}</span>
+                                        <span class="comment-time">{{formatTimeAgo(c.createdAt)}}</span>
+                                    </div>
+
+                                    <div ng-if="c.type === 'text'">
+                                        <div ng-if="!c.isEditing" class="comment-text">
+                                            <span>{{c.content}}</span>
+                                        </div>
+                                        <div ng-if="!c.isEditing" class="commenteditdel">
+                                            <div ng-click="editComment(c)"><i class="fa fa-edit"></i></div>
+                                            <div class="audio-delete-btn" ng-click="removeComment(c,'text')"><i class="fa fa-trash"></i></div>
+                                        </div>
+
+                                        <div ng-if="c.isEditing">
+                                            <textarea ng-model="c.editedContent" class="form-control mb-2" ng-keydown="checkEnter($event,c.editedContent,c.id)"></textarea>
+                                            <button class="btn btn-sm btn-success" ng-click="sendTextComment(c.editedContent,c.id)">Save</button>
+                                            <button class="btn btn-sm btn-secondary" ng-click="cancelEdit(c)">Cancel</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="audio-player" ng-if="c.type === 'audio'">
+                                        <button class="audio-play-btn" ng-click="toggleAudio($event, c)">
+                                            <!-- Play Icon -->
+                                            <svg ng-if="!c.isPlaying" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                 viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                                            </svg>
+
+                                            <!-- Pause Icon -->
+                                            <svg ng-if="c.isPlaying" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                 viewBox="0 0 24 24" fill="currentColor">
+                                                <rect x="6" y="4" width="4" height="16"></rect>
+                                                <rect x="14" y="4" width="4" height="16"></rect>
+                                            </svg>
+                                        </button>
+
+                                        <div class="audio-progress">
+                                            <div class="audio-progress-bar">
+                                                <div class="audio-progress-fill" style="width: {{c.progress}}%"></div>
+                                            </div>
+                                            <div class="audio-time">{{formatTime(c.currentTime)}} / {{formatTime(c.duration)}}</div>
+                                        </div>
+
+                                        <audio ng-src="{{c.content}}" preload="metadata"></audio>
+                                        <div class="audio-delete-btn" ng-click="removeComment(c,'audio')">
+                                            <i class="fa fa-trash"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-none">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal" ng-click="closecommentmodal()">cancel</button>
+                    @*<button type="button" class="btn btn-success" ng-click="saveComments()" ng-show="!isDrawingMode" ng-disabled="copiedcomments.length == 0">save</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).on('keydown', function (e) {
+        if (e.key === "Enter") {
+            // If any modal is currently visible, stop Enter key default action
+            if ($('.modal.show').length > 0) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        }
+    });
+
+</script>
+

@@ -1,0 +1,88 @@
+﻿
+@{ ViewBag.Title = "TMS Login";
+                Layout = "~/Views/Shared/_LoginLayout.cshtml"; }
+<div class="d-lg-flex align-items-center login-bg" ng-controller="LoginController" ng-init="pageLoad()">
+    <div class="col-lg-4 login-info text-center">
+
+    </div>
+    @*<div class="Kadamba-logo">
+
+            <img src="~/Content/images/kadambalogo.png" width="100" alt="Alternate Text" />
+        </div>*@
+
+    @*<img src="~/Content/images/tncaLogo.png" style=" position: absolute; top: 53px; left: 118px;"/>*@
+    <div class="col-lg-8 pt-lg-0 pt-5">
+        <div class="kSCA-logo">
+            <img src="~/Content/images/kscalogo.png" class="me-2" width="70" alt="Alternate Text" />
+            <img src="~/Content/images/kadambalogo.png" width="100" alt="Alternate Text" />
+        </div>
+        <div class="d-flex justify-content-center">
+
+            <div>
+
+                <h6 class="text-center fs-5 fw-600 app-text-color-100 pb-4">Account Login</h6>
+                <div class="login-form pt-3">
+                    <div class="from-group">
+                        <label class="form-label" for="uname">Username</label>
+                        <input type="text" class="form-control form-user" id="username" ng-model="username">
+                    </div>
+                    <div class="from-group">
+                        <label class="form-label" for="PSW">Password</label>
+                        <input type="password" class="form-control form-eye" id="password" ng-model="password">
+                    </div>
+                    @*<div class="text-end fs-7"> <a href="#">Forgot Password ?</a></div>*@
+                    <div class="text-center fs-7 text-danger" ng-show="loginStatus.result=='Failed'">Error Login User!</div>
+                    <div id="login">
+                        <button type="button" class="btn btn-sm btn-primary" name="ur-btn" ng-click="login()">Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(".menu-slide").click(function () {
+            $(".app-wrapper").toggleClass("app-wrapper-padd");
+            $(".app-side-menu").toggleClass("side-w");
+            $(".menu-slide").toggleClass("menu-active");
+        });
+    });
+    jQuery(document).ready(function ($) {
+        var alterClass = function () {
+            var ww = document.body.clientWidth;
+            if (ww < 991) {
+                $('.app-side-menu').addClass('offcanvas');
+            } else if (ww >= 992) {
+                $('.app-side-menu').removeClass('offcanvas');
+            };
+        };
+        $(window).resize(function () {
+            alterClass();
+        });
+        //Fire it when the page first loads:
+        alterClass();
+    });
+
+
+
+
+
+
+
+    //   function myFunction() {
+    //     var uname = document.getElementById("username") ;
+    //     var pwd = document.getElementById("password")  ;
+    //     uname.value == ' ' ;
+    //     pwd.value == ' ';
+    // }
+    //Reset Inputfield code.
+    function clearFunc() {
+        document.getElementById("email").value = "";
+        document.getElementById("pwd1").value = "";
+    }
+</script>
+
+
+

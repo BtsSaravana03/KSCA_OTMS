@@ -1,0 +1,1286 @@
+﻿
+:root {
+    --bs-theme-font-family: 'Poppins', sans-serif;
+    --bs-widget-bg-color: #EDF2F4;
+    /*kadai-card-box*/
+    --bs-kadai-card-bg: #ffffff;
+    --bs-kadai-card-shadow: 0px 4px 50px rgba(0, 0, 0, 0.08);
+    --bs-kadai-card-radius: 1rem;
+    --bs-kadai-card-table-head: #F6F8F9;
+    --bs-kadai-card-table-head-radius: 0.5rem;
+    --bs-kadai-card-table-border: #F6F8F9;
+    /*kadai-widget-theme*/
+    --bs-kadai-slider-bg: #04378b;
+    --bs-kadai-slider-List-bg: rgba(15, 21, 29, 16%);
+    --bs-kadai-slider-List-hover-bg: rgba(15, 21, 29, 30%);
+    --bs-kadai-header-bg: #F5F8FA;
+    --bs-kadai-text-color: #2B2D42;
+    --bs-kadai-text-color-100: #656880;
+    --bs-kadai-text-color-200: #575B81;
+    --bs-kadai-ball-color: #74768c;
+    --bs-kadai-blue: #0d6efd;
+    --bs-kadai-indigo: #6610f2;
+    --bs-kadai-purple: #6f42c1;
+    --bs-kadai-pink: #d63384;
+    --bs-kadai-red: #dc3545;
+    --bs-kadai-orange: #fd7e14;
+    --bs-kadai-yellow: #ffc107;
+    --bs-kadai-green: #198754;
+    --bs-kadai-teal: #20c997;
+    --bs-kadai-cyan: #0dcaf0;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+}
+
+.kadai {
+    background-color: var(--bs-widget-bg-color);
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    line-height: 1.5;
+    font-family: var(--bs-theme-font-family);
+    font-size: 0.93rem;
+    overflow-x: hidden;
+}
+
+    .kadai .kadai-container {
+        margin-right: auto;
+        margin-left: auto;
+        width: 100%;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    /*kadai theme css*/
+    .kadai.kadai-widget-theme {
+        --bs-widget-header-bg-color: var(--bs-kadai-header-bg);
+        --bs-widget-header-text-color: var(--bs-kadai-header-text-color);
+        --bs-widget-text-color: var(--bs-kadai-text-color);
+        --bs-widget-ball-color: var(--bs-kadai-ball-color);
+    }
+        /*scoreboard css*/
+        .kadai.kadai-widget-theme > .kadai-header {
+            background-color: var(--bs-widget-header-bg-color);
+            color: #fff;
+            padding: 3rem 0rem 7rem 0rem;
+            position: relative;
+        }
+
+            .kadai.kadai-widget-theme > .kadai-header .teamlogo-left {
+                position: absolute;
+                top: -2rem;
+                left: -2rem;
+                height: 400px;
+                opacity: 6%;
+                z-index: 0;
+            }
+
+            .kadai.kadai-widget-theme > .kadai-header .teamlogo-right {
+                position: absolute;
+                top: -2rem;
+                right: -2rem;
+                height: 400px;
+                opacity: 6%;
+                z-index: 0;
+            }
+
+            .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+                padding-bottom: 0.7rem;
+                position: relative;
+                z-index: 1;
+            }
+
+                .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box {
+                    
+                    display: flex;
+                    align-items: center;
+                    gap: 1.5rem;
+                }
+
+                    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-logo {
+                        width: 148px;
+                        height: 139px;
+                    }
+
+                    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-name {
+
+                        font-size: clamp(0.83rem, 1.1vw, 1.25rem);
+                        font-weight: 500;
+                        text-transform: uppercase;
+                    }
+
+                    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-score {
+                        font-size: clamp(1.2rem, 1.7vw, 2.25rem);
+                        font-weight: 500;
+                        color: rgba(255, 255, 255, 80%);
+                        line-height: 1.2;
+                    }
+
+                    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-overs {
+                        font-size: clamp(0.8rem, 0.9vw, 1rem);
+                        color: rgba(255, 255, 255, 67%);
+                    }
+
+                .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .kadai-vs {
+                    width: 28%;
+                }
+
+                    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .kadai-vs .vs-circle {
+                        width: 40px;
+                        height: 40px;
+                        font-size: 1rem;
+                        line-height: 42px;
+                        text-align: center;
+                        color: var(--bs-widget-text-color);
+                        background-color: #fff;
+                        border-radius: 100vmax;
+                        font-weight: 600;
+                        margin-left: auto;
+                        margin-right: auto;
+                        box-shadow: 0px 0px 60px rgba(255, 255, 255, 0.88);
+                    }
+
+            .kadai.kadai-widget-theme > .kadai-header .match-status {
+                font-size: clamp(0.88rem, 1.1vw, 1.25rem);
+                font-weight: 500;
+            }
+
+            .kadai.kadai-widget-theme > .kadai-header .match-venue {
+                font-size: 0.875rem;
+                color: rgba(255, 255, 255, 67%);
+                padding-top: 0.3rem;
+            }
+
+    .kadai .kadai-card-box {
+        background-color: var(--bs-kadai-card-bg);
+        padding: 1.5rem;
+        box-shadow: var(--bs-kadai-card-shadow);
+        border-radius: var(--bs-kadai-card-radius);
+        margin-bottom: 1rem;
+    }
+
+        .kadai .kadai-card-box > .match-info-flex {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1fr 1fr;
+        }
+
+.kadai-match-info {
+    position: relative;
+    margin-top: -5rem;
+}
+
+/*table css*/
+.kadai.kadai-widget-theme .kadai-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .kadai.kadai-widget-theme .kadai-table thead th {
+        text-align: center;
+        font-size: clamp(0.88rem, 0.9vw, 0.9rem);
+        font-weight: 400;
+        color: var(--bs-kadai-text-color-200);
+        background-color: var(--bs-kadai-card-table-head);
+        padding: 0.45rem 0.4rem;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td {
+        text-align: center;
+        font-size: clamp(0.87rem, 1vw, 1rem);
+        padding: 0.7rem 0.4rem;
+        color: var(--bs-widget-text-color);
+        border-bottom: 1px solid var(--bs-kadai-card-table-border);
+        vertical-align: middle;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody tr:last-child td {
+        border-bottom: transparent !important;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody .tractive > td {
+        color: var( --bs-widget-header-bg-color);
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td .payer-out-info {
+        font-size: 0.8rem;
+        font-weight: normal !important;
+        color: var(--bs-kadai-text-color-100);
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td .payer-box {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+        .kadai.kadai-widget-theme .kadai-table tbody td .payer-box .player-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 100vmax;
+        }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td .replay-btn svg {
+        color: var(--bs-widget-header-bg-color);
+        width: 20px;
+        height: 20px;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table thead th:first-child {
+        border-top-left-radius: var(--bs-kadai-card-table-head-radius);
+        border-bottom-left-radius: var(--bs-kadai-card-table-head-radius);
+        text-align: left;
+        padding-left: 1.2rem;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table thead th:last-child {
+        border-top-right-radius: var(--bs-kadai-card-table-head-radius);
+        border-bottom-right-radius: var(--bs-kadai-card-table-head-radius);
+        padding-right: 1rem;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td:first-child {
+        text-align: left;
+        padding-left: 1.2rem;
+        font-weight: 600;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table tbody td:last-child {
+        padding-right: 1rem;
+    }
+/*kadai tab css*/
+.kadai.kadai-widget-theme .kadai-tab {
+    display: flex;
+    overflow-x: auto;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    gap: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+    .kadai.kadai-widget-theme .kadai-tab > .kadai-item {
+        padding-bottom: 0.4rem;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        font-size: clamp(1.1rem, 1.1vw, 1.5rem);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+        .kadai.kadai-widget-theme .kadai-tab > .kadai-item:hover, .kadai.kadai-widget-theme .kadai-tab > .active {
+            border-bottom: 3px solid var( --bs-widget-header-bg-color);
+        }
+
+.kadai.kadai-widget-theme .team-total {
+    background-color: var(--bs-kadai-card-table-head);
+    border-radius: var(--bs-kadai-card-table-head-radius);
+    padding: 0.6rem 1rem;
+    font-size: clamp(1.1rem, 1.1vw, 1.2rem);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.kadai.kadai-widget-theme .kadai.kadai-widget-theme .team-info {
+    font-size: 0.8rem;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    padding: 0.6rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.kadai.kadai-widget-theme .match-tab-box {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.kadai.kadai-widget-theme .match-tab {
+    border: 1px solid var( --bs-widget-header-bg-color);
+    border-radius: 90vmax;
+    overflow: hidden;
+    display: flex;
+}
+
+    .kadai.kadai-widget-theme .match-tab .match-link {
+        padding: 0.5rem 1rem;
+        border: 0;
+        text-decoration: none;
+        color: var( --bs-widget-header-bg-color);
+        font-size: clamp(0.87rem, 0.9vw, 1rem);
+        min-width: 100px;
+        text-align: center;
+    }
+
+        .kadai.kadai-widget-theme .match-tab .match-link.active {
+            background-color: var( --bs-widget-header-bg-color);
+            border-radius: 100vmax;
+            color: #fff;
+        }
+
+.kadai.kadai-widget-theme .over-box .over-head {
+    display: flex;
+    align-items: center;
+    color: var(--bs-widget-text-color);
+    font-weight: 600;
+    padding: 1.3rem 1rem 0.6rem 1rem;
+    font-size: clamp(1rem, 1vw, 1.3rem);
+}
+
+.kadai.kadai-widget-theme .over-box .over-ball {
+    background-color: var(--bs-kadai-card-table-head);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem;
+    border-radius: var(--bs-kadai-card-table-head-radius);
+    font-size: 0.87rem;
+    margin-bottom: 0.8rem;
+}
+
+    .kadai.kadai-widget-theme .over-box .over-ball .ball-run {
+        width: 28px;
+        height: 28px;
+        text-align: center;
+        line-height: 28px;
+        border-radius: 100vmax;
+        font-size: 1rem;
+        background-color: var(--bs-widget-ball-color);
+        color: #fff;
+    }
+
+.kadai.kadai-widget-theme .ball-four-six {
+    background-color: var( --bs-widget-header-bg-color) !important;
+}
+
+.kadai.kadai-widget-theme .over-box .over-ball .ball-number {
+    margin-top: 0.5rem;
+    line-height: 1;
+    font-weight: 500;
+    font-size: 0.83rem;
+}
+
+.kadai.kadai-widget-theme .over-box .over-ball .ball-info {
+    font-size: clamp(0.78rem, 0.8vw, 0.9rem);
+}
+
+.kadai.kadai-widget-theme .over-box .ball-wicket {
+    background-color: var(--bs-widget-header-bg-color) !important;
+    color: #fff;
+}
+
+    .kadai.kadai-widget-theme .over-box .ball-wicket .ball-run {
+        background-color: #fff !important;
+        color: var(--bs-widget-text-color);
+    }
+
+.kadai.kadai-widget-theme .team-player-box {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    padding-top: 1rem;
+}
+
+    .kadai.kadai-widget-theme .team-player-box > .player-info {
+        background-color: var(--bs-kadai-card-table-head);
+        border-radius: var(--bs-kadai-card-table-head-radius);
+        padding: 0.6rem 1rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+        .kadai.kadai-widget-theme .team-player-box > .player-info > .player-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 100vmax;
+        }
+
+        .kadai.kadai-widget-theme .team-player-box > .player-info > .player-name {
+            color: var(--bs-widget-text-color);
+            font-weight: 500;
+            font-size: clamp(1rem, 1vw, 1.1rem);
+        }
+
+.kadai.kadai-widget-theme .from-col-box {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+.kadai.kadai-widget-theme .form-control, .kadai.kadai-widget-theme .form-search {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    -moz-padding-start: calc(0.75rem - 3px);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+}
+
+.kadai.kadai-widget-theme .form-select {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 2.25rem 0.6rem 0.75rem;
+    -moz-padding-start: calc(0.75rem - 3px);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-search {
+    background-image: url("data:image/svg+xml,%3Csvg version='1.1' id='Capa_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' viewBox='0 0 487.95 487.95' fill='%231B254B' xml:space='preserve'%3E%3Cg%3E%3Cg%3E%3Cpath d='M481.8,453l-140-140.1c27.6-33.1,44.2-75.4,44.2-121.6C386,85.9,299.5,0.2,193.1,0.2S0,86,0,191.4s86.5,191.1,192.9,191.1 c45.2,0,86.8-15.5,119.8-41.4l140.5,140.5c8.2,8.2,20.4,8.2,28.6,0C490,473.4,490,461.2,481.8,453z M41,191.4 c0-82.8,68.2-150.1,151.9-150.1s151.9,67.3,151.9,150.1s-68.2,150.1-151.9,150.1S41,274.1,41,191.4z'/%3E%3C/g%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    padding: 0.6rem 2.25rem 0.6rem 0.75rem !important;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+}
+
+.kadai.kadai-widget-theme .form-select:focus, .kadai.kadai-widget-theme .form-control:focus {
+    outline: 0;
+    border: 1px solid #989da2;
+}
+
+.kadai.kadai-widget-theme .wagon-wheel-box {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+}
+
+    .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box {
+        width: 100%;
+        position: relative;
+    }
+
+        .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box .side-btn-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+            .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box .side-btn-box > .side-btn {
+                width: 100%;
+                border: 1px solid var(--bs-widget-header-bg-color);
+                padding: 0.9rem 1rem;
+                color: var(--bs-widget-header-bg-color);
+                background-color: #fff;
+                font-size: clamp(0.875rem, 0.9vw, 1.1rem);
+                font-weight: 400;
+                border-radius: var(--bs-kadai-card-table-head-radius);
+                cursor: pointer;
+            }
+
+                .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box .side-btn-box > .side-btn:hover, .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box .side-btn-box > .side-btn.active {
+                    background-color: var(--bs-widget-header-bg-color);
+                    color: #fff;
+                }
+
+    .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-runs-box {
+        display: grid;
+        gap: 0.5rem;
+        grid-template-columns: 1fr 1fr;
+    }
+
+        .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-runs-box > .run-btn {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--bs-kadai-card-table-head-radius);
+            font-size: clamp(0.85rem, 0.9vw, 1rem);
+            cursor: pointer;
+            border: 0;
+            color: #fff;
+        }
+
+            .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-runs-box > .run-btn span {
+                position: relative;
+                margin-left: 0.4rem;
+                background-color: rgba(0, 0, 0, 30%);
+                padding: 0.3rem 0.7rem;
+                border-radius: 10px;
+            }
+
+.kadai.kadai-widget-theme .match-list-box {
+    background-color: var(--bs-kadai-card-table-head);
+    padding: 1rem;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 25% 75%;
+    align-items: center;
+    margin-bottom: 1.3rem;
+    cursor: pointer;
+    border-radius: var(--bs-kadai-card-table-head-radius);
+    color: var(--bs-widget-text-color);
+}
+
+    .kadai.kadai-widget-theme .match-list-box .m-date {
+        font-size: 0.858rem;
+        margin: 0;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box .m-Stadium {
+        font-size: 0.858rem;
+        margin: 0;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box .match-status {
+        font-size: clamp(0.88rem, 1vw, 1rem);
+        font-weight: 500;
+        padding-top: 0.6rem;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box .list-team-box {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-name {
+                font-size: clamp(0.83rem, 1vw, 1.1rem);
+                font-weight: 600;
+                text-transform: uppercase;
+                color: var(--bs-widget-text-color);
+            }
+
+            .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-score {
+                font-size: clamp(1rem, 1.3vw, 2rem);
+                font-weight: 600;
+                color: var(--bs-kadai-text-color-200);
+                line-height: 1.2;
+            }
+
+            .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-active {
+                color: var(--bs-widget-header-bg-color) !important;
+            }
+
+            .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-overs {
+                font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+                color: var(--bs-kadai-text-color-100);
+            }
+
+        .kadai.kadai-widget-theme .match-list-box .list-team-box .vs-circle {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            line-height: 42px;
+            text-align: center;
+            color: #fff;
+            background-color: var(--bs-widget-text-color);
+            border-radius: 100vmax;
+            font-weight: 600;
+        }
+
+        .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-logo {
+            width: 70px;
+            height: 70px;
+        }
+
+.kadai.kadai-widget-theme .kadai-slider-bg {
+    background-color: var(--bs-kadai-slider-bg);
+    z-index: 1;
+    position: relative;
+}
+
+.kadai.kadai-widget-theme .kadai-slider-box {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+    .kadai.kadai-widget-theme .kadai-slider-box .kadai-slider-wrapper {
+        display: inline-flex;
+        gap: 1rem;
+        padding: 0.5rem 0rem;
+    }
+
+    .kadai.kadai-widget-theme .kadai-slider-box::-webkit-scrollbar {
+        display: none;
+    }
+
+    .kadai.kadai-widget-theme .kadai-slider-box .kadai-slider-wrapper .kadai-slide-list {
+        width: 300px;
+    }
+
+    .kadai.kadai-widget-theme .kadai-slider-box .kadai-slide-list .match-status {
+        font-size: 0.7rem;
+        color: #fff;
+        padding-bottom: 0.3rem;
+        text-align: center;
+    }
+
+    .kadai.kadai-widget-theme .kadai-slider-box .kadai-slide {
+        display: flex;
+        font-size: clamp(0.75rem, 0.83vw, 0.85rem);
+        color: rgba(255, 255, 255, 60%);
+        justify-content: space-between;
+        font-weight: 400;
+        padding: 0rem 0.6rem;
+        cursor: pointer;
+        align-items: center;
+        background-color: var(--bs-kadai-slider-List-bg);
+        border-radius: 5px;
+    }
+
+        .kadai.kadai-widget-theme .kadai-slider-box .kadai-slide .slide-team-info {
+            position: relative;
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .kadai.kadai-widget-theme .kadai-slider-box .kadai-slide > .vs-circle {
+            width: 38px;
+            height: 38px;
+            font-size: 0.8rem;
+            line-height: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 67%);
+            background-color: rgba(255, 255, 255, 20%);
+            border-radius: 100vmax;
+            font-weight: 600;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .kadai.kadai-widget-theme .kadai-slider-box .kadai-slide:hover {
+            background-color: var(--bs-kadai-slider-List-hover-bg);
+        }
+/*media container css*/
+@media (min-width: 576px) {
+    .kadai .kadai-container {
+        max-width: 540px;
+    }
+
+    .kadai .td-md-none {
+        display: none;
+    }
+
+    .kadai-text-md-start {
+        text-align: left !important;
+    }
+
+    .kadai-text-md-end {
+        text-align: right !important;
+    }
+
+    .kadai-md-order {
+        order: 1;
+    }
+
+    .kadai-md-order-1 {
+        order: 2;
+    }
+
+    .kadai.kadai-widget-theme .team-player-box {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .kadai.kadai-widget-theme .from-col-box {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .kadai.kadai-widget-theme .wagon-wheel-box {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .kadai .kadai-container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .kadai .kadai-container {
+        max-width: 960px;
+    }
+
+    .kadai.kadai-widget-theme .team-player-box {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-runs-box {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box .list-team-box {
+        padding-left: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .kadai .kadai-container {
+        max-width: 1140px;
+    }
+
+    .kadai.kadai-widget-theme .team-player-box {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 1400px) {
+    .kadai .kadai-container {
+        max-width: 1320px;
+    }
+
+    .kadai.kadai-widget-theme .wagon-wheel-box {
+        grid-template-columns: 1fr 2fr;
+    }
+
+        .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box {
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-runs-box {
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+        }
+
+    .kadai.kadai-widget-theme .match-list-box .list-team-box {
+        padding-left: 2rem;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box {
+        grid-template-columns: 30% 70%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .kadai.kadai-widget-theme .kadai-tab {
+        justify-content: flex-start;
+        padding: 0.9rem 1rem 0.7rem 1rem;
+    }
+
+        .kadai.kadai-widget-theme .kadai-tab::-webkit-scrollbar {
+            display: none;
+        }
+
+    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-logo {
+        width: 101px;
+        height: 100px;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .teamlogo-left, .kadai.kadai-widget-theme > .kadai-header .teamlogo-right {
+        height: 300px;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .kadai-md-flex {
+        display: flex;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kadai.kadai-widget-theme .kadai-table .td-none {
+        display: none;
+    }
+
+    .kadai .kadai-card-box > .match-info-flex {
+        display: block;
+    }
+
+    .kadai-mb-4 {
+        margin-bottom: 1.5rem;
+    }
+
+    .kadai .kadai-card-box {
+        padding: 1rem;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box {
+        display: block;
+        text-align: center;
+    }
+
+    .kadai .kadai-container {
+        width: auto;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-logo {
+        width: 81px;
+        height: 80px;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard > .team-score-box .team-name {
+        margin-bottom: 1rem;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .kadai-scoreboard {
+        padding-bottom: 2rem;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header .match-venue {
+        font-size: 0.78rem;
+    }
+
+    .kadai.kadai-widget-theme > .kadai-header {
+        padding: 3rem 0rem 5.7rem 0rem;
+    }
+
+        .kadai.kadai-widget-theme > .kadai-header .teamlogo-left, .kadai.kadai-widget-theme > .kadai-header .teamlogo-right {
+            height: 200px;
+        }
+
+    .kadai.kadai-widget-theme .kadai-tab {
+        gap: 2rem;
+    }
+
+    .kadai.kadai-widget-theme .kadai-table thead th:first-child, .kadai.kadai-widget-theme .kadai-table tbody td:first-child {
+        padding-left: 1rem;
+    }
+
+    .kadai.kadai-widget-theme .match-tab .match-link {
+        min-width: auto;
+    }
+
+    .kadai.kadai-widget-theme .wagon-wheel-box .wagon-wheel-info-box .side-btn-box {
+        margin-bottom: 1.5rem;
+    }
+
+    .kadai-md-flex {
+        display: block;
+    }
+
+    .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box {
+        display: block;
+        text-align: center;
+    }
+
+        .kadai.kadai-widget-theme .match-list-box .list-team-box .team-scoreboard-box .team-logo {
+            width: 40px;
+            height: 40px;
+            margin: 0.5rem 0rem;
+        }
+}
+/*text align css*/
+.kadai-text-center {
+    text-align: center !important;
+}
+
+.kadai-text-start {
+    text-align: left !important;
+}
+
+.kadai-text-end {
+    text-align: right !important;
+}
+
+.kadai-text-white {
+    color: #fff !important;
+}
+
+.kadai-me-auto {
+    margin-left: auto !important;
+}
+
+.kadai-pb-5 {
+    padding-bottom: 2rem;
+}
+
+.kadai-py-1 {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.text-theme-color {
+    color: var(--bs-kadai-text-color) !important;
+}
+
+.text-theme-color-100 {
+    color: var(--bs-kadai-text-color-100) !important;
+}
+
+.bg-purple {
+    background-color: var(--bs-kadai-purple) !important;
+}
+
+.bg-green {
+    background-color: var(--bs-kadai-green) !important;
+}
+
+.bg-orange {
+    background-color: var(--bs-kadai-orange) !important;
+}
+
+.bg-pink {
+    background-color: var(--bs-kadai-pink) !important;
+}
+
+.bg-cyan {
+    background-color: var(--bs-kadai-cyan) !important;
+}
+
+.bg-teal {
+    background-color: var(--bs-kadai-teal) !important;
+}
+
+.fw-600 {
+    font-weight: 600 !important;
+}
+
+.fw-500 {
+    font-weight: 500 !important;
+}
+
+.kadai-d-none {
+    display: none !important;
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/*new css added */
+
+.kadai-blue-bg {
+    background-color: #F5F8FA !important;
+    /*min-height: 100vh;*/
+}
+
+.kadai-pt-3 {
+    padding-top: 1rem;
+}
+
+.kadai-py-5 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+
+.kadai.kadai-widget-theme .match-schedule-box {
+    background-color: var(--bs-kadai-card-table-head);
+    padding: 1rem;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 25% 75%;
+    align-items: center;
+    margin-bottom: 1.3rem;
+    border-radius: var(--bs-kadai-card-table-head-radius);
+    color: var(--bs-widget-text-color);
+    box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.08);
+}
+
+    .kadai.kadai-widget-theme .match-schedule-box:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box .m-date {
+        font-size: 0.858rem;
+        margin: 0;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box .m-Stadium {
+        font-size: 0.858rem;
+        margin: 0;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box .m-result {
+        font-size: 0.95rem;
+        margin: 0;
+        font-weight: 600;
+        padding-top: 0.3rem;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box .match-status {
+        font-size: clamp(0.88rem, 1vw, 1rem);
+        font-weight: 500;
+        padding-top: 0.6rem;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box .list-team-box {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-name {
+            font-size: clamp(0.83rem, 1vw, 1.1rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--bs-widget-text-color);
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box .team-score {
+            font-size: clamp(1rem, 1.3vw, 2rem);
+            font-weight: 600;
+            color: var(--bs-kadai-text-color-200);
+            line-height: 1.2;
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box .team-active {
+            color: var(--bs-widget-header-bg-color) !important;
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box .team-overs {
+            font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+            color: var(--bs-kadai-text-color-100);
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .vs-circle {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            line-height: 42px;
+            text-align: center;
+            color: #fff;
+            background-color: var(--bs-widget-text-color);
+            border-radius: 100vmax;
+            font-weight: 600;
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box .team-logo {
+            width: 70px;
+            height: 70px;
+        }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-score-box {
+            width: 80%;
+            min-width: 40%;
+        }
+
+    .kadai.kadai-widget-theme .match-schedule-box .countdown-timer {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .kadai.kadai-widget-theme .match-schedule-box .countdown-timer .timer-box {
+            background-color: var(--bs-kadai-header-bg);
+            padding: 0.3rem 0.1rem;
+            max-width: 3rem;
+            width: 100%;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+            .kadai.kadai-widget-theme .match-schedule-box .countdown-timer .timer-box span {
+                display: block;
+            }
+
+            .kadai.kadai-widget-theme .match-schedule-box .countdown-timer .timer-box .spantext {
+                font-size: 0.75rem;
+                text-transform: uppercase;
+            }
+
+            .kadai.kadai-widget-theme .match-schedule-box .countdown-timer .timer-box .spannum {
+                font-size: 1rem;
+                font-weight: 600;
+            }
+
+@media (max-width: 575.98px) {
+    .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box {
+        display: block;
+        text-align: center;
+    }
+
+        .kadai.kadai-widget-theme .match-schedule-box .list-team-box .team-scoreboard-box .team-logo {
+            width: 40px;
+            height: 40px;
+            margin: 0.5rem 0rem;
+        }
+}
+
+@media (max-width: 991.98px) {
+    .kadai.kadai-widget-theme .match-schedule-box {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1400px) {
+    .kadai.kadai-widget-theme .match-schedule-box .list-team-box {
+        padding-left: 2rem;
+    }
+
+    .kadai.kadai-widget-theme .match-schedule-box {
+        grid-template-columns: 65% 35%;
+    }
+}
+
+@media (min-width: 992px) {
+    .kadai.kadai-widget-theme .match-schedule-box .list-team-box {
+        padding-left: 1rem;
+    }
+}
+
+.kadai-dropdown {
+    position: relative;
+}
+
+.kadai-drop-menu {
+    --bs-dropdown-zindex: 1000;
+    --bs-dropdown-min-width: 10rem;
+    --bs-dropdown-padding-x: 0;
+    --bs-dropdown-padding-y: 0.5rem;
+    --bs-dropdown-spacer: 0.125rem;
+    --bs-dropdown-font-size: 0.9rem;
+    --bs-dropdown-divider-margin-y: 0.5rem;
+    --bs-dropdown-box-shadow: 0 0.5rem 1remrgba(0, 0, 0, 0.15);
+    --bs-dropdown-item-padding-x: 1rem;
+    --bs-dropdown-item-padding-y: 0.25rem;
+    --bs-dropdown-header-color: #6c757d;
+    --bs-dropdown-header-padding-x: 1rem;
+    --bs-dropdown-header-padding-y: 0.5rem;
+    position: absolute;
+    z-index: var(--bs-dropdown-zindex);
+    display: none;
+    min-width: var(--bs-dropdown-min-width);
+    padding: var(--bs-dropdown-padding-y) var(--bs-dropdown-padding-x);
+    margin: 0;
+    font-size: var(--bs-dropdown-font-size);
+    text-align: left;
+    list-style: none;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 4px;
+    right: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    ;
+}
+
+.kadai-drop-item {
+    display: block;
+    width: 100%;
+    padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
+    clear: both;
+    font-weight: 400;
+    color: var(--bs-dropdown-link-color);
+    text-align: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--bs-dropdown-item-border-radius,0);
+}
+
+    .kadai-drop-item:hover {
+        background-color: var(--bs-kadai-card-table-head);
+    }
+
+.kadai-drop-menu.show {
+    display: block;
+}
+
+.calendar-btn {
+    border: 0;
+    background-color: transparent;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    border: 1px solid var(--bs-kadai-header-bg);
+    padding: 0.6rem;
+    border-radius: 10px;
+    min-height: 34px;
+}
+
+    .calendar-btn svg {
+        width: 26px;
+        height: 26px;
+        color: var(--bs-kadai-header-bg);
+    }
+
+    .calendar-btn:hover, .calendar-btn.active {
+        background-color: var(--bs-kadai-header-bg);
+    }
+
+        .calendar-btn:hover svg, .calendar-btn.active svg {
+            color: #fff;
+        }
+
+.schedule-btn {
+    background-color: var(--bs-kadai-header-bg);
+    padding: 0.5rem 1rem;
+    border: 0;
+    min-height: 50px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+    .schedule-btn:hover {
+        background-color: #053a8f;
+    }
+
+.results-btn {
+    background-color: var(--bs-kadai-header-bg);
+    padding: 0.5rem 1rem;
+    border: 0;
+    min-height: 45px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+}
+
+    .results-btn:hover {
+        background-color: #053a8f;
+    }
+
+.rounded-btn{
+    border-radius:50px;
+}

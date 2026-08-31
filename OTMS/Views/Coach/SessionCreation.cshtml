@@ -1,0 +1,348 @@
+﻿
+@{
+    ViewBag.Title = "SessionCreation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/main/Coach.js"></script>
+<link href="~/Content/Videoannotate.css" rel="stylesheet" />
+
+<div ng-controller="VideoAnalysisController" ng-init="PageLoad('CH-SessionCreation')">
+
+    <div class="main-card">
+        <div class="main-card-header">
+            <h6 class="card-title">Session</h6>
+            <div style="display:flex;align-items:start;gap:2rem;">
+                <button class="btn btn-secondary ms-2" ng-click="openAssignPlayersModal()">Create Session</button>
+                <button class="btn btn-primary" ng-click="openuploadvideomodal()">Upload Video</button>
+            </div>
+
+            <div class="d-flex gap-2">
+                <div class="search-container">
+                    <div class="position-relative">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="search" class="search-input ng-pristine ng-untouched ng-valid ng-empty" placeholder="Search..." ng-model="PlayerSearch">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 🔹 Loader Spinner -->
+        <div class="data-loader" ng-show="isLoading">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading session...</div>
+        </div>
+
+        <div ng-if="CoachSessionGroups && CoachSessionGroups.length > 0 && !isLoading">
+            <div class="table-responsive-custom">
+                <table class="table competition-table">
+                    <thead>
+                        <tr>
+                            <th class="text-start ps-3">SL No.</th>
+                            @*<th class="text-start ps-3">Coach</th>*@
+                            <th class="text-start ps-3">Session</th>
+                            <th class="text-center ps-3">No of Players</th>
+                            <th class="text-center ps-3">No of Deliveries</th>
+                            <th class="text-start ps-3">Date and Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="c in CoachSessionGroups | filter: PlayerSearch track by $index" style="cursor:pointer;">
+                            <td class="text-start ps-3">{{$index + 1}}</td>
+                            <td class="text-start ps-3 player_Name" ng-click="gotoVideos(c.SessionId)">{{c.SessionName}}</td>
+                            @*<td class="text-start ps-3" ng-click="gotoVideos(c.SessionId)">{{c.Coach}}</td>*@
+                            <td class="text-center ps-3 player_Name" ng-click="gotoSessionPlayers(c.SessionId)">
+                                {{c.NoOfPlayersInSession}}
+                            </td>
+
+                            <td class="text-center ps-3 player_Name" ng-click="gotoVideos(c.SessionId)">
+                                {{c.NoOfDeliveries}}
+                            </td>
+                            <td class="text-start ps-3 player_Name" ng-click="gotoVideos(c.SessionId)">{{c.SessionDateTime}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Group Edit Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="title-row">
+                        <div class="iconusers"><i class="fa-solid fa-users"></i></div>
+                        <div class="title">Assign Players to Session</div>
+                    </div>
+                    <span class="close-btn" data-bs-dismiss="modal">&times;</span>
+                </div>
+                <div id="modalBody">
+                    <div class="card">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="label" for="sessionName">Session Name</label>
+                                    <input class="input" id="sessionName" placeholder="Enter session name..." ng-model="sessiongroup" />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="label" for="sessionDate">Session Date</label>
+                                    <input class="input" id="sessionDate" type="date" ng-model="sessionDate" />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label class="label" for="sessionTime">Session Time</label>
+                                    <input class="input" id="sessionTime" type="time" ng-model="sessionTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-card">
+                            <div class="list-header">
+                                Assign Players ({{selectedPlayers.length}} selected)
+                            </div>
+
+                            <div class="list" id="playersList">
+                                <div class="listrow" ng-repeat="player in CoachPlayerMappingMaster" ng-click="togglePlayerSelection(player)">
+                                    <input class="check" type="checkbox" id="player-{{player.PlayerId}}" ng-checked="selectedPlayers.includes(player.PlayerId)">
+                                    <label for="player-{{player.PlayerId}}" class="name">
+                                        {{player.PlayerName}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-wrap">
+                            <button class="btn btn-dark" data-bs-dismiss="modal">close</button>
+                            <button class="btn btn-success" ng-click="createSession()" ng-disabled="selectedPlayers.length == 0">Create Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--  Videos Upload Modal -->
+    <div class="modal fade bd-example-modal-lg" id="videouploadmodal" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Upload Multiple Videos</h4>
+                    <span class="close-btn" data-bs-dismiss="modal">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Group Dropdown -->
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Select Session</label>
+                                <select class="form-select" ng-model="groupmodel" ng-change="changeGroup(groupmodel)">
+                                    <option value="0">All Players</option>
+                                    <option ng-repeat="cs in CoachSessionGroups" value="{{cs.SessionId}}">{{cs.SessionName}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Player Dropdown -->
+                        <div class="col-lg-6 d-none">
+                            <div class="form-group">
+                                <label>Players</label>
+                                <select class="form-select" ng-model="selectedplayer">
+                                    <option value="">Select Player</option>
+                                    <option ng-repeat="p in CoachGroupPlayers" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Videos</label>
+                        <input type="file" id="videoInput" multiple accept="video/*" ng-model="videoInput" onchange="angular.element(this).scope().handleFiles(this.files)">
+                    </div>
+
+                    <div id="videoList">
+                        <div class="form-section" ng-repeat="video in videos track by $index">
+                            <div class="video-header">
+                                <div class="video-info">
+                                    <div class="video-title"><i class="fa-regular fa-circle-play"></i> <span>{{ video.name }}</span></div>
+                                    <div class="video-size">{{ (video.size / (1024 * 1024)).toFixed(2) }} MB</div>
+                                </div>
+
+                                <!-- Status section (only visible if uploading or uploaded/failed) -->
+                                <div class="video-status" ng-if="video.status">
+                                    <div class="data-loader" ng-show="video.status === 'Uploading...'">
+                                        <div class="spinner"></div>
+                                    </div>
+                                    <span ng-class="{'uploading': video.status === 'Uploading...','success': video.status === 'Uploaded','error': video.status === 'Failed'}">
+                                        {{ video.status }}
+                                    </span>
+                                </div>
+
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary" ng-click="toggleEdit($index)">
+                                        {{ video.editing ? 'Cancel' : 'Edit' }}
+                                    </button>
+                                    <button class="btn btn-outline-danger" ng-click="removeVideo($index)">Remove</button>
+                                </div>
+                            </div>
+
+                            <div class="edit-form" id="edit-{{$index}}" ng-show="video.editing">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label>Video Display Name</label>
+                                            <input type="text" ng-model="video.displayName">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="fw-600">Category</label>
+                                            <select class="form-select" ng-model="video.Category">
+                                                <option value="Batting">Batting</option>
+                                                <option value="Bowling">Bowling</option>
+                                                <option value="WicketKeeper">WicketKeeper</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="fw-600">View</label>
+                                            <select class="form-select" ng-model="video.Viewselect">
+                                                <option value="Top">Top</option>
+                                                <option value="Front">Front</option>
+                                                <option value="Back">Back</option>
+                                                <option value="Side">Side</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="fw-600">Batter</label>
+                                            <select class="form-select" ng-model="video.selectedbatter">
+                                                <option value="">Select Player</option>
+                                                <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="form-group">
+                                            <label class="fw-600">Bowler</label>
+                                            <select class="form-select" ng-model="video.selectedbowler">
+                                                <option value="">Select Player</option>
+                                                <option ng-repeat="p in CoachPlayerMappingMaster" value="{{p.PlayerId}}">{{p.PlayerName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mt-3">Tags</h5>
+
+                                    <div class="col-lg-6" ng-repeat="tagField in ['Batting Type','Crease Movement','Stroke','Shot Connection','Speed','Length','Line','Beehive']">
+                                        <div class="form-group">
+                                            <label>{{tagField}}</label>
+                                            <div ng-show="tagField == 'Batting Type'">
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="exampleRadios1" value="LHB" ng-model="video['BattingType']">
+                                                    <label class="form-check-label" for="exampleRadios1">
+                                                        LHB
+                                                    </label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="exampleRadios2" value="RHB" ng-model="video['BattingType']">
+                                                    <label class="form-check-label" for="exampleRadios2">
+                                                        RHB
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Crease Moment Dropdown -->
+                                            <div ng-if="tagField === 'Crease Movement'">
+                                                <select class="form-select" ng-model="video['CreaseMoment']">
+                                                    <option ng-repeat="cm in CreaseMovementArray" value="{{cm.DisplayName}}">
+                                                        {{cm.DisplayName}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Stroke Dropdown -->
+                                            <div ng-if="tagField === 'Stroke'">
+                                                <select class="form-select" ng-model="video['Stroke']">
+                                                    <option ng-repeat="s in StrokeArray" value="{{s.DisplayName}}">
+                                                        {{s.DisplayName}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Shot Connection Dropdown -->
+                                            <div ng-if="tagField === 'Shot Connection'">
+                                                <select class="form-select" ng-model="video['ShotConnection']">
+                                                    <option ng-repeat="sc in ShotConnectionArray" value="{{sc.Description}}">
+                                                        {{sc.Description}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Text Inputs for remaining fields -->
+                                            <div ng-if="['Speed'].includes(tagField)">
+                                                <input type="text" class="form-control" ng-model="video[tagField]" placeholder="{{tagField}}">
+                                            </div>
+
+                                            <!-- Length Dropdown -->
+                                            <div ng-if="tagField === 'Length'">
+                                                <select class="form-select" ng-model="video['Length']">
+                                                    <option value="Yorker">Yorker</option>
+                                                    <option value="Full/half volley">Full/half volley</option>
+                                                    <option value="Length">Length</option>
+                                                    <option value="Back of length">Back of length</option>
+                                                    <option value="Short">Short</option>
+                                                    <option value="Full toss">Full toss</option>
+                                                    <option value="Back of length/Short">Back of length/Short</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Line Dropdown -->
+                                            <div ng-if="tagField === 'Line'">
+                                                <select class="form-select" ng-model="video['Line']">
+                                                    <option value="Wide Outside Off">Wide Outside Off</option>
+                                                    <option value="Wide Outside Leg">Wide Outside Leg</option>
+                                                    <option value="Outside Off">Outside Off</option>
+                                                    <option value="Outside Leg">Outside Leg</option>
+                                                    <option value="Wicket to Wicket">Wicket to Wicket</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Beehive Dropdown -->
+                                            <div ng-if="tagField === 'Beehive'">
+                                                <select class="form-select" ng-model="video['Beehive']">
+                                                    <option value="Above Stumps">Above Stumps</option>
+                                                    <option value="Below Stumps">Below Stumps</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary" ng-click="uploadVideosSequentially()">Upload <span ng-show="videos.length>1">All</span></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

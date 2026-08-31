@@ -1,0 +1,154 @@
+﻿@using System.Data
+@model DataSet
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div>
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading">@ViewBag.Name (@ViewBag.Role)</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="~/Selector/SelectorInterface">Home</a></li>
+                    <li class="breadcrumb-item">@ViewBag.Name</li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-primary"><a class="text-light" href="~/Selector/SelectorInterface">Back</a></button>
+        </div>
+    </div>
+
+
+
+    <ul class="nav nav-pills mb-3 justify-content-center mb-5" id="pills-tab" role="tablist">
+        <div class="d-flex plr-tab" name="ur-btn">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">ATTENDED</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <!-- original -->
+            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">UPCOMING</button>
+            <!-- added for not to click on Bowling -->
+            @*<button class="nav-link active" style="color:#0948b3 ;background-color:#F5F8FA" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">BOWLING</button>*@
+        </li>
+    </ul>
+    <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+            <div class="app-card mb-4">
+                <div class="app-card-head">ATTENDED MATCHES</div>
+                <div class="row">
+                    <div class="overflow-auto">
+                        <table class="table table-sm table-bordered">
+                            <tr class="bg-dark text-light table-striped">
+                                @*<th class="text-center">Assigned To</th>*@
+                                <th class="text-center">Match Name</th>
+                                <th class="text-center">Tournament</th>
+                                <th class="text-center">Ground</th>
+                                <th class="text-center">Date</th>
+                                <th class="text-center">Time</th>
+                            </tr>
+
+
+                            @foreach (DataRow row in Model.Tables[0].Rows)
+                            {
+                                <tr>
+                                    @*<td class="text-center">@ViewBag.Name</td>*@
+                                    <td class="text-center">@row["MatchName"]</td>
+                                    <td class="text-center">@row["COMPNAME"]</td>
+                                    <td class="text-center">@row["Ground"]</td>
+                                    <td class="text-center">@row["MatchDate"]</td>
+                                    <td class="text-center">@row["MatchTime"]</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
+
+
+            <div class="app-card mb-4">
+                <div class="app-card-head">UPCOMING MATCHES</div>
+                <div class="row">
+                    <div class="overflow-auto">
+                        <table class="table table-sm table-bordered">
+                            <tr class="bg-dark text-light table-striped">
+                                @*<th class="text-center">Assigned To</th>*@
+                                <th class="text-center">Match Name</th>
+                                <th class="text-center">Tournament</th>
+                                <th class="text-center">Ground</th>
+                                <th class="text-center">Date</th>
+                                <th class="text-center">Time</th>
+                            </tr>
+
+
+                            @foreach (DataRow row in Model.Tables[1].Rows)
+                            {
+                                <tr>
+                                    @*<td class="text-center">@ViewBag.Name</td>*@
+                                    <td class="text-center">@row["MatchName"]</td>
+                                    <td class="text-center">@row["COMPNAME"]</td>
+                                    <td class="text-center">@row["Ground"]</td>
+                                    <td class="text-center">@row["MatchDate"]</td>
+                                    <td class="text-center">@row["MatchTime"]</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <h5 class="mt-4 text-uppercase text-primary">Players Evaluated By @ViewBag.Name</h5>
+    <!--
+    <div class="overflow-auto mt-5">
+        <table class="table table-sm table-bordered">
+            <tr class="text-light table-striped table-bg-row" name="ur-btn">
+    <th class="text-center table-style-fixture-header ">Assigned To</th>
+    <th class="text-center table-style-fixture-header">Match Name</th>
+        <th class="text-center table-style-fixture-header">Match Date</th>
+        <th class="text-center table-style-fixture-header">Ground</th>
+        <th class="text-center table-style-fixture-header">Competition Name </th>
+        <th class="text-center table-style-fixture-header">Forms Submitted</th>
+        <th class="text-center table-style-fixture-header">Last Submitted</th>
+    </tr>
+
+
+
+        </table>
+    </div>
+        -->
+
+    <div class="overflow-auto mt-5">
+        <table class="table table-sm table-bordered">
+            <tr class="text-light table-striped table-bg-row" name="ur-btn">
+                <th class="text-center table-style-fixture-header ">Player Name</th>
+                <th class="text-center table-style-fixture-header">KSCA ID</th>
+                <th class="text-center table-style-fixture-header">Match Name</th>
+                <th class="text-center table-style-fixture-header">Tournament</th>
+                <th class="text-center table-style-fixture-header">Forms submitted</th>
+            </tr>
+
+            @foreach (DataRow row in Model.Tables[2].Rows)
+            {
+                <tr class="table-bordered">
+                    <td class="text-center table-style-fixture">@row["PlayerName"]</td>
+                    <td class="text-center table-style-fixture">@row["KSCA_ID"]</td>
+                    <td class="text-center table-style-fixture">@row["MatchName"]</td>
+                    <td class="text-center table-style-fixture">@row["CompName"]</td>
+                    <td class="text-center table-style-fixture"><a href="~/Selector/PlayerForms?uid=@row["KSCA_ID"]&sid=@row["Created_by"]">@row["Count"]</a></td>
+                </tr>
+            }
+        </table>
+    </div>
+
+</div>
+

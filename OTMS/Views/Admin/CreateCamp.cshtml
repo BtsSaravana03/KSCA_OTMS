@@ -1,0 +1,282 @@
+﻿@{ ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml"; }
+<style>
+    .custombtn div {
+        width: 100%
+    }
+
+    .custombtn > div button {
+        line-height: 1rem;
+    }
+</style>
+
+<div ng-init="pageLoadCreateCamp('A-CreateCamp')">
+    <div ng-show="Section==='Camp'">
+        <div class="d-flex justify-content-between mb-4 mt-4" style="flex-wrap:wrap;gap:20px">
+            <div class="d-flex gap-3">
+                <div class="d-none">
+                    <div class="input-group input-group-sm">
+                        <label class="input-group-text">Camp Filter</label>
+                        <select class="form-select" ng-model="campSelected" ng-change="applyCampFilter()">
+                            <option value="{{undefined}}">All Camps</option>
+                            <option value="{{m.CampId}}" ng-repeat="m in CampsFilter">{{m.Camp_Name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <div class="input-group input-group-sm">
+                            <label class="input-group-text">User Filter</label>
+                            <select class="form-select" ng-model="userSelected" ng-change="applyCampFilter()">
+                                <option value="{{undefined}}">All Users</option>
+                                <option value="{{m.USERID}}" ng-repeat="m in UserFilter">{{m.UserName}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <div class="input-group input-group-sm">
+                            <label class="input-group-text">Category Filter</label>
+                            <select class="form-select" ng-model="categorySelected" ng-change="applyCampFilter()">
+                                <option value="{{undefined}}">All Category</option>
+                                <option value="{{m.FieldValue}}" ng-repeat="m in CategoryFilter">{{m.FieldValue}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <div class="input-group input-group-sm">
+                            <label class="input-group-text">Season Filter</label>
+                            <select class="form-select" ng-model="seasonSelected" ng-change="applyCampFilter()">
+                                <option value="{{undefined}}">All Seasons</option>
+                                <option value="{{m.Id}}" ng-repeat="m in Season">{{m.Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div>
+                <button class="btn btn-sm" name="ur-btn" data-bs-toggle="modal" data-bs-target="#CreateCampModal">Create New Camp</button>
+            </div>
+        </div>
+        <div class="overflow-auto">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr class="table-primary">
+                        <th class="text-center d-none">Camp ID</th>
+                        <th class="text-center">Camp Name</th>
+                        <th class="text-center">SupportStaff</th>
+                        <th class="text-center">Age Category</th>
+                        <th class="text-center">Duration</th>
+                        <th class="text-center">Session</th>
+                        <th class="text-center">Edit</th>
+                        <th class="text-center">Sync</th>
+                        <th class="text-center" ng-show="UserId == '39'||UserId == '1'">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in CreateCamps_Admin">
+                        <td class="text-center d-none">{{m.CampId}}</td>
+                        <td class="text-center">{{m.Camp_Name}}</td>
+                        <td class="text-center text-uppercase">{{m.SupportStaff_Full}}</td>
+                        <td class="text-center text-uppercase">{{m.AgeCategory.replaceAll(',',', ')}}</td>
+                        <td class="text-center text-uppercase">{{m.sdateD}} - {{m.edateD}}</td>
+                        <td class="text-center text-uppercase" data-bs-toggle="modal" data-bs-target="#SessionModal" ng-click="viewSessions(m.CampId)"><i class="fa-duotone fa-circle-location-arrow fa-lg"></i></td>
+                        <td class="text-center" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="editCampDetailsAdmin(m.CampId,m.Camp_Name,m.Zone,m.Venue,m.PlayerName,m.SupportRole,m.SupportStaff,m.Center,m.Location,m.sdate,m.edate,m.Gender)"><i class="fa-duotone fa-pen"></i></td>
+                        <td class="text-center" ng-show="UserId == '39'||UserId == '1'" ng-click="sessionSync(m.CampId)"><i class="fa-duotone fa-rotate"></i></td>
+                        <td class="text-center" ng-show="UserId == '39'||UserId == '1'" ng-click="deleteCreateCampAdmin(m.CampId)"><i class="fa-duotone fa-trash"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" style="max-width:50%">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Edit Camp</h5>
+                        <button type="button" class="btn-close" id="CampEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">Camp Name</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedCamp_Name_Admin">
+
+                                </div>
+                            </div>
+                            <div class="col-lg-6 d-none">
+
+                                <div class="input-group input-group-sm mb-3">
+                                    <span class="input-group-text" id="inputGroup-sizing-sm">Venue</span>
+                                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedCamp_Venue">
+                                    <select class="form-select" ng-model="SelectedCamp_Venue">
+                                        <option value="{{s.StadiumId}}" ng-repeat="s in StadiumMaster">{{s.StadiumName}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">Zone</label>
+                                    <select class="form-select" id="Zone" ng-model="SelectedCamp_Zone" ng-change="getCentreEdit()">
+                                        <option value="{{d.ID}}" ng-repeat="d in DivisonMaster">{{d.Name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">Center</label>
+                                    <input type="text" ng-model="SelectedCamp_Centre" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">Gender</label>
+                                    <select class="form-select" ng-model="genderSelected">
+                                        <option value="1">Male</option>
+                                        <option value="2">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 d-none">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">Center</label>
+                                    <select class="form-select" ng-model="SelectedCamp_Centre" ng-change="getCentreEdit()">
+                                        <option value="{{d.Id}}" ng-repeat="d in CentreMasterEdit">{{d.Name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 d-none">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">Location</label>
+                                    <input type="text" ng-model="SelectedCamp_Location" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="mt-3">
+                                    <label for="inputGroupSelect01" class="fw-600">Player Name</label>
+                                    <select class="form-select" id="FilterMultipleSelect_new" name="Users[]" multiple="multiple" ng-model="SelectedCamp_Player_UID">
+                                        <option value="{{m.UID}}" ng-repeat="m in Camp_playerprofile_Tbl">{{m.PlayerName}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-5">
+                                <div class="mt-3">
+                                    <label for="inputGroupSelect01" class="fw-600">Support Roles</label>
+                                    <select class="form-select" id="FilterMultipleSelectRole_New" name="Roles[]" multiple="multiple" ng-model="SelectedSupport_Roles" ng-change="EditRoleChange(SelectedSupport_Roles,null)">
+                                        <option value="{{m.Id}}" ng-repeat="m in Rolemaster">{{m.Name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-5">
+                                <div class="mt-3">
+                                    <label for="inputGroupSelect01" class="fw-600">Support Staff</label>
+                                    <select class="form-select" id="FilterMultipleSelectStaff_New" name="Staffs[]" multiple="multiple" ng-model="SelectedSupport_Staff">
+                                        <option value="{{m.USERID}}" ng-repeat="m in AllStaffUsers_Edit">{{m.USERNAME}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">StartDate</label>
+                                    <input type="date" class="form-control" id="startdate_edit" ng-model="startdate_model_edit" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-group input-group-sm mb-3">
+                                    <label class="input-group-text">EndDate</label>
+                                    <input type="date" class="form-control" id="enddate_edit" ng-model="enddate_model_edit" />
+                                </div>
+                            </div>
+                            
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesCampDetailsAdmin(SelectedCamp_Player_UID)">Save changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="CreateCampModal" tabindex="-1">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Create New Camp</h5>
+                        <button type="button" class="btn-close" id="CreateCampModalClose" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        @Html.Partial("~/Views/Admin/PartialView/CreateNewCamp.cshtml")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-show="Section==='Session'">
+        @Html.Partial("~/Views/Admin/PartialView/CreateSession.cshtml")
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+
+    $('#FilterMultipleSelect_new').select2({
+        dropdownParent: $("#UserEditModal"),
+        placeholder: "Select Players",
+        allowClear: true,
+        width: '100%',
+    });
+    angular.element('#FilterMultipleSelectStaff_New').select2({
+        dropdownParent: $("#UserEditModal"),
+        placeholder: "Select Staff",
+        allowClear: true,
+        width: '100%',
+    });
+    angular.element('#FilterMultipleSelectRole_New').select2({
+        dropdownParent: $("#UserEditModal"),
+        placeholder: "Select Roles",
+        allowClear: true,
+        width: '100%',
+    });
+    $('#FilterMultipleSelectRole').select2({
+        placeholder: "Select Roles",
+        dropdownParent: $("#CreateCampModal"),
+        allowClear: true,
+        width: '100%',
+    })
+    $('#FilterMultipleSelectStaff').select2({
+        placeholder: "Select Staff",
+        dropdownParent: $("#CreateCampModal"),
+        allowClear: true,
+        width: '100%',
+    });
+    //$('#FilterMultipleSelect-Player').select2({
+    //    placeholder: "Select Players",
+    //    allowClear: true,
+    //    width: '100%',
+    //});
+    $('#FilterMultipleSelect-Player').multiselect({
+        includeSelectAllOption: true,
+        enableFiltering: true,
+        enableClickableOptGroups: true,
+        buttonClass: 'btn btn-light text-dark border border-dark',
+        nonSelectedText: 'Select Player',
+        maxHeight: 300,
+        buttonWidth: 'auto',
+        numberDisplayed: 1,
+        enableCaseInsensitiveFiltering: true
+    });
+    angular.element('#FilterMultipleSelect-AgeCategory').select2({
+        placeholder: "Select Age-Category",
+        dropdownParent: $("#CreateCampModal"),
+        allowClear: true,
+        width: '100%',
+    });
+
+</script>

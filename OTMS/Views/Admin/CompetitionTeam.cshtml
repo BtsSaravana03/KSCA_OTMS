@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/CompMaster.js"></script>
+<div ng-controller="CompetitionMaster" ng-init="PageLoadCompTeam()">
+    <h5 class="text-primary">CompetitionTeam</h5>
+    <div class="my-4 row">
+        <div class="input-group input-group-sm tournament-dd col-lg-4">
+            <label class="input-group-text">Competition</label>
+            <select class="form-select" id="CompAdmin" ng-model="SelectedCompetition" ng-change="SelectedComp_change()">
+                <option value="{{c.CompId}}" ng-repeat="c in Compnames">{{c.Name}}</option>
+            </select>
+        </div>
+    </div>
+    <div class="my-4 row">
+        <div class="col-lg-3 col-md-3 myrowAlignmentpart">
+            <div>
+                <label for="search" style="top:-1.70rem;" class="InputLabel">Team List</label>
+                <form autocomplete="off">
+                    <input type='search' ng-model='searchbox' id="search" class="form-control" autocomplete="off" placeholder='Type here to search' style="text-transform:uppercase">
+                </form>
+            </div>
+            <div class="min-scroll" style="background-color:aliceblue">
+                <ul id='dropbox' class="listboxBG pl-2" style="text-decoration:none;padding-left:10px">
+                    <li class="listbox" id="list" ng-model="selectedclub" data-ng-repeat='Team in Teamlist | filter:searchbox | limitTo:20' style="list-style:none" data-ng-click='toggleSelectTeam(Team)'>
+                        <a><span data-ng-class='getClassName(Team)' aria-hidden='true' id="{{Team.TeamID}}"></span> {{Team.TeamName}} </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-5 col-md-5 myrowAlignmentpart" style="margin-left:70px">
+            <div class="row">
+                <div class="col-lg-11 col-11">
+                    <label for="selectedsearch" class="InputLabel">Selected Team List</label>
+                </div>
+            </div>
+            <div class="row PickedClubDiv">
+                <table style="width: 100% ">
+                    <thead class="black white-text" style=" position: -webkit-sticky; position: sticky; top: 0;">
+                        <tr style="text-align:center; height:3rem;" class="black white-text">
+                            <th>TeamID</th>
+                            <th style="width:300px">TeamName</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="ClubRow" style="text-align:center;" ng-repeat="SelectedTeam in SelectedTeams_filtered" ng-class="SelectedTeam.IsSelected ?'tr_Sel':'tr_NR'">
+                            <td class="tdFW" ng-click="HighlightRow(SelectedTeam)">
+                                <div>{{SelectedTeam.TeamID}}</div>
+                            </td>
+                            <td class="tdFW" ng-click="HighlightRow(SelectedTeam)">
+                                <div>{{SelectedTeam.TeamName}}</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-sm" name="ur-btn" ng-click="InsertCompTeam()">Submit</button>
+    </div>
+</div>
+

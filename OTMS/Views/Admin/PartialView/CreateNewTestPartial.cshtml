@@ -1,0 +1,118 @@
+﻿<form autocomplete="off">
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="input-group input-group-sm mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Test Name</span>
+                <input type="text" ng-model="FormName_TestBuilder" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+            </div>
+
+        </div>
+        <div class="col-lg-6">
+            <div class="input-group input-group-sm mb-3">
+                <label class="input-group-text" for="inputGroupSelect01">Assign To</label>
+                <select class="form-select" ng-model="selectedRole">
+                    <option ng-repeat="m in Rolemaster" value="{{m.Id}}">{{m.Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-12 mb-3">
+            <div class="input-group input-group-sm mb-3">
+                <input type="text" class="form-control text-uppercase" id="Add-params" placeholder="Add Parameter" ng-model="parameter" ng-keydown="addParamKeyPress($event)">
+                <button class="btn btn-outline-secondary" type="button" id="button-addon2" ng-click="addParameter()">+</button>
+            </div>
+            <ul class="list-style">
+                <li ng-repeat="m in parameterArray track by $index">{{m}} <i class="fa-regular fa-xmark text-danger" ng-click="removeParameter($index)"></i></li>
+            </ul>
+        </div>
+        <div class="col-lg-4 mt-2 ms-2 mb-3">
+            <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="customCheck1" ng-model="IsDerivative">
+                <label class="custom-control-label" for="customCheck1">Include Derivative</label>
+            </div>
+        </div>
+        <div class="col-lg-4 d-none">
+            <div class="input-group input-group-sm mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Summary Field</span>
+                <input type="text" ng-model="SummaryField" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+            </div>
+        </div>
+        <div class="col-lg-4 d-none">
+            <div class="input-group input-group-sm mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Report Field</span>
+                <input type="text" ng-model="ReportField" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+            </div>
+        </div>
+        <div class="col-lg-12 mt-3" ng-show="IsDerivative">
+            <div class="input-group input-group-sm mb-3">
+                @*<span class="input-group-text" id="inputGroup-sizing-sm">Derivative</span>*@
+                @*<input type="text" ng-model="Derivative_Name" ng-change="DerivativeNameNewCh()" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">*@
+                <textarea rows="2" placeholder="Type Derivative Column Name Here..." ng-model="Derivative_Name" ng-change="DerivativeNameNewCh()" class="form-control text-uppercase"></textarea>
+            </div>
+        </div>
+        <div class="col-lg-12" ng-show="IsDerivative">
+            <div class="input-group input-group-sm mb-3">
+                @*<span class="input-group-text" id="inputGroup-sizing-sm">Formula</span>
+                <input type="text" ng-model="Der_Formula" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">*@
+                <textarea rows="2" placeholder="Type Derivative Formula Here..." ng-model="Der_Formula" class="form-control text-uppercase"></textarea>
+            </div>
+        </div>
+        @*<div class="form-check mt-2" ng-show="parameterArray.length>1||Derivative_Name">
+            <input class="form-check-input" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="NewGroupContain">
+            <label class="form-check-label" for="flexCheckDefault">
+                Contain Group Columns
+            </label>
+        </div>*@
+        <div class="col-lg-4 mt-2 mb-3" ng-show="parameterArray.length>1||Derivative_Name">
+            <div class="custom-control custom-checkbox">
+                <input class="form-check-input" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="NewGroupContain">
+                <label class="form-check-label" for="flexCheckDefault">
+                    Contain Group Columns
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div ng-show="parameterArray.length>1">
+            <table class="table table-responsive table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Parameters</th>
+                        <th ng-show="NewGroupContain">Group</th>
+                        <th class="d-none">BenchMark Title</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in NewParamsGroup track by $index" ng-hide="$index==0">
+                        <td>{{$index}}</td>
+                        <td>{{m.Params}}</td>
+                        <td ng-show="NewGroupContain" ng-click="changeSpanToInput($event,$index,'G')">{{m.Group}}</td>
+                        <td ng-click="changeSpanToInput($event,$index,'B')" class="d-none">{{m.Benchmark}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <h5 class="fw-600 text-primary mt-4" ng-show="Derivative_Name">Derivatives</h5>
+        <div ng-show="Derivative_Name" style="width:100%;overflow-x:auto">
+            <table class="table table-responsive table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Parameters</th>
+                        <th ng-show="NewGroupContain">Group</th>
+                        <th class="d-none">BenchMark Title</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="m in NewDerivativeParamsGroup track by $index">
+                        <td>{{$index+1}}</td>
+                        <td>{{m.Params}}</td>
+                        <td ng-show="NewGroupContain" ng-click="changeSpanToInput($event,$index,'DG')">{{m.Group}}</td>
+                        <td ng-click="changeSpanToInput($event,$index,'DB')" class="d-none">{{m.Benchmark}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</form>

@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "SelectorInterface";
+    Layout = "~/Views/Shared/SuperSelectorLayout.cshtml";
+}
+
+<div ng-init="PageLoad('CH-Schedule')" ng-show="CurrPageSelector=='CH-Schedule'">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading">Selector</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    @*<li class="breadcrumb-item">G Kirsten</li>*@
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="row pb-5">
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="~/SuperSelector/ViewPlayers">
+                <div class="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#calendar"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">View Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/SuperSelector/EvaluatePlayers">
+                <div class="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#profile"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Evaluate Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/SuperSelector/ComparePlayers">
+                <div class="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addnote"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Compare Players</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="#">
+                <div class="ur-btn">
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#addreports"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Coach Feedback</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="app-card mb-4">
+        <div id='calendar'></div>
+    </div>
+</div>

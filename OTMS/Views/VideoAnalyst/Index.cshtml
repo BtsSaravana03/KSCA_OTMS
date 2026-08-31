@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/VideoAnalyst.js"></script>
+<div ng-controller="VideoAnalystControllerIndex" ng-init="PageLoadIndex('VA-DASHBOARD')">
+    <div class="row pb-5">
+        <div class="col-lg-3 col-md-4 mb-4">
+            <a href="#">
+                <div class="ur-btn active" name="ur-btn">
+                    <!-- <div class="ur-btn active" name="ur-btn"> -->
+                    <div class="ur-icon icon-color-blue">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#dashboard"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Dashboard</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/VideoAnalyst/PreviousUploads">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-green">
+                        <i class="fa-sharp fa-solid fa-clapperboard-play fs-1 text-success"></i>
+                    </div>
+                    <div class="ur-text">Previous Uploads</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-4  mb-4">
+            <a href="~/VideoAnalyst/UploadVideo">
+                <div class="ur-btn" name="ur-btn">
+                    <div class="ur-icon icon-color-red">
+                        <svg>
+                            <use xlink:href="~/Content/images/icon.svg#uploadreports"></use>
+                        </svg>
+                    </div>
+                    <div class="ur-text">Upload</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</div>

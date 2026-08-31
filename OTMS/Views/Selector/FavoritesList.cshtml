@@ -1,0 +1,39 @@
+﻿
+@{
+    ViewBag.Title = "Selector Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div ng-init="pageLoadFavorites()">
+    <div class="app-card mb-4">
+        <div class="row">
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <form autocomplete="off">
+                        <input type="text" class="form-control form-search" placeholder="Search Selection" ng-model="PlayerSearch">
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row pt-3" id="totalcontainer" ng-repeat="n in getFavorites|unique: 'SelectionName'">
+            <h5 class="mb-4">{{n.SelectionName | uppercase}}</h5>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan" ng-repeat="m in getFavorites | filter:PlayerSearch" ng-show="m.SelectionName == n.SelectionName">
+                <a href="~/Selector/PlayerProfile?pid={{m.UID}}">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">{{m.PlayerName}}</div>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-9" ng-click="RemovePlayersMySelection(m.AutoID)"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+        </div>
+        <div ng-show="getFavorites.length==0" class="mt-5 text-center">
+            <h6>No Records To Show</h6>
+        </div>
+    </div>
+</div>
+
+

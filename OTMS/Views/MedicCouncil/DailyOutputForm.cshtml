@@ -1,0 +1,738 @@
+﻿
+@{
+    ViewBag.Title = "Medic/Physio/S&C Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Physio.js"></script>
+<style>
+    #thumbwrap {
+        position: relative;
+    }
+
+    .thumb span {
+        position: absolute;
+        visibility: hidden;
+    }
+
+    .thumb:hover, .thumb:hover span {
+        visibility: visible;
+        top: 0;
+        right: 50px;
+        z-index: 1000;
+    }
+
+    .decorated {
+        overflow: hidden;
+        text-align: center;
+    }
+
+        .decorated > span {
+            position: relative;
+            display: inline-block;
+        }
+
+            .decorated > span:before, .decorated > span:after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                border-bottom: 2px solid;
+                width: 100vw;
+                margin: 0 20px;
+            }
+
+            .decorated > span:before {
+                right: 100%;
+            }
+
+            .decorated > span:after {
+                left: 100%;
+            }
+
+    .sts {
+        text-align: center;
+        padding: 40px 0;
+        background: #EBF0F5;
+    }
+
+    h1 {
+        color: #88B04B;
+        font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+        font-weight: 900;
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #404F5E;
+        font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .checkmark {
+        color: #9ABC66;
+        font-size: 100px;
+        line-height: 200px;
+        margin-left: -15px;
+    }
+
+    .card {
+        background: white;
+        padding: 60px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+    }
+
+    @@media(max-width:700px) {
+        .Rpeimg {
+            width: 100%;
+        }
+    }
+</style>
+<div ng-controller="PhysioDailyOutputController" ng-init="PageLoad('MD-DailyOutputForm')">
+    <div class="d-flex mt-3 mb-3 justify-content-end">
+        <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+    </div>
+    <div class="d-flex gap-2 my-4 flex-wrap">
+        <div>
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Camp</label>
+                <select class="form-select" ng-model="Camp" ng-change="CampChange()">
+                    <option value="{{m.CampId}}" ng-repeat="m in CampData">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+
+        </div>
+        <div>
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Session</label>
+                <select class="form-select" ng-model="Session" ng-change="getPhysioOutput()">
+                    <option value="{{m.SessionId}}" ng-repeat="m in SessionData">{{m.Session_Name}}</option>
+                </select>
+            </div>
+
+        </div>
+        <div>
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Date</label>
+                <input type="date" name="Date" value="" id="Date" class="form-control" ng-model="Date" ng-change="getPhysioOutput()" />
+            </div>
+
+        </div>
+    </div>
+    <div ng-show="Status" class="mt-5">
+        <div class="d-flex flex-row-reverse">
+            <button class="btn btn-primary mb-4" ng-click="demoFromHTML()"  ng-show="!$parent.isMobile">Export To PDF</button>
+        </div>
+
+        @*<div class="sts">
+                <div class="card">
+                    <div style="border-radius:200px; height:200px; width:200px; background: #F8FAF5; margin:0 auto;">
+                        <i class="checkmark">✓</i>
+                    </div>
+                    <h1>Success</h1>
+                    <p>Your Activity Has been Submitted</p>
+                </div>
+            </div>*@
+
+    <table class="table table-bordered" id="pills-tabContent">
+        <tr>
+            <th class="fw-600">Session No.</th>
+            <td>{{Report[0].Session_Name}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Session Date</th>
+            <td>{{Report[0].StartDate}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Session Timing</th>
+            <td>{{Report[0].Time.substring(0,5)}}</td>
+        </tr>
+
+        <tr>
+            <th class="fw-600">Age Category</th>
+            <td>{{Report[0].AgeCategory}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Zone</th>
+            <td>{{Report[0].ZoneName}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Activity</th>
+            <td>{{Report[0].Activity}}</td>
+        </tr>
+        <tr ng-show="Role=='10'">
+            <th class="fw-600">Regimen</th>
+            <td>{{Report[0].Regimen}}</td>
+        </tr>
+        <tr ng-hide="Report[0].Activity=='None' || Role=='11'">
+            <th class="fw-600">Session</th>
+            <td>
+                <table class="table table-bordered text-center">
+                    <tr class="table-info fw-600">
+                        <td>Strength/Mobility/Pre-hab</td>
+                        <td>Conditioning</td>
+                        <td>RecoverySession</td>
+                    </tr>
+                    <tr>
+                        <td>{{StrengthCount}}</td>
+                        <td>{{ConditioningCount}}</td>
+                        <td>{{RecoveryCount}}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr ng-hide="Report[0].Activity=='None' || Role=='10'">
+            <th class="fw-600">Injury</th>
+            <td>
+                <table class="table table-bordered text-center">
+                    <tr class="table-info fw-600">
+                        <td>Player Name</td>
+                        <td>Injury</td>
+                        <td>Remark</td>
+                    </tr>
+                    <tr ng-repeat="m in players_injury" ng-show="m.Injury || m.Remark">
+                        <td>{{m.Player_Name}}</td>
+                        <td>{{m.Injury}}</td>
+                        <td>{{m.Remark}}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr ng-hide="Report[0].Activity=='None'|| Role=='10'">
+            <th class="fw-600">Treatment</th>
+            <td>
+                <table class="table table-bordered text-center">
+                    <tr class="table-info fw-600">
+                        <td>Player Name</td>
+                        <td>Treatment</td>
+                    </tr>
+                    <tr ng-repeat="m in players_injury" ng-show="m.Treatment">
+                        <td>{{m.Player_Name}}</td>
+                        <td>{{m.Treatment}}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr ng-show="Report[0].Activity =='None'">
+            <th class="fw-600">Academy Work</th>
+            <td>{{Report[0].AcademicWork}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Remarks</th>
+            <td>{{Report[0].Remarks}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Subjective Assessment</th>
+            <td>{{Report[0].SubjectiveAssessment}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Objective Assessment</th>
+            <td>{{Report[0].ObjectiveAssessment}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Analysis</th>
+            <td>{{Report[0].Analysis}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Plan</th>
+            <td>{{Report[0].Plan}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">ActivityRestrictedTo</th>
+            <td>{{Report[0].ActivityRestrictedTo}}</td>
+        </tr>
+        <tr>
+            <th class="fw-600">Report By</th>
+            <td><span ng-show="Role=='11'" class="fw-600">Dr.</span>{{Report[0].ReportedBy}}</td>
+        </tr>
+    </table>
+
+    </div>
+    <div class="mt-4" ng-show="Camp && Session && Date && !Status">
+        @*<div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Camp Details
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+
+                            <div class="row mt-4">
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label class="input-group-text">Session Time</label>
+                                        <input type="time" name="name" class="form-control" value="" id="SessionTime" ng-model="SessionTime" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label class="input-group-text">Zone</label>
+                                        <select class="form-select" ng-model="Zone">
+                                            <option value="{{m.ID}}" ng-repeat="m in DivisionMaster">{{m.Name}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label class="input-group-text">Age Category</label>
+                                        <select class="form-select" ng-model="AgeCategory" id="AgeCategory">
+                                            <option value="U-16">U-16</option>
+                                            <option value="U-19">U-19</option>
+                                            <option value="U-23">U-23</option>
+                                            <option value="U-14">U-14</option>
+                                            <option value="Senior">Senior</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label class="input-group-text">Activity</label>
+                                        <select class="form-select" ng-model="Activity" id="Activity">
+                                            <option value="None">None</option>
+                                            <option value="Skills/Drills">Skills/Drills</option>
+                                            <option value="Fielding">Fielding</option>
+                                            <option value="Conditioning">Conditioning</option>
+                                            <option value="Strength">Strength</option>
+                                            <option value="Match">Match</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" ng-hide="Activity=='None'">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Injury Details
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <table class="table table-bordered text-center mt-4">
+                                <thead>
+                                    <tr class="table-info fw-600">
+                                        <td class="w-25">Player Name</td>
+                                        <td>Injury</td>
+                                        <td>Remark</td>
+                                        <td>Treatment</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="m in players_injury">
+                                        <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                        <td id="text-{{m.Player_UID}}" ng-if="m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Injury}}</td>
+                                        <td id="text-{{m.Player_UID}}" ng-if="!m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                        <td id="remark-{{m.Player_UID}}" ng-if="m.Remark" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Remark}}</td>
+                                        <td id="remark-{{m.Player_UID}}" ng-if="!m.Remark" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                        <td id="treatment-{{m.Player_UID}}" ng-if="m.Treatment" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Treatment}}</td>
+                                        <td id="treatment-{{m.Player_UID}}" ng-if="!m.Treatment" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Remarks
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                        <div class="row m-4">
+                            <div class="col-lg-6" ng-show="Activity=='None'">
+                                <div>
+                                    <textarea placeholder="Acadamy Work" ng-model="AcademyWork" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6">
+                                <div>
+                                    <textarea placeholder="Remarks" ng-model="Remarks" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+
+
+        <div class="accordion" id="accordionPanelsStayOpenExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                    <button class="accordion-button fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                        Camp Details
+                    </button>
+                </h2>
+                <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingOne">
+                    <div class="accordion-body">
+
+                        <div class="row">
+                            <div class="col-lg-6 mt-4">
+                                <div class="input-group">
+                                    <label class="input-group-text">Session Time</label>
+                                    <input type="time" name="name" class="form-control" value="" id="SessionTime" ng-model="SessionTime" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mt-4">
+                                <div class="input-group">
+                                    <label class="input-group-text">Zone</label>
+                                    <select class="form-select" ng-model="Zone">
+                                        <option value="{{m.ID}}" ng-repeat="m in DivisionMaster">{{m.Name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 mt-4">
+                                <div class="input-group">
+                                    <label class="input-group-text">Age Category</label>
+                                    <select class="form-select" ng-model="AgeCategory" id="AgeCategory">
+                                        <option value="U-16">U-16</option>
+                                        <option value="U-19">U-19</option>
+                                        <option value="U-23">U-23</option>
+                                        <option value="U-14">U-14</option>
+                                        <option value="Senior">Senior</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mt-4">
+                                <div class="input-group">
+                                    <label class="input-group-text">Activity</label>
+                                    <select class="form-select" ng-model="Activity" id="Activity">
+                                        <option value="None">None</option>
+                                        <option value="Skills/Drills">Skills/Drills</option>
+                                        <option value="Fielding">Fielding</option>
+                                        <option value="Conditioning">Conditioning</option>
+                                        <option value="Strength">Strength</option>
+                                        <option value="Match">Match</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row" ng-show="Role=='10'">
+                            <div class="col-lg-6 mt-4">
+                                <div class="input-group">
+                                    <label class="input-group-text">Regimen</label>
+                                    <select class="form-select" ng-model="Regimen" id="Regimen">
+                                        <option value="Warm-Up">Warm-Up</option>
+                                        <option value="Cool-Down">Cool-Down</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item d-none" @*ng-hide="Activity=='None'|| Role=='10'"*@>
+                <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                    <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                        Injury Details
+                    </button>
+                </h2>
+                <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingTwo">
+                    <div class="accordion-body">
+                        <table class="table table-bordered text-center mt-4">
+                            <thead>
+                                <tr class="table-info fw-600">
+                                    <td class="w-25">Player Name</td>
+                                    <td>Injury</td>
+                                    <td>Injury Remark</td>
+                                    <td>Treatment Remark</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="m in players_injury">
+                                    <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                    <td id="text-{{m.Player_UID}}" ng-if="m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Injury}}</td>
+                                    <td id="text-{{m.Player_UID}}" ng-if="!m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                    <td id="remark-{{m.Player_UID}}" ng-if="m.Remark" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Remark}}</td>
+                                    <td id="remark-{{m.Player_UID}}" ng-if="!m.Remark" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                    <td id="treatment-{{m.Player_UID}}" ng-if="m.Treatment" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Treatment}}</td>
+                                    <td id="treatment-{{m.Player_UID}}" ng-if="!m.Treatment" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name,m.Remark,m.Treatment)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" ng-hide="Activity=='None'|| Role=='11'">
+                <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                    <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                        Session
+                    </button>
+                </h2>
+                <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingTwo">
+                    <div class="accordion-body">
+                        <div class="overflow-auto">
+
+
+                            <table class="table table-bordered text-center mt-4">
+                                <thead>
+                                    <tr class="table-info fw-600">
+                                        <td class="w-25">Player Name</td>
+                                        <td>Strength/Mobility/Pre-hab</td>
+                                        <td>Conditioning</td>
+                                        <td>Recovery Session</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr ng-repeat="m in players_activity">
+                                        <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                        <td><input class="form-check-input Chk-Strength" type="checkbox" name="check-{{m.Player_UID}}" value="Strength/Mobility/Pre-hab" ng-checked="m.Activity.includes('Strength/Mobility/Pre-hab')" /></td>
+                                        <td><input class="form-check-input Chk-Conditioning" type="checkbox" name="check-{{m.Player_UID}}" value="Conditioning" ng-checked="m.Activity.includes('Conditioning')" /></td>
+                                        <td><input class="form-check-input Chk-RecoverySession" type="checkbox" name="check-{{m.Player_UID}}" value="RecoverySession" ng-checked="m.Activity.includes('RecoverySession')" /></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" ng-show="Activity=='None'">
+                <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                    <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+                        Academy
+                    </button>
+                </h2>
+                <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+                    <div class="accordion-body">
+                        <div class="row">
+                            <div class="col-lg-6" >
+                                <div>
+                                    <textarea placeholder="Acadamy Work" ng-model="AcademyWork" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                    <button class="accordion-button collapsed fw-600 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+                        Remarks
+                    </button>
+                </h2>
+                <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+                    <div class="accordion-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div>
+                                    <label>Remarks</label>
+                                    <textarea ng-model="Remarks" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6" ng-hide="Role=='10'">
+                                <div>
+                                    <label>Subjective Assessment</label>
+                                    <textarea ng-model="SubjectiveAssessment" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6" ng-hide="Role=='10'">
+                                <div>
+                                    <label>Objective Assessment</label>
+                                    <textarea ng-model="ObjectiveAssessment" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6" ng-hide="Role=='10'">
+                                <div>
+                                    <label>Analysis</label>
+                                    <textarea ng-model="Analysis" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6" ng-hide="Role=='10'">
+                                <div>
+                                    <label>Plan</label>
+                                    <textarea ng-model="Plan" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6" ng-hide="Role=='10'">
+                                <div>
+                                    <label>Activity Restricted To</label>
+                                    <textarea ng-model="ActivityRestrictedTo" class="form-control"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="mt-5">
+            <button class="btn btn-sm" name="ur-btn" ng-click="onFormSubmit('0')">Save as Draft</button>
+            <button class="btn btn-sm" name="ur-btn" ng-click="onFormSubmit('1')">Submit</button>
+        </div>
+    </div>
+    <div class="modal fade" id="InjuryModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-600 text-primary text-start">{{EditPlayerName}}</h5>
+                    <button type="button" class="btn-close" id="InjuryModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <textarea class="form-control" placeholder="Type Here Injuries.." ng-model="EditInjury">{{EditInjury}}</textarea>
+
+                    <textarea class="form-control mt-3" placeholder="Type Here Injury Remarks.." ng-model="EditRemark">{{EditRemark}}</textarea>
+                    <textarea class="form-control mt-3" placeholder="Type Here Treatment Remark.." ng-model="EditTreatment">{{EditTreatment}}</textarea>
+                    <br />
+                    <div class="d-flex flex-row-reverse">
+                        <button class="btn btn-sm" name="ur-btn" ng-click="InjuryDBSave()">Add Injury</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ReportWrap" class="d-none">
+        <div class="mt-4 mb-4">
+            <div class="text-center">
+                <img src="~/Content/images/kscalogo.png" alt="Alternate Text" width="100px" />
+                <br />
+                <br />
+                <h5 class="fw-600 text-dark text-decoration-underline">KSCA ACADEMY</h5>
+                <h5 class="fw-600 text-dark text-decoration-underline" ng-show="Role=='11'">Physio's Daily Report Form</h5>
+                <h5 class="fw-600 text-dark text-decoration-underline" ng-show="Role=='10'">S&C's Daily Report Form</h5>
+            </div>
+        </div>
+        <table class="table table-bordered" id="pills-tabContent">
+            <tr>
+                <th class="fw-600">Session No.</th>
+                <td>{{Report[0].Session_Name}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Date</th>
+                <td>{{Report[0].StartDate}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Timing</th>
+                <td>{{Report[0].Time.substring(0,5)}}</td>
+            </tr>
+
+            <tr>
+                <th class="fw-600">Age Category</th>
+                <td>{{Report[0].AgeCategory}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Zone</th>
+                <td>{{Report[0].ZoneName}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Activity</th>
+                <td>{{Report[0].Activity}}</td>
+            </tr>
+            <tr ng-show="Role=='10'">
+                <th class="fw-600">Regimen</th>
+                <td>{{Report[0].Regimen}}</td>
+            </tr>
+            <tr ng-hide="Report[0].Activity=='None' || Role=='11'">
+                <th class="fw-600">Session</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Strength/Mobility/Pre-hab</td>
+                            <td>Conditioning</td>
+                            <td>RecoverySession</td>
+                        </tr>
+                        <tr>
+                            <td>{{StrengthCount}}</td>
+                            <td>{{ConditioningCount}}</td>
+                            <td>{{RecoveryCount}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr ng-hide="Report[0].Activity=='None' || Role=='10'">
+                <th class="fw-600">Injury</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Injury</td>
+                            <td>Remark</td>
+                        </tr>
+                        <tr ng-repeat="m in players_injury" ng-show="m.Injury || m.Remark">
+                            <td>{{m.Player_Name}}</td>
+                            <td>{{m.Injury}}</td>
+                            <td>{{m.Remark}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr ng-hide="Report[0].Activity=='None'|| Role=='10'">
+                <th class="fw-600">Treatment</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Treatment</td>
+                        </tr>
+                        <tr ng-repeat="m in players_injury" ng-show="m.Treatment">
+                            <td>{{m.Player_Name}}</td>
+                            <td>{{m.Treatment}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr ng-show="Report[0].Activity =='None'">
+                <th class="fw-600">Academy Work</th>
+                <td>{{Report[0].AcademicWork}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Remarks</th>
+                <td>{{Report[0].Remarks}}</td>
+            </tr>
+
+            <tr>
+                <th class="fw-600">Subjective Assessment</th>
+                <td>{{Report[0].SubjectiveAssessment}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Objective Assessment</th>
+                <td>{{Report[0].ObjectiveAssessment}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Analysis</th>
+                <td>{{Report[0].Analysis}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Plan</th>
+                <td>{{Report[0].Plan}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">ActivityRestrictedTo</th>
+                <td>{{Report[0].ActivityRestrictedTo}}</td>
+            </tr>
+            
+            <tr>
+                <th class="fw-600">Report By</th>
+                <td><span ng-show="Role=='11'" class="fw-600">Dr.</span>{{Report[0].ReportedBy}}</td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+

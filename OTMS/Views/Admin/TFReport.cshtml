@@ -1,0 +1,382 @@
+﻿@using System.Data
+@model DataTable
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<style>
+    .tableFixHead {
+        overflow: auto;
+        height: 80vh;
+    }
+
+        .tableFixHead thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #04378b;
+        }
+
+    /* Just common table stuff. Really. */
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        padding: 8px 16px;
+    }
+
+    th {
+        background: #eee;
+    }
+
+        th[colspan="7"] {
+            font-size: 14px;
+            color: #fff;
+        }
+</style>
+<div ng-init="PageLoadTFR('A-TFR')">
+    <div class="d-flex justify-content-between">
+        <div class="d-flex gap-2">
+            <div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Season</label>
+                    <select class="form-select" ng-model="seasonSelect">
+                        <option value="{{undefined}}">All Season</option>
+                        <option ng-repeat="m in Seasons" value="{{m.Id}}">{{m.Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Competition</label>
+                    <select class="form-select" id="CompAdmin" ng-model="SelectedCompetition" ng-change="Selectedcategory='';selectedAgeCategory=''">
+                        <option value="All" ng-show="!seasonSelect">All Competitions</option>
+                        <option value="{{c.CompId}}" ng-repeat="c in showcompetition_new|filter:{Season:seasonSelect}">{{c.Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div ng-show="SelectedCompetition=='All'">
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Age Category</label>
+                    <select class="form-select" id="SelectedAgecategory" ng-model="selectedAgeCategory" ng-change="Selectedcategory=''">
+                        <option value="U-16">U-16</option>
+                        <option value="U-19">U-19</option>
+                        <option value="U-23">U-23</option>
+                        <option value="Senior">Senior</option>
+                    </select>
+                </div>
+            </div>
+            <div >
+                <div class="input-group input-group-sm mb-3">
+                    <label class="input-group-text" for="inputGroupSelect01">Category</label>
+                    <select class="form-select" id="Selectedcategory" ng-model="Selectedcategory" ng-change="LoadPageTRFReport()">
+                        @*<option value="{{c.CompId}}" ng-repeat="c in Compnames">{{c.Name}}</option>*@
+                        <option value="Batting">Batting</option>
+                        <option value="Bowling">Bowling</option>
+                        <option value="Wicket-Keeper">WicketKeeping</option>
+                    </select>
+                </div>
+            </div>
+
+
+        </div>
+        @if (Model.Rows.Count > 0)
+        {
+            <div class="text-end">
+                @*<button class="btn btn-sm btn-primary" ng-click="exportToExcel('xlsx')" ng-show="Selectedcategory">EXPORT TO EXCEL</button>*@
+                <button class="btn btn-sm" name="ur-btn"  ng-show="!$parent.isMobile" onclick="tableToExcel('tbl_exporttable_to_xls', document.getElementById('CompAdmin').value +'-'+document.getElementById('Selectedcategory').value )"><i class="fa-regular fa-file-spreadsheet"></i> Export</button>
+            </div>
+        }
+    </div>
+    
+    
+    <div class="mt-3 tableFixHead">
+        @if (Model.Rows.Count > 0)
+        {
+
+            <table class="table table-sm table-bordered" id="tbl_exporttable_to_xls">
+                <thead>
+                    <tr class="text-light table-striped table-bg-row text-break" name="ur-btn" style="background-color: #04378b;color:#fff">
+                        <th class="text-center table-style-fixture-header">Player Name</th>
+                        <th class="text-center table-style-fixture-header">M</th>
+                        <th class="text-center table-style-fixture-header">I</th>
+                        @if (Model.Rows[0]["Role"].ToString() == "Bowling")
+                        {
+
+
+                            <th class="text-center table-style-fixture-header">W</th>
+                        }
+                        else if (Model.Rows[0]["Role"].ToString() == "Batting")
+                        {
+                            <th class="text-center table-style-fixture-header">Runs</th>
+                            <th class="text-center table-style-fixture-header">100s</th>
+                        }
+                        else
+                        {
+                            <th class="text-center table-style-fixture-header">Runs</th>
+                        }
+
+                        <th class="text-center table-style-fixture-header">Grade</th>
+                        <th class="text-center table-style-fixture-header" colspan="@Model.Rows[0]["Colspan"]">SELECTORS/TRDOs</th>
+                        <th class="text-center table-style-fixture-header">Perception Cues</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var exist = "";
+                        foreach (DataRow row in Model.Rows)
+                        {
+                            if (exist != row["UID"].ToString())
+                            {
+
+                                exist = row["UID"].ToString();
+                                <tr class="fw-600 table-bordered" style="background-color: #cfe2ff">
+                                    @if (Model.Rows[0]["Role"].ToString() == "Batting")
+                                    {
+                                        <td colspan="6"></td>
+                                    }
+                                    else
+                                    {
+                                        <td colspan="5"></td>
+                                    }
+                                    @{
+                                        int count = 0;
+                                        string col = Model.Rows[0]["Colspan"].ToString();
+                                        int MaxincrementRows = int.Parse(col);
+                                        string colCount = row["Counts"].ToString();
+                                    }
+
+
+                                    @foreach (DataRow m in Model.Rows)
+                                    {
+
+                                        if (count <= MaxincrementRows)
+                                        {
+                                            if (count < int.Parse(colCount))
+                                            {
+                                                if (row["UID"].ToString() == m["UID"].ToString())
+                                                {
+                                                    <td class="text-uppercase text-break">@m["USERNAME"]-@m["Month"]</td>
+                                                    count++;
+                                                }
+                                            }
+                                            else if (count >= int.Parse(colCount) && count <= MaxincrementRows)
+                                            {
+
+                                                <td class="text-uppercase text-break"></td>
+                                                count++;
+                                            }
+
+
+
+
+                                        }
+                                    }
+
+                                    @*<td></td>*@
+                                </tr>
+                                <tr class="table-bordered">
+                                    <td class="text-center table-style-fixture text-uppercase">@row["PlayerName"]</td>
+                                    <td class="text-center table-style-fixture">@row["M"]</td>
+                                    <td class="text-center table-style-fixture">@row["I"]</td>
+                                    @if (Model.Rows[0]["Role"].ToString() == "Bowling")
+                                    {
+                                        <td class="text-center table-style-fixture">@row["W"]</td>
+                                    }
+                                    else if (Model.Rows[0]["Role"].ToString() == "Batting")
+                                    {
+                                        <td class="text-center table-style-fixture">@row["R"]</td>
+                                        <td class="text-center table-style-fixture">@row["_100s"]</td>
+                                    }
+                                    else
+                                    {
+                                        <td class="text-center table-style-fixture">@row["R"]</td>
+                                    }
+
+
+                                    <td class="text-center table-style-fixture">@row["GRADE"]</td>
+                                    @*@{
+                                            int count = 0;
+                                            string col = Model.Rows[0]["Colspan"].ToString();
+                                            int incrementRows = int.Parse(col);
+                                        }*@
+                                    @foreach (DataRow p in Model.Rows)
+                                    {
+                                        if (!string.IsNullOrWhiteSpace(Model.Rows[0]["Role"].ToString()))
+                                        {
+                                            if (row["UID"].ToString() == p["UID"].ToString())
+                                            {
+                                                if (Model.Rows[0]["Role"].ToString() == "Batting")
+                                                {
+                                                    <td class="text-break">
+                                                        Temperment & Technique - @p["TAT"] <br />
+                                                        Ability To Handle Pressure - @p["ATHP"]<br />
+                                                        Fitness - @p["FITNESS"]<br />
+                                                        R&W - @p["RBW"]<br />
+                                                        Fielding - @p["FIELDING"]<br />
+                                                        <br />
+                                                        <div class="ignore-cell">
+                                                            <div class="form-check">
+                                                                @if (p["isExclude"].ToString() == "1")
+                                                                {
+                                                                    <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]" checked>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]">
+                                                                }
+                                                                <label class="form-check-label" for="flexCheckDefault">
+                                                                    EXCLUDE
+                                                                </label>
+                                                            </div>
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control form-control-sm" placeholder="COMMENTS" id="text-@p["Autoid"]" value="@p["Comment"]" />
+                                                                <button class="btn btn-sm btn-success" ng-click="postTFPComment(@p["Autoid"])"><i class="fa-duotone fa-check"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                }
+                                                else if (Model.Rows[0]["Role"].ToString() == "Wicket-Keeper")
+                                                {
+                                                    <td class="text-break">
+                                                        FB Technique - @p["Form_One"] <br />
+                                                        Spinner technique - @p["Form_Two"]<br />
+                                                        Concentration - @p["Form_Three"]<br />
+                                                        Ability to Read the Game - @p["Form_Four"]<br />
+                                                        Fitness - @p["Form_Five"]<br />
+                                                        <br />
+                                                        <div class="ignore-cell">
+                                                            <div class="form-check">
+                                                                @if (p["isExclude"].ToString() == "1")
+                                                                {
+                                                                    <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]" checked>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]">
+                                                                }
+                                                                <label class="form-check-label" for="flexCheckDefault">
+                                                                    EXCLUDE
+                                                                </label>
+                                                            </div>
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control form-control-sm" placeholder="COMMENTS" id="text-@p["Autoid"]" value="@p["Comment"]" />
+                                                                <button class="btn btn-sm btn-success" ng-click="postTFPComment(@p["Autoid"])"><i class="fa-duotone fa-check"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                }
+                                                else if (Model.Rows[0]["Role"].ToString() == "Bowling")
+                                                {
+                                                    if (p["FormID"].ToString() == "13")
+                                                    {
+                                                        <td class="text-break">
+                                                            Ability to Spin the Ball - @p["Form_One"] <br />
+                                                            Temperment - @p["Form_Two"]<br />
+                                                            Length and Accuracy - @p["Form_Three"]<br />
+                                                            Fitness - @p["Form_Four"]<br />
+                                                            Fielding - @p["Form_Five"]<br />
+                                                            <br />
+                                                            <div class="ignore-cell">
+                                                                <div class="form-check">
+                                                                    @if (p["isExclude"].ToString() == "1")
+                                                                    {
+                                                                        <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]" checked>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]">
+                                                                    }
+                                                                    <label class="form-check-label" for="flexCheckDefault">
+                                                                        EXCLUDE
+                                                                    </label>
+                                                                </div>
+                                                                <div class="input-group">
+                                                                    <input type="text" class="form-control form-control-sm" placeholder="COMMENTS" id="text-@p["Autoid"]" value="@p["Comment"]" />
+                                                                    <button class="btn btn-sm btn-success" ng-click="postTFPComment(@p["Autoid"])"><i class="fa-duotone fa-check"></i></button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    }
+                                                    else if (p["FormID"].ToString() == "17")
+                                                    {
+                                                        <td class="text-break">
+                                                            Ability to Swing the Ball - @p["Form_One"] <br />
+                                                            Temperment - @p["Form_Two"]<br />
+                                                            Length and Accuracy - @p["Form_Three"]<br />
+                                                            Fitness - @p["Form_Four"]<br />
+                                                            Fielding - @p["Form_Five"]<br />
+                                                            <br />
+                                                            <div class="ignore-cell">
+                                                                <div class="form-check">
+                                                                    @if (p["isExclude"].ToString() == "1")
+                                                                    {
+                                                                        <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]" checked>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input class="form-check-input" type="checkbox" value="" id="checkbox-@p["Autoid"]">
+                                                                    }
+                                                                    <label class="form-check-label" for="flexCheckDefault">
+                                                                        EXCLUDE
+                                                                    </label>
+                                                                </div>
+                                                                <div class="input-group">
+                                                                    <input type="text" class="form-control form-control-sm" placeholder="COMMENTS" id="text-@p["Autoid"]" value="@p["Comment"]" />
+                                                                    <button class="btn btn-sm btn-success" ng-click="postTFPComment(@p["Autoid"])"><i class="fa-duotone fa-check"></i></button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    }
+                                                }
+
+                                            }
+                                        }
+
+                                    }
+                                    @*<td></td>*@
+                                </tr>
+
+
+                            }
+                        }
+
+                    }
+                </tbody>
+            </table>
+
+        }
+    </div>
+</div>
+
+<script type="text/javascript">
+    //var tableToExcel = (function () {
+        
+    //    var uri = 'data:application/vnd.ms-excel;base64,'
+    //        , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+    //        , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+    //        , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+    //    return function (table, name) {
+    //        let tableClone = $('#'+table).clone();
+    //        tableClone
+    //            .find(".ignore-cell")
+    //            .each(function () {
+    //                $(this).remove();
+    //            });
+    //        if (!table.nodeType) table = tableClone[0];
+    //        console.log(table);
+            
+    //        var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+    //        //window.location.href = uri + base64(format(template, ctx))
+    //        var a = document.createElement('a');
+    //        a.href = uri + base64(format(template, ctx))
+    //        a.download = name + '.xls';
+    //        a.click();
+            
+    //    }
+        
+    //})()
+</script>

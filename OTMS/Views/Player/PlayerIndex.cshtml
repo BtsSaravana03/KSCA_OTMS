@@ -1,0 +1,215 @@
+﻿
+@{
+    ViewBag.Title = "Player Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-init="pageLoadPlayer('PL-Index')">
+    <div class="d-flex mb-4 justify-content-between">
+        <div>
+            <h5 class="page-heading">Under 14 Boys</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Home</li>
+                    <li class="breadcrumb-item">Player</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary fs-6 d-flex align-items-center py-0 ps-1" onclick="location.href='Comparison.html';"><i class="fa-solid fa-plus px-1"></i>  <span> Comparison</span></button>
+            <button type="button" class="btn btn-outline-primary d-flex align-items-center py-0 ps-1"><i class="fa-solid fa-plus px-1"></i><span> Add Note</span></button>
+        </div>
+    </div>
+    <div class="app-card mb-4">
+        <div class="row">
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <label class="form-label">Select Category</label>
+                    <select class="form-select">
+                        <option selected>Under-14</option>
+                        <option value="1">Under-16</option>
+                        <option value="2">Under-19</option>
+                        <option value="3">Under-25</option>
+                        <option value="4">Senior Men</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="from-group">
+                    <label class="form-label">Select Player</label>
+                    <input type="text" class="form-control form-search" placeholder="Search Player">
+                </div>
+            </div>
+        </div>
+        <div class="row pt-3" id="totalcontainer">
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="~/Player/PlayerDetails">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Aditya M</div>
+                            <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn " id="com-btn-1" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Aditya Kumar</div>
+                            <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn " id="com-btn-2" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Ajay Kumar</div>
+                            <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-3" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Bharath</div>
+                            <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-4" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Bheem K</div>
+                            <span class="fs-7 app-text-gray">Left Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-5" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">David J</div>
+                            <span class="fs-7 app-text-gray">Right Hand Batsman</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn " id="com-btn-6" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Kedar Yadav</div>
+                            <span class="fs-7 app-text-gray">Fast Bowler</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-7" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Manigandan</div>
+                            <span class="fs-7 app-text-gray">Fast Bowler</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-8" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Manish K</div>
+                            <span class="fs-7 app-text-gray">Off Spinner</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-9" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">P Prateek</div>
+                            <span class="fs-7 app-text-gray">Leg Break</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-10" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Prakash</div>
+                            <span class="fs-7 app-text-gray">Leg Break</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-11" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-md-6 mb-4 position-relative getspan">
+                <a href="#">
+                    <div class="player-list-box">
+                        <img src="~/Content/images/palyer-small.png" class="player-img">
+                        <div>
+                            <div class="app-text-color-100 fw-600 fs-6">Pranav T</div>
+                            <span class="fs-7 app-text-gray">Wicketkeeper</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="compare-btn" id="com-btn-12" onclick="toggleActive(this.id)"><i class="bi bi-check-circle-fill"></i></span>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function toggleActive(id) {
+        var arr = [];
+        var element = document.getElementById(id);
+        if (element.classList.contains('active')) {
+            element.classList.remove('active');
+        } else {
+            element.classList.add('active');
+        }
+        var header = document.getElementById("totalcontainer");
+        var btns = header.getElementsByClassName("compare-btn");
+        for (var i = 0; i < btns.length; i++) {
+            if (btns[i].classList.contains('active')) {
+                arr.push(btns[i]);
+            }
+
+        }
+        if (arr.length > 2) {
+            arr[0].classList.remove('active');
+        }
+
+
+    }
+</script>

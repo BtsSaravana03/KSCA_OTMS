@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="https://rawcdn.githack.com/FuriosoJack/TableHTMLExport/v2.0.0/src/tableHTMLExport.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.0.10/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/table-to-json@1.0.0/lib/jquery.tabletojson.min.js"></script>
+<div ng-controller="coachReportAdminController" ng-init="PageLoadReportView()">
+    <div>
+        <div class="card bg-cyan">
+
+            <div class="card-body">
+                <div class="d-flex flex-row-reverse">
+                    <div>
+                        <button class="btn btn-sm" name="ur-btn" ng-click="generatePDF()"  ng-show="!$parent.isMobile">Export Pdf</button>
+                    </div>
+                </div>
+                @*<h5 class="fw-600 text-primary">Daily Report</h5>*@
+                <table class="table table-bordered mt-5 m-auto w-75">
+                    <tr>
+                        <td><span class="fw-600 h6 me-2 w-25">Camp Name: </span><span class="fw-600 text-primary h6">{{fullDetails[0].Camp_Name}}</span></td>
+                        <td><span class="fw-600 h6 me-2 w-25">Zone: </span><span class="fw-600 text-primary h6">{{fullDetails[0].Name}}</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="fw-600 h6 me-2 w-25">Date: </span><span class="fw-600 text-primary h6">{{fullDetails[0].DateN}}</span></td>
+                        <td><span class="fw-600 h6 me-2 w-25">Submitted By: </span><span class="fw-600 text-primary h6">{{fullDetails[0].FULLNAME}}</span></td>
+                    </tr>
+                </table>
+                <table class="table table-bordered mt-5 mb-5 m-auto text-center w-75" id="TableIdActivity">
+                    <tr class="table-primary">
+                        <th>Activity</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr ng-repeat="m in ActivityTable">
+                        <td>{{m.Activity}}</td>
+                        <td>{{m.Status}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+

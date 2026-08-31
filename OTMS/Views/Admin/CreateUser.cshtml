@@ -1,0 +1,328 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-init="pageLoad_Admin('A-CreateUser')">
+    <h5 class=" text-primary">Create New User</h5>
+    <form autocomplete="off">
+        <div class="my-4 row">
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">UserName</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Username_Admin">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Password</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Password_Admin">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3 col-lg-6">
+                    <label class="input-group-text">User Role</label>
+                    <select class="form-select" ng-model="Role_Admin">
+                        <option value="0" selected>Choose...</option>
+                        <option value="{{m.Id}}" ng-repeat="m in Rolemaster">{{m.Name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Email</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" value="" ng-model="Email_Admin">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Full Name</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" value="" ng-model="FullName_Admin">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-group input-group-sm mb-3" ng-show="Role_Admin=='4'">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">UID</span>
+                    <input type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" value="" ng-model="Uid_Admin">
+                </div>
+            </div>
+            <div class="col-lg-5 mb-3">
+                <div>
+                    <h6>Age Category</h6>
+                </div>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox1" value="1">
+                        <label class="form-check-label" for="inlineCheckbox1">Senior</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox2" value="2">
+                        <label class="form-check-label" for="inlineCheckbox2">U-23</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox3" value="3">
+                        <label class="form-check-label" for="inlineCheckbox3">U-19</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox4" value="4">
+                        <label class="form-check-label" for="inlineCheckbox4">U-16</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox5" value="5">
+                        <label class="form-check-label" for="inlineCheckbox5">U-14</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input ageCategory" type="checkbox" id="inlineCheckbox6" value="6">
+                        <label class="form-check-label" for="inlineCheckbox6">Mixed</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-3">
+                <div>
+                    <h6>User Access</h6>
+                </div>
+                <div class="d-flex">
+                    <div class="form-check me-2">
+                        <input class="form-check-input" type="radio" name="UserAccess" id="flexRadioDefault1" value="1" ng-model="UserAccess">
+                        <label class="form-check-label" for="flexRadioDefault1">
+                            Web
+                        </label>
+                    </div>
+                    <div class="form-check me-2">
+                        <input class="form-check-input" type="radio" name="UserAccess" id="flexRadioDefault2" value="2" ng-model="UserAccess">
+                        <label class="form-check-label" for="flexRadioDefault2">
+                            Mobile
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="UserAccess" id="flexRadioDefault3" value="3" ng-model="UserAccess">
+                        <label class="form-check-label" for="flexRadioDefault3">
+                            Both
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <div>
+                    <h6>Gender</h6>
+                </div>
+                <div class="d-flex">
+                    <div class="form-check me-2">
+                        <input class="form-check-input" type="radio" name="Gender" id="flexRadioDefault5" ng-value="1" ng-model="Gender">
+                        <label class="form-check-label" for="flexRadioDefault1">
+                            Male
+                        </label>
+                    </div>
+                    <div class="form-check me-2">
+                        <input class="form-check-input" type="radio" name="Gender" id="flexRadioDefault6" ng-value="2" ng-model="Gender">
+                        <label class="form-check-label" for="flexRadioDefault2">
+                            Female
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div ng-show="Role_Admin=='3'">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" ng-true-value="1" ng-false-value="0" id="ShowInjury" ng-model="ShowInjury">
+                        <label class="form-check-label" for="ShowInjury">
+                            Show Injury
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-lg-2">
+                <button class="btn btn-sm" name="ur-btn" ng-click="createUserAdmin()">Create User</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="mt-3 d-flex flex-row-reverse" ng-show="UserId=='1'">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" ng-model="internalClientCheck" ng-change="showInternal()">
+            <label class="form-check-label" for="flexCheckDefault">
+                Show Internal Client
+            </label>
+        </div>
+    </div>
+    <div class="overflow-auto">
+        <table class="table table-striped table-bordered text-center" style="width:100%" id="dataTable">
+            <thead>
+                <tr class="table-primary text-dark">
+                    <th class="text-center">UserName</th>
+                    <th class="text-center">Full Name</th>
+                    <th class="text-center">Role</th>
+                    <th class="text-center">Age Category</th>
+                    <th class="text-center">Email</th>
+                    <th class="text-center">Edit</th>
+                    <th class="text-center">Copy</th>
+                    <th class="text-center">Disable/Enable</th>
+                </tr>
+            </thead>
+            <tbody>
+                @*<tr ng-repeat="m in UserDetails_Admin" class="table-primary">
+                    <td class="text-center">{{m.USERNAME}}</td>
+                    <td class="text-center">{{m.FULLNAME}}</td>
+                    <td class="text-center">{{m.ROLENAME}}</td>
+                    <td class="text-center">{{m.AGECATEGORY_FULL}}</td>
+                    <td class="text-center">{{m.EMAIL}}</td>
+                    <td class="text-center">{{m.ACTIVE}}</td>
+                    <td class="text-center" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="editUserDetailsAdmin(m.USERNAME,m.PASSWORD,m.ROLE,m.EMAIL,m.ACTIVE,m.USERID,m.FULLNAME,m.AGECATEGORY,m.UserAccess,m.INTERNALCLIENT,m.UID,m)"><i class="fa-duotone fa-pen"></i></td>
+                    <td class="text-center" ng-click="DeleteUserDetailsAdmin(m.USERID,m.USERNAME)"><i class="fa-duotone fa-trash"></i></td>
+                </tr>*@
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade" id="userEdit-Modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">EDIT USER</h5>
+                    <button type="button" class="btn-close" id="UserEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">UserName</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" disabled ng-model="SelectedUsername_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3" ng-show="UserId=='1'">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Password</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Selectedpassword_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">FullName</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Selectedfullname_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text">User Role</label>
+                        <select class="form-select" ng-model="Selectedrole_Admin">
+                            <option value="0" selected>Choose...</option>
+                            <option value="{{m.Id}}" ng-repeat="m in Rolemaster">{{m.Name}}</option>
+                        </select>
+                    </div>
+                    <div class="input-group input-group-sm mb-3" ng-show="Selectedrole_Admin=='4'">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">UID</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedUID_Admin">
+                    </div>
+                    <div class="mb-3">
+                        <div>
+                            <h6>Age Category</h6>
+                        </div>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox1" value="1">
+                                <label class="form-check-label" for="ModalCheckbox1">Senior</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox2" value="2">
+                                <label class="form-check-label" for="ModalCheckbox2">U-23</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox3" value="3">
+                                <label class="form-check-label" for="ModalCheckbox3">U-19</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox4" value="4">
+                                <label class="form-check-label" for="ModalCheckbox4">U-16</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox5" value="5">
+                                <label class="form-check-label" for="ModalCheckbox5">U-14</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input ageCategoryModal" type="checkbox" id="ModalCheckbox6" value="6">
+                                <label class="form-check-label" for="ModalCheckbox6">Mixed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-lg-6">
+                            <div>
+                                <div>
+                                    <h6>User Access</h6>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="form-check me-2">
+                                        <input class="form-check-input" type="radio" name="UserAccess1" value="1" ng-model="Edit_UserAccess">
+                                        <label class="form-check-label" for="flexRadioDefault1">
+                                            Web
+                                        </label>
+                                    </div>
+                                    <div class="form-check me-2">
+                                        <input class="form-check-input" type="radio" name="UserAccess1" value="2" ng-model="Edit_UserAccess">
+                                        <label class="form-check-label" for="flexRadioDefault2">
+                                            Mobile
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="UserAccess1" value="3" ng-model="Edit_UserAccess">
+                                        <label class="form-check-label" for="flexRadioDefault3">
+                                            Both
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3" ng-show="UserId=='1'">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" ng-true-value="1" ng-false-value="0" id="internalClentEdit" ng-model="Edit_InternalClient">
+                                <label class="form-check-label" for="internalClentEdit">
+                                    Internal Client
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3" ng-show="Selectedrole_Admin=='3'">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" ng-true-value="true" ng-false-value="false" id="Edit_ShowInjury" ng-model="Edit_ShowInjury">
+                                <label class="form-check-label" for="Edit_ShowInjury">
+                                    Show Injury
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 mt-3">
+                            <div>
+                                <h6>Gender</h6>
+                            </div>
+                            <div class="d-flex">
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="EditGender" ng-value="1" ng-model="EditGender">
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                        Male
+                                    </label>
+                                </div>
+                                <div class="form-check me-2">
+                                    <input class="form-check-input" type="radio" name="EditGender" ng-value="2" ng-model="EditGender">
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                        Female
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Email</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" value="" ng-model="Selectedemail_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text">Active</label>
+                        <select class="form-select" ng-model="Selectedactive_Admin">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesUserAdmin()">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

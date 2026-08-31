@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "Physio Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Physio.js"></script>
+
+<div ng-controller="PhysioController" ng-init="PageLoadMedic()">
+    <div class="d-flex mt-3 mb-3 justify-content-end">
+        <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+    </div>
+    <div>
+        <input type="text" class="d-none" name="name" value="" />
+        <div class="dropdown">
+            <button style="min-width:fit-content;max-width:300px" class="btn btn-secondary dropdown-toggle mb-4" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                {{FormNameDD}}
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li ng-repeat="m in FormsById" class="dropdown-item">
+                    <a class="app-submenu" ng-click="renderNewForm(m.NAME,m.FORMDATA,'FormRender',m.AUTOID)">
+                        <span class="menu-bullet">
+                            <span class="bullet-dot"></span>
+                        </span>
+                        <span>{{m.NAME}}</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div>
+                <div class="row">
+                    <div class="col-lg-3 col-sm-12">
+                        <div class="input-group mb-4 mt-3" ng-show="FormNameDD.length>0">
+                            <span class="input-group-text" id="basic-addon1">KSCA UID</span>
+                            <input type="text" class="form-control form-control-sm text-uppercase" placeholder="KSCA UID" autocomplete="off" aria-label="Username" aria-describedby="basic-addon1" ng-model="KSCAUId">
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div id="FormRender"></div>
+                <hr />
+                <button class="btn btn-primary btn-sm" ng-show="FormNameDD.length>0" ng-click="UploadData('Save')">Save</button>
+                <button class="btn btn-success btn-sm" ng-show="FormNameDD.length>0" ng-click="UploadData('Submit')">Submit</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+

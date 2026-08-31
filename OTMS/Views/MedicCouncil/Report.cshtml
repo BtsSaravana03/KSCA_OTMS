@@ -1,0 +1,197 @@
+﻿
+@{
+    ViewBag.Title = "Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #dtBasic_Report thead tr th:first-child {
+        position: sticky;
+        left: 0;
+    }
+
+    #dtBasic_Report tbody tr td:first-child {
+        position: sticky !important;
+        background: #fff;
+        left: 0;
+        z-index: 10;
+    }
+
+    #dtBasic_Report tfoot tr td:first-child {
+        position: sticky;
+        left: 0;
+    }
+</style>
+<div ng-controller="ReportController" ng-init="PageLoadReport('MD-Report')">
+    <div class="loading" ng-show="loaderCss">Loading&#8230;</div>
+    <div class="d-flex flex-row-reverse mb-3" ng-hide="RoleID=='2'">
+        <div>
+            <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+    </div>
+    <div class="row" ng-hide="RoleID=='2'">
+        <div class="col-lg-4">
+            <div class="input-group input-group-sm mb-3">
+                <label class="input-group-text" for="inputGroupSelect01">Camp Name</label>
+                <select ng-model="CampName_selected" ng-change="onCampNameChange()" class="form-select ">
+                    @*<option value="0">Choose...</option>*@
+                    <option value="{{m.CampId}}" ng-repeat="m in dupes_CampName">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="input-group input-group-sm mb-3">
+                <label class="input-group-text" for="inputGroupSelect01">Session Name</label>
+                <select ng-model="SessionId_selected" ng-change="onSessionNameChange()" class="form-select ">
+                    @*<option value="0">Choose...</option>*@
+                    <option value="{{m.SessionId}}" ng-repeat="m in dupes_SessionName">{{m.Session_Name}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="flex-gap" ng-show="SessionId_selected && CampName_selected && RoleID!='2'">
+        <div ng-repeat="m in formNames">
+            <button class="btn btn-sm text-uppercase" ng-click="onFormClick(m.FormId)" ng-class="{'btn-primary':m.FormId==formName,'btn-outline-primary':m.FormId!=formName}">{{m.Formname}}</button>
+        </div>
+        <div>
+            <button class="btn btn-sm" name="ur-btn" ng-click="openModal()" ng-show="formName"><i class="fa-duotone fa-gear"></i></button>
+        </div>
+    </div>
+
+    <div ng-show="ReviewForm.length>1 && SessionId_selected && CampName_selected && formName && formDisplay && hideTable == 'False'">
+        <div class="d-flex justify-content-between mb-3 mt-5">
+            <div>
+                <h5 class="text-center text-uppercase text-primary fw-600 text-decoration-underline" id="formNameDisplay">{{FormNameDisplay}}</h5>
+            </div>
+            <div class="d-flex flex-row-reverse">
+                <div>
+                    @*<button class="btn btn-sm btn-primary" onclick="tableToExcel('dtBasic_Report', document.getElementById('formNameDisplay').innerHTML)"><i class="fa-regular fa-file-spreadsheet"></i> EXCEL</button>*@
+                    <button class="btn btn-sm btn-primary" ng-click="exportToExcel()" ng-show="TableArrr.length>0"><i class="fa-regular fa-file-spreadsheet"  ng-show="!$parent.isMobile"></i> Generate Excel</button>
+                    <button class="btn btn-sm btn-primary" ng-click="pushTableToArr(FormNameDisplay,formName)" ng-show="!listBtn"><i class="fa-solid fa-plus"  ng-show="!$parent.isMobile"></i> Add to List</button>
+                    <button class="btn btn-sm btn-danger" ng-click="removeFromList(formName)" ng-show="listBtn"><i class="fa-solid fa-xmark"  ng-show="!$parent.isMobile"></i> Remove from List</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto">
+            <table id="dtBasic_Report" class="table table-hover table-border table-bordered" cellspacing="0" style="width: 100%; overflow-x: auto; white-space: nowrap;">
+                <thead class="rgba-blue-grey-strong white-text" style="text-align:center;text-transform:uppercase; ">
+                    @*<tr class="table-primary" style="background-color: #c9dff0 " id="ReportHead">
+                            <th ng-repeat="(key,value) in ReviewForm[0]" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID')">
+                                {{value}}
+                            </th>
+
+                        </tr>*@
+                </thead>
+                <tbody style="text-align:center;" id="tblBody">
+                    <tr ng-repeat="day in ReviewForm" ng-if="$index > 0">
+                        <td>{{$index}}</td>
+                        <td name="col-{{$index}}" ng-repeat="(key,value) in day" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="ReviewForm[0][key] != null" data-bs-toggle="modal" data-bs-target="#AddCommentModal" data-col-id="{{day['Autoid']}}" data-col-name="{{key}}" data-uid="{{day['KSCA_ID']}}" ng-click="GetComment(day['Autoid'],key,day['KSCA_ID'])" ng-show="key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus' &&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID'" style="position:relative">
+                            <div class="d-flex gap-2 justify-content-center">
+                                @*<div ng-show="$index==0">
+                                        <input type="radio" name="ReportRadio"/>
+                                    </div>*@    
+                                <div>
+                                    <a href="~/MedicCouncil/PlayerAssessmentReport?cid={{CampName_selected}}&sid={{SessionId_selected}}&uid={{day['KSCA_ID']}}" ng-show="key=='Test_Desc_1'">{{value}}</a> <span ng-show="key!='Test_Desc_1'">{{value}}</span>  <i class="fa-sharp fa-solid fa-circle text-warning fa-xs d-none" style="position: absolute; right: 5px;"></i>
+                                </div>
+                            </div>
+
+
+                        </td>
+
+                    </tr>
+                </tbody>
+                <tfoot class="text-center table-primary" id="Tfooter">
+                    <tr style="background-color: #c9dff0 ">
+                        <td class="fw-600 ">MEAN</td>
+                        <td></td>
+                        <td id="Mean-col-{{$index+1}}" calc="true" ng-repeat="(key,value) in ReviewForm[0]" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID' && key!='Test_Desc_1')">
+                        </td>
+                    </tr>
+                    <tr style="background-color: #c9dff0 ">
+                        <td class="fw-600 ">STD</td>
+                        <td></td>
+                        <td id="Std-col-{{$index+1}}" calc="true" ng-repeat="(key,value) in ReviewForm[0]" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID' && key!='Test_Desc_1')">
+                        </td>
+                    </tr>
+                    <tr style="background-color: #c9dff0 ">
+                        <td class="fw-600 ">MIN</td>
+                        <td></td>
+                        <td id="Min-col-{{$index+1}}" calc="true" ng-repeat="(key,value) in ReviewForm[0]" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID' && key!='Test_Desc_1')">
+                        </td>
+                    </tr>
+                    <tr style="background-color: #c9dff0 ">
+                        <td class="fw-600 ">MAX</td>
+                        <td></td>
+                        <td id="Max-col-{{$index+1}}" calc="true" ng-repeat="(key,value) in ReviewForm[0]" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID' && key!='Test_Desc_1')">
+                        </td>
+                    </tr>
+                    <tr style="background-color: #c9dff0 ">
+                        <td class="fw-600">RANGE</td>
+                        <td></td>
+                        <td id="Range-col-{{$index+1}}" calc="true" ng-repeat="(key,value) in ReviewForm[0]" header-name="{{ReviewForm[0][key].toUpperCase()}}" ng-if="value != null" ng-show="(key!='Autoid' && key!='FormID' && key!='FormName' && key!='Userid' && key!='Assigned_to' &&  key!='ShowStatus'&&  key!='CampId'&&  key!='SessionId'&& key!='KSCA_ID' && key!='Test_Desc_1')">
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <form name="CommentName">
+        <div class="modal fade" id="AddCommentModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-600" id="exampleModalLabel">Add Comment</h5>
+                        <button type="button" class="btn-close" id="modalClose" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <textarea class="form-control" placeholder="Type Here..." rows="3" ng-model="Comment"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-sm" name="ur-btn" ng-click="AddComment()" ng-disabled="CommentName.$invalid">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="modal fade" id="reportSettings" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                @*<div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>*@
+                <div class="modal-body">
+                    <div ng-repeat="m in allUsers">
+                        <h5 class="fw-600 my-3">{{m.Name}}</h5>
+                        <div ng-repeat="n in parameterList" ng-if="$index > 0">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       checklist-model="reporttSettings"
+                                       checklist-value="{id: m.Userid, column: n.Param, Order:n.Order,Group:n.Group}"
+                                       id="id-{{m.Userid}}-{{replaceSpecial(n.Param)}}{{replaceSpecial(n.Group)}}"
+                                       ng-change="onReportSettingsCheck(m.Userid,n.Param,n.Group)"
+                                       >
+                                <label class="form-check-label" for="id-{{m.Userid}}-{{replaceSpecial(n.Param)}}{{replaceSpecial(n.Group)}}">
+                                    {{n.Param}} <span ng-show="n.Group">({{n.Group}})</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="saveSettings()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="ZoneMasterController" ng-init="PageLoad()">
+    <form autocomplete="off" name="Zone">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">Zone Name</span>
+                    <input type="text" class="form-control" placeholder="Enter Zone Name" ng-model="ZoneName" required>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">Year</span>
+                    <select class="form-select" ng-model="ZoneYear" required>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <button class="btn btn-md btn-primary" type="submit" ng-click="!Zone.$invalid && addZone()">Add Zone</button>
+            </div>
+        </div>
+    </form>
+    <div class="mt-5 w-50 mx-auto">
+        <table class="table table-bordered">
+            <tr class="table-primary" style="border:1px solid #000">
+                <th>Zone</th>
+                <th>Year</th>
+                <th>Edit</th>
+            </tr>
+            <tr ng-repeat="m in Zone">
+                <td>{{m.Name}}</td>
+                <td>{{m.Year}}</td>
+                <td ng-click="EditZone(m)" data-bs-toggle="modal" data-bs-target="#AddCommentModal"><i class="fa-solid fa-pen"></i></td>
+            </tr>
+        </table>
+    </div>
+    <!-- Modal -->
+    <form name="ZoneEdit">
+        <div class="modal fade" id="AddCommentModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-600" id="exampleModalLabel">Edit Zone</h5>
+                        <button type="button" class="btn-close" id="modalClose" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">Zone Name</span>
+                                <input type="text" class="form-control" placeholder="Enter Zone Name" ng-model="EditZoneName" required>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">Year</span>
+                                <select class="form-select" ng-model="EditZoneYear" required>
+                                    <option value="2023">2023</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-sm" name="ur-btn" ng-click="!ZoneEdit.$invalid && UpdateZone()">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

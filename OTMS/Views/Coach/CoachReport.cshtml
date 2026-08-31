@@ -1,0 +1,879 @@
+﻿
+@{
+    ViewBag.Title = "Coach Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/Coach.js?v=0.1"></script>
+<script src="~/Scripts/printout.js"></script>
+<script src="~/Scripts/sumoselect.js"></script>
+<link href="~/Content/sumoselect.css" rel="stylesheet" />
+<style>
+    .SumoSelect {
+        width: 100%;
+    }
+</style>
+<div ng-controller="CoachReportController" ng-init="PageLoad('CH-SessionReport')">
+    <div class="d-flex flex-row-reverse">
+
+        <div>
+            <button class="btn btn-sm" name="ur-btn" onclick="history.back()"><i class="fa-solid fa-chevron-left fa-xl"></i></button>
+        </div>
+        @*<div class="me-3" ng-show="(CampidSelected && SessionSelected && status) || type=='Report'">
+                <button class="btn btn-primary btn-sm" ng-click="generatePDF(Report.Session_Name)">EXPORT TO PDF</button>
+            </div>*@
+        <div class="me-3" ng-show="(CampidSelected && SessionSelected && status) || type=='Report'">
+            @*<button class="btn btn-primary btn-sm" ng-click="demoFromHTML()">EXPORT TO PDF</button>*@
+            <button class="btn btn-primary btn-sm" ng-click="$parent.printPdf('ReportWrap',{autoHide:true})" ng-show="!$parent.isMobile">
+                EXPORT TO PDF
+            </button>
+        </div>
+    </div>
+    <div class="row" ng-hide="type=='Report'">
+        <div class="col-lg-3 mt-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Camp</label>
+                <select class="form-select form-select-sm" ng-model="CampidSelected" ng-change="getSession()">
+                    <option value="{{m.CampId}}" ng-repeat="m in camps">{{m.Camp_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-4">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Session</label>
+                <select class="form-select form-select-sm" ng-model="SessionSelected" ng-change="getSessionFull()">
+                    <option value="{{m.SessionId}}" ng-repeat="m in sessionsName">{{m.Session_Name}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-3 mt-4" ng-show="CampidSelected && SessionSelected && !status">
+            <div class="input-group input-group-sm">
+                <label class="input-group-text">Session Date</label>
+                <input type="datetime-local" class="form-control" id="startdate" ng-model="StartDateSelected" />
+            </div>
+        </div>
+    </div>
+    <div ng-show="(CampidSelected && SessionSelected && !status)||(CampidSelected && SessionSelected && status=='0')">
+        <div class="mt-5 d-flex justify-content-between">
+            <div>
+                <h5 class="fw-600 text-primary">CAMP SESSION REPORT</h5>
+            </div>
+            <div class="d-flex">
+                <h6 class="fw-600 text-dark me-2">IN CHARGE:</h6>
+                <h6 class="fw-600 text-primary">{{USERNAME}}</h6>
+            </div>
+
+        </div>
+
+
+        <form autocomplete="off">
+            <div class="mt-5">
+                <div class="accordion" id="accordionPanelsStayOpenExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingZero">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseZero" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Basic Info
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseZero" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-lg-4 mt-4">
+                                        <div class="input-group input-group-sm">
+                                            <label class="input-group-text">Team</label>
+                                            <select class="form-select form-select-sm" ng-model="TeamSelected">
+                                                <option value="{{m.ID}}" ng-repeat="m in team">{{m.Name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 mt-4">
+                                        <div class="input-group input-group-sm">
+                                            <label class="input-group-text">Zone</label>
+                                            <select class="form-select form-select-sm" ng-model="ZoneSelected">
+                                                <option value="{{m.ID}}" ng-repeat="m in zone">{{m.Name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 mt-4 d-none">
+                                        <div class="input-group input-group-sm">
+                                            <label class="input-group-text">Venue</label>
+                                            <select class="form-select form-select-sm" ng-model="StadiumSelected">
+                                                <option value="{{m.StadiumId}}" ng-repeat="m in stadium">{{m.StadiumName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-5">
+                                    <div class="col-lg-4 mt-4">
+                                        <div>
+                                            @*<label class="input-group-text">Category</label>*@
+                                            <select class="form-select form-select-sm SlectBox" ng-model="CategorySelected" id="SlectBox" multiple="multiple">
+                                                <option value="U-16">U-16</option>
+                                                <option value="U-19">U-19</option>
+                                                <option value="U-23">U-23</option>
+                                                <option value="U-14">U-14</option>
+                                                <option value="Senior">Senior</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!--End Date Not Needed-->
+                                    <div class="col-lg-4 mt-4 d-none">
+                                        <div class="input-group input-group-sm">
+                                            <label class="input-group-text">End Date</label>
+                                            <input type="datetime-local" class="form-control" id="enddate" ng-model="EndDateSelected" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 mt-4">
+                                        <div class="input-group input-group-sm">
+                                            <label class="input-group-text">Session Timing</label>
+                                            <input type="text" class="form-control" id="SessionTime" ng-model="SessionTiming" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Attendance
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <table class="table table-bordered text-center">
+                                    <thead>
+                                        <tr class="table-info fw-600">
+                                            <td>Player Name</td>
+                                            <td>Present</td>
+                                            <td>Absent</td>
+                                            <td>Match</td>
+                                            <td>Injury</td>
+                                            <td>Rehab</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in players">
+                                            <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                            <td><input class="form-check-input" type="radio" name="radio-{{m.Player_UID}}" value="1" ng-checked="m.Attendance=='1'" @*onchange="playerAttendanceChange(this,false)"*@ /></td>
+                                            <td><input class="form-check-input" type="radio" name="radio-{{m.Player_UID}}" value="2" ng-checked="m.Attendance=='2'" @*onchange="playerAttendanceChange(this,true)"*@ /></td>
+                                            <td><input class="form-check-input" type="radio" name="radio-{{m.Player_UID}}" value="3" ng-checked="m.Attendance=='3'" @*onchange="playerAttendanceChange(this,true)"*@ /></td>
+                                            <td><input class="form-check-input" type="radio" name="radio-{{m.Player_UID}}" value="4" ng-checked="m.Attendance=='4'" @*onchange="playerAttendanceChange(this,true)"*@ /></td>
+                                            <td><input class="form-check-input" type="radio" name="radio-{{m.Player_UID}}" value="5" ng-checked="m.Attendance=='5'" @*onchange="playerAttendanceChange(this,true)"*@ /></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                                Activity
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingTwo">
+                            <div class="accordion-body">
+                                <div class="row mb-5">
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="NetsActivity" placeholder="Nets" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="SkillsActivity" placeholder="Skills/Drills" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="FieldingActivity" placeholder="Fielding" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="FitnessActivity" placeholder="Fitness" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="MatchActivity" placeholder="Match" class="form-control" rows="2"></textarea>
+                                    </div>
+                                </div>
+                                @*<table class="table table-bordered text-center" >
+                                    <thead>
+                                        <tr class="table-info fw-600">
+                                            <td style="width:250px">Player Name</td>
+                                            <td style="width:400px">Nets <br /> <input type="checkbox" name="Master-Nets" class="form-check-input" id="Master-Nets" value="" onchange="SelectAllCheckbox(this,'Chk-Nets')" /></td>
+                                            <td style="width:400px">Skills/Drills<br /> <input type="checkbox" name="Master-Skills" class="form-check-input" id="Master-Skills" value="" onchange="SelectAllCheckbox(this,'Chk-Skills')" /></td>
+                                            <td style="width:400px">Fielding<br /> <input type="checkbox" name="Master-Fielding" class="form-check-input" id="Master-Fielding" value="" onchange="SelectAllCheckbox(this,'Chk-Fielding')" /></td>
+                                            <td style="width:400px">Fitness<br /> <input type="checkbox" name="Master-Fitness" class="form-check-input" id="Master-Fitness" value="" onchange="SelectAllCheckbox(this,'Chk-Fitness')" /></td>
+                                            <td style="width:400px">Match<br /> <input type="checkbox" name="Master-Match" class="form-check-input" id="Master-Match" value="" onchange="SelectAllCheckbox(this,'Chk-Match')" /></td>
+                                            <td>Others<br /> <input type="checkbox" name="Master-Others" class="form-check-input" id="Master-Others" value="" onchange="SelectAllCheckbox(this,'Chk-Others')" /></td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in players">
+                                                <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                                <td><input class="form-check-input Chk-Nets" type="checkbox" name="check-{{m.Player_UID}}" value="Nets" ng-checked="m.Activity.includes('Nets')" /></td>
+                                                <td><input class="form-check-input Chk-Skills" type="checkbox" name="check-{{m.Player_UID}}" value="Skills/Drills" ng-checked="m.Activity.includes('Skills/Drills')" /></td>
+                                                <td><input class="form-check-input Chk-Fielding" type="checkbox" name="check-{{m.Player_UID}}" value="Fielding" ng-checked="m.Activity.includes('Fielding')" /></td>
+                                                <td><input class="form-check-input Chk-Fitness" type="checkbox" name="check-{{m.Player_UID}}" value="Fitness" ng-checked="m.Activity.includes('Fitness')" /></td>
+                                                <td><input class="form-check-input Chk-Match" type="checkbox" name="check-{{m.Player_UID}}" value="Match" ng-checked="m.Activity.includes('Match')" /></td>
+                                                <td><input class="form-check-input Chk-Others" type="checkbox" name="check-{{m.Player_UID}}" value="Others" ng-checked="m.Activity.includes('Others')" /></td>
+                                            </tr>
+                                        <tr ng-repeat="m in players">
+                                            <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                            <td ng-click="changeSpanToInput($event,$index,'Nets',m.Player_UID)">{{m.Nets}}</td>
+                                            <td ng-click="changeSpanToInput($event,$index,'Skills',m.Player_UID)">{{m.Skills}}</td>
+                                            <td ng-click="changeSpanToInput($event,$index,'Fielding',m.Player_UID)">{{m.Fielding}}</td>
+                                            <td ng-click="changeSpanToInput($event,$index,'Fitness',m.Player_UID)">{{m.Fitness}}</td>
+                                            <td ng-click="changeSpanToInput($event,$index,'Match',m.Player_UID)">{{m.Match}}</td>
+                                            <td><input class="form-check-input Chk-Others" type="checkbox" name="check-{{m.Player_UID}}" value="Others" ng-checked="m.Activity.includes('Others')" /></td>
+                                        </tr>
+                                    </tbody>
+                                </table>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingTask">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTask" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Tasks
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseTask" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <div class="row mb-5">
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="BattingTask" placeholder="Batting Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="BowlingTask" placeholder="Bowling Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="FieldingTask" placeholder="Fielding Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="WicketKeepingTask" placeholder="Wicket Keeping Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="FitnessTask" placeholder="Fitness Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                    <div class="col-lg-6 mt-4">
+                                        <textarea ng-model="AnyOtherTask" placeholder="Any Other Task" class="form-control" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+                                Injuries(if any)
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingThree">
+                            <div class="accordion-body">
+                                <table class="table table-bordered text-center">
+                                    <thead>
+                                        <tr class="table-info fw-600">
+                                            <td class="w-25">Player Name</td>
+                                            <td>Injury</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="m in players_injury">
+                                            <td class="fw-500" data-ksca="{{m.Player_UID}}">{{m.Player_Name}}</td>
+                                            <td id="text-{{m.Player_UID}}" ng-if="m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name)" data-bs-toggle="modal" data-bs-target="#InjuryModal">{{m.Injury}}</td>
+                                            <td id="text-{{m.Player_UID}}" ng-if="!m.Injury" ng-click="AddInjury(m.Player_UID,m.Injury,m.Player_Name)" data-bs-toggle="modal" data-bs-target="#InjuryModal"><i class="fa-solid fa-circle-plus"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-headingstaff">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseStaff" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Support Staff Attendance
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseStaff" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <div ng-show="Staffs">
+                                    <table class="table table-bordered text-center">
+                                        <thead>
+                                            <tr class="table-info fw-600">
+                                                <td>Player Name</td>
+                                                <td>Present</td>
+                                                <td>Absent</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="m in Staffs">
+                                                <td class="fw-500" data-Staff-User="{{m.StaffUsers}}">{{m.NAME}} ({{m.ROLE}})</td>
+                                                <td><input class="form-check-input" type="radio" name="staff-radio-{{m.StaffUsers}}" value="1" ng-checked="m.Attendance=='1'" /></td>
+                                                <td><input class="form-check-input" type="radio" name="staff-radio-{{m.StaffUsers}}" value="2" ng-checked="m.Attendance=='2'" /></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    @*<div class="mb-4">
+                                            <h6 class="text-primary text-uppercase fw-600">Coach</h6>
+                                            <div class="d-flex">
+                                                <div class="form-check mt-3 me-4" ng-repeat="m in Staffs" ng-if="m.Name=='Coach'">
+                                                    <input class="form-check-input" type="checkbox" value="" id="StaffUser-{{m.StaffUsers}}" ng-checked="m.Attendance=='1'">
+                                                    <label class="form-check-label text-capitalize" for="flexCheckChecked">
+                                                        {{m.Name}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h6 class="text-primary text-uppercase fw-600">S&C Coach</h6>
+                                            <div class="d-flex">
+                                                <div class="form-check mt-3 me-4" ng-repeat="m in Staffs" ng-if="m.Name=='SC_Coach'">
+                                                    <input class="form-check-input" type="checkbox" value="1" id="StaffUser-{{m.StaffUsers}}" ng-checked="m.Attendance=='1'">
+                                                    <label class="form-check-label text-capitalize" for="flexCheckChecked">
+                                                        {{m.Name}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h6 class="text-primary text-uppercase fw-600">Physio</h6>
+                                            <div class="d-flex">
+                                                <div class="form-check mt-3 me-4" ng-repeat="m in Staffs" ng-if="m.Name=='Physio'">
+                                                    <input class="form-check-input" type="checkbox" value="1" id="StaffUser-{{m.StaffUsers}}" ng-checked="m.Attendance=='1'">
+                                                    <label class="form-check-label text-capitalize" for="flexCheckChecked">
+                                                        {{m.Name}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h6 class="text-primary text-uppercase fw-600">Video Analyst</h6>
+                                            <div class="d-flex">
+                                                <div class="form-check mt-3 me-4" ng-repeat="m in Staffs" ng-if="m.Name=='VideoAnalyst'">
+                                                    <input class="form-check-input" type="checkbox" value="1" id="StaffUser-{{m.StaffUsers}}" ng-checked="m.Attendance=='1'">
+                                                    <label class="form-check-label text-capitalize" for="flexCheckChecked">
+                                                        {{m.Name}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-Remarks">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseRemarks" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Remarks
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseRemarks" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <div>
+                                    <textarea class="form-control" ng-model="Remarks" rows="2" placeholder="Type Remarks..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="panelsStayOpen-ImgUpload">
+                            <button class="accordion-button collapsed fw-600" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseImgUpload" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                Upload Image
+                            </button>
+                        </h2>
+                        <div id="panelsStayOpen-collapseImgUpload" class="accordion-collapse collapse" aria-labelledby="panelsStayOpen-headingOne">
+                            <div class="accordion-body">
+                                <div class="mb-3">
+                                    <input class="form-control form-control-sm" id="image1" type="file" accept="image/*" multiple>
+                                </div>
+                                <div class="d-flex">
+                                    <div ng-repeat="m in imgDatas track by $index" class="me-3">
+                                        <div>
+                                            <img src="{{m}}" alt="Alternate Text" width="150px" />
+                                        </div>
+                                        <div class="mt-2">
+                                            <button class="btn btn-danger text-light btn-sm" ng-click="imgRemove($index)"><i class="fa-solid fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="d-flex mt-4 flex-row-reverse">
+            <button class="btn btn-success btn-sm" ng-click="submitReport('1')">Submit</button>
+            <button class="btn btn-primary btn-sm me-2" ng-click="submitReport('0')">Save</button>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="InjuryModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-600 text-primary text-start">{{EditPlayerName}}</h5>
+                    <button type="button" class="btn-close" id="InjuryModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <textarea class="form-control" placeholder="Type Here Injuries.." ng-model="EditInjury">{{EditInjury}}</textarea>
+                    <br />
+                    <div class="d-flex flex-row-reverse">
+                        <button class="btn btn-primary btn-sm" ng-click="InjuryDBSave()">Add Injury</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div ng-show="((CampidSelected && SessionSelected && status) || type=='Report')&& status!='0'" class="mt-5">
+        <table class="table table-bordered" id="pills-tabContent">
+            <tr>
+                <th class="fw-600">Session No.</th>
+                <td>{{Report.Session_Name}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Date</th>
+                <td>{{Report.StartDate}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Timing</th>
+                <td>{{Report.SessionTiming}}</td>
+            </tr>
+            @*<tr>
+            <th class="fw-600">End Date</th>
+            <td>{{Report.EndDateN}}</td>
+        </tr>*@
+            <tr>
+                <th class="fw-600">Age Category</th>
+                <td>{{Report.AgeCategory}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Zone</th>
+                <td>{{CampReport.Name}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Nets Activity</th>
+                <td>{{Report.Nets}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Skills/Drills Activity</th>
+                <td>{{Report.Skills}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fielding Activity</th>
+                <td>{{Report.Fielding}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fitness Activity</th>
+                <td>{{Report.Fitness}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Match</th>
+                <td>{{Report.Match}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Batting Task</th>
+                <td>{{Report.BattingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Bowling Task</th>
+                <td>{{Report.BowlingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fielding Task</th>
+                <td>{{Report.FieldingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">WicketKeeping Task</th>
+                <td>{{Report.WicketKeeperTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fitness Task</th>
+                <td>{{Report.FitnessTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Any Other Task</th>
+                <td>{{Report.AnyOtherTask}}</td>
+            </tr>
+
+
+            <tr>
+                <th class="fw-600">Injury</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Injury</td>
+                        </tr>
+                        <tr ng-repeat="m in InjuredPlayers">
+                            <td>{{m.Player}}</td>
+                            <td>{{m.Injury}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <th class="fw-600">Attendance</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Present</td>
+                            <td>Absent</td>
+                            <td>Match</td>
+                            <td>Injury</td>
+                            <td>Rehab</td>
+                        </tr>
+                        <tr>
+                            @*<td><p ng-repeat="m in Att_Present_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Absent_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Match_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Injury_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Rehab_Arr">{{m}}<br /></p></td>*@
+                            <td>{{Att_Present_Arr.length}}</td>
+                            <td>{{Att_Absent_Arr.length}}</td>
+                            <td>{{Att_Match_Arr.length}}</td>
+                            <td>{{Att_Injury_Arr.length}}</td>
+                            <td>{{Att_Rehab_Arr.length}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            @*<tr>
+                <th class="fw-600">Activity</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Nets</td>
+                            <td>Skills/Drills</td>
+                            <td>Fielding</td>
+                            <td>Fitness</td>
+                            <td>Match</td>
+                            <td>Others</td>
+                        </tr>
+                        <tr>
+                        <td><p ng-repeat="m in Act_Nets">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Skills">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Fielding">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Fitness">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Match">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Others">{{m}}<br /></p></td>
+                    </tr>
+                        <tr ng-repeat="m in PlayerAttendanceReport">
+                            <td>{{m.Player_Name}}</td>
+                            <td>{{m.Nets}}</td>
+                            <td>{{m.Skills}}</td>
+                            <td>{{m.Fielding}}</td>
+                            <td>{{m.Fitness}}</td>
+                            <td>{{m.Match}}</td>
+                            <td><p ng-repeat="m in Act_Others">{{m}}<br /></p></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>*@
+            @*<tr ng-show="CoachNames">
+            <th class="fw-600">Coach</th>
+            <td>{{CoachNames}}</td>
+        </tr>
+        <tr ng-show="SCCoachNames">
+            <th class="fw-600">S&C Coach</th>
+            <td>{{SCCoachNames}}</td>
+        </tr>
+        <tr ng-show="VidNames">
+            <th class="fw-600">Video Analyst</th>
+            <td>{{VidNames}}</td>
+        </tr>
+        <tr ng-show="PhysioNames">
+            <th class="fw-600">Physio</th>
+            <td>{{PhysioNames}}</td>
+        </tr>*@
+            <tr>
+                <th class="fw-600">Staff Attendance</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Present ({{stf_Present.length}})</td>
+                            <td>Absent ({{stf_Absent.length}})</td>
+                        </tr>
+                        <tr>
+                            <td><p ng-repeat="m in stf_Present">{{m}}<br /></p></td>
+                            <td><p ng-repeat="m in stf_Absent">{{m}}<br /></p></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <th class="fw-600">Remarks</th>
+                <td>{{Report.Remarks}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Report By</th>
+                <td>{{ReportedBy}}</td>
+            </tr>
+
+
+        </table>
+    </div>
+    <div id="ReportWrap" class="d-none">
+        <style>
+            @@media print {
+                div {
+                    break-inside: avoid;
+                }
+
+                html, body {
+                    height: 100%;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                }
+            }
+
+            .snapshot-grid {
+                display: grid;
+                grid-template-columns: auto auto auto;
+                grid-row-gap: 6px;
+            }
+            table tr th{
+                width:200px;
+            }
+        </style>
+        <div class="mt-4 mb-4">
+            <div class="text-center">
+                <img src="~/Content/images/kscalogo.png" alt="Alternate Text" width="100px" />
+                <br />
+                <br />
+                <h5 class="fw-600 text-dark text-decoration-underline">KSCA ACADEMY</h5>
+                <h5 class="fw-600 text-dark text-decoration-underline">Session Report</h5>
+            </div>
+        </div>
+        <table class="table table-bordered" id="pills-tabContent">
+            <tr>
+                <th class="fw-600">Session No.</th>
+                <td>{{Report.Session_Name}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Date</th>
+                <td>{{Report.StartDate}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Session Timing</th>
+                <td>{{Report.SessionTiming}}</td>
+            </tr>
+            @*<tr>
+            <th class="fw-600">End Date</th>
+            <td>{{Report.EndDateN}}</td>
+        </tr>*@
+            <tr>
+                <th class="fw-600">Age Category</th>
+                <td>{{Report.AgeCategory}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Zone</th>
+                <td>{{CampReport.Name}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Nets Activity</th>
+                <td>{{Report.Nets}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Skills/Drills Activity</th>
+                <td>{{Report.Skills}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fielding Activity</th>
+                <td>{{Report.Fielding}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fitness Activity</th>
+                <td>{{Report.Fitness}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Match</th>
+                <td>{{Report.Match}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Batting Task</th>
+                <td>{{Report.BattingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Bowling Task</th>
+                <td>{{Report.BowlingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fielding Task</th>
+                <td>{{Report.FieldingTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">WicketKeeping Task</th>
+                <td>{{Report.WicketKeeperTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Fitness Activity</th>
+                <td>{{Report.FitnessTask}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Any Other Task</th>
+                <td>{{Report.AnyOtherTask}}</td>
+            </tr>
+
+
+            <tr>
+                <th class="fw-600">Injury</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Injury</td>
+                        </tr>
+                        <tr ng-repeat="m in InjuredPlayers">
+                            <td>{{m.Player}}</td>
+                            <td>{{m.Injury}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <th class="fw-600">Attendance</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Present</td>
+                            <td>Absent</td>
+                            <td>Match</td>
+                            <td>Injury</td>
+                            <td>Rehab</td>
+                        </tr>
+                        <tr>
+                            @*<td><p ng-repeat="m in Att_Present_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Absent_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Match_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Injury_Arr">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Att_Rehab_Arr">{{m}}<br /></p></td>*@
+                            <td>{{Att_Present_Arr.length}}</td>
+                            <td>{{Att_Absent_Arr.length}}</td>
+                            <td>{{Att_Match_Arr.length}}</td>
+                            <td>{{Att_Injury_Arr.length}}</td>
+                            <td>{{Att_Rehab_Arr.length}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            @*<tr>
+                <th class="fw-600">Activity</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Player Name</td>
+                            <td>Nets</td>
+                            <td>Skills/Drills</td>
+                            <td>Fielding</td>
+                            <td>Fitness</td>
+                            <td>Match</td>
+                            <td>Others</td>
+                        </tr>
+                        <tr>
+                        <td><p ng-repeat="m in Act_Nets">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Skills">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Fielding">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Fitness">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Match">{{m}}<br /></p></td>
+                        <td><p ng-repeat="m in Act_Others">{{m}}<br /></p></td>
+                    </tr>
+                        <tr ng-repeat="m in PlayerAttendanceReport">
+                            <td>{{m.Player_Name}}</td>
+                            <td>{{m.Nets}}</td>
+                            <td>{{m.Skills}}</td>
+                            <td>{{m.Fielding}}</td>
+                            <td>{{m.Fitness}}</td>
+                            <td>{{m.Match}}</td>
+                            <td><p ng-repeat="m in Act_Others">{{m}}<br /></p></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>*@
+            @*<tr ng-show="CoachNames">
+            <th class="fw-600">Coach</th>
+            <td>{{CoachNames}}</td>
+        </tr>
+        <tr ng-show="SCCoachNames">
+            <th class="fw-600">S&C Coach</th>
+            <td>{{SCCoachNames}}</td>
+        </tr>
+        <tr ng-show="VidNames">
+            <th class="fw-600">Video Analyst</th>
+            <td>{{VidNames}}</td>
+        </tr>
+        <tr ng-show="PhysioNames">
+            <th class="fw-600">Physio</th>
+            <td>{{PhysioNames}}</td>
+        </tr>*@
+            <tr>
+                <th class="fw-600">Staff Attendance</th>
+                <td>
+                    <table class="table table-bordered text-center">
+                        <tr class="table-info fw-600">
+                            <td>Present ({{stf_Present.length}})</td>
+                            <td>Absent ({{stf_Absent.length}})</td>
+                        </tr>
+                        <tr>
+                            <td><p ng-repeat="m in stf_Present">{{m}}<br /></p></td>
+                            <td><p ng-repeat="m in stf_Absent">{{m}}<br /></p></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <th class="fw-600">Remarks</th>
+                <td>{{Report.Remarks}}</td>
+            </tr>
+            <tr>
+                <th class="fw-600">Report By</th>
+                <td>{{ReportedBy}}</td>
+            </tr>
+        </table>
+        <div>
+            <div class="snapshot-grid">
+                <img ng-repeat="m in imgDatas track by $index" src="{{m}}" alt="Alternate Text" width="300px" />
+
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('#SlectBox').SumoSelect({
+                placeholder: 'Age category',
+                csvDispCount: 3
+            });
+        });
+
+        function SelectAllCheckbox(checkbox, param) {
+            var e = checkbox.checked;
+            if (e === true) {
+                var pos = document.getElementsByClassName(param);
+                for (let i = 0; i < pos.length; i++) {
+                    pos[i].checked = true;
+                }
+            } else {
+                var pos = document.getElementsByClassName(param);
+                for (let i = 0; i < pos.length; i++) {
+                    pos[i].checked = false;
+                }
+            }
+        }
+        function playerAttendanceChange(e, b) {
+            var chkboxName = e.name;
+            chkboxName = chkboxName.replace('radio', 'check');
+            var value = 'Others';
+            if (b) {
+                $('input:checkbox[name="' + chkboxName + '"][value="' + value + '"]')
+                    .prop('checked', true)
+            }
+            else if (!b) {
+                $('input:checkbox[name="' + chkboxName + '"][value="' + value + '"]')
+                    .prop('checked', false)
+            }
+
+        }
+    </script>
+</div>
+
+

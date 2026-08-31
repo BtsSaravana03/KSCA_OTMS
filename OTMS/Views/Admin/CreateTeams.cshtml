@@ -1,0 +1,85 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/CompMaster.js"></script>
+<div ng-controller="CompetitionMaster" ng-init="PageLoadTeams()">
+    <h5 class="text-primary">Create Team</h5>
+    <form autocomplete="off">
+        <div class="my-4 row">
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Team Name</span>
+                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Team_Name_Admin">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text" id="inputGroup-sizing-sm">Team Name Prefix</span>
+                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Team_Prefix_Admin">
+            </div>
+            <div class="input-group input-group-sm mb-3 tournament-dd col-lg-6">
+                <span class="input-group-text" id="inputGroup-sizing-sm">FSA ID</span>
+                <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="Team_FSA_Id_Admin">
+            </div>
+
+            <div class="col-lg-6"></div>
+
+            <div class="col-lg-2">
+                <button class="btn btn-sm " name="ur-btn" ng-click="createTeamsAdmin(Team_Name_Admin, Team_Prefix_Admin, Team_FSA_Id_Admin)">Create Team</button>
+            </div>
+        </div>
+    </form>
+    <div class="overflow-auto w-75 mx-auto">
+        @*col-md-9*@
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr class="bg-dark text-light">
+                    <th class="text-center">Team Name</th>
+                    <th class="text-center">Team Name Prefix</th>
+                    <th class="text-center">FSA ID</th>
+                    <th class="text-center">Edit</th>
+                    @*<th class="text-center">Delete</th>*@
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="m in CreateTeams_Admin" class="table-primary">
+                    <td class="text-center">{{m.Name}}</td>
+                    <td class="text-center">{{m.Prefix}}</td>
+                    <td class="text-center">{{m.FSA_ID}}</td>
+                    <td class="text-center" data-bs-toggle="modal" data-bs-target="#TeamEditModal" ng-click="editTeamsAdmin(m.ID,m.Name,m.Prefix,m.FSA_ID)"><i class="fa-duotone fa-pen"></i></td>
+                    @*<td class="text-center" ng-click="deleteRegisterPlayersAdmin()"><i class="fa-duotone fa-trash"></i></td>*@
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal fade" id="TeamEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">EDIT Team</h5>
+                    <button type="button" class="btn-close" id="TeamEditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Team Name</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedTeam_Name_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Team Name Prefix</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedTeam_Prefix_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">FSA ID</span>
+                        <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedTeam_FSA_Id_Admin">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesTeamsAdmin(SelectedTeam_Name_Admin, SelectedTeam_Prefix_Admin, SelectedTeam_FSA_Id_Admin)">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

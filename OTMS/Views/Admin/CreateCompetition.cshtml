@@ -1,0 +1,150 @@
+﻿
+@{
+    ViewBag.Title = "Admin Module";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/main/CompMaster.js"></script>
+<div ng-controller="CompetitionMaster" ng-init="PageLoadCreateComp()">
+    <h5 class="text-primary">CreateCompetition</h5>
+    <form>
+        <div class="my-4 row">
+            <div class="mb-3 col-lg-6">
+                <div class="input-group input-group-sm ">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">Competition Name</span>
+                    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="CompetitionName_Admin">
+                </div>
+            </div>
+            <div class="mb-3 col-lg-6">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">FSA Competiton ID</span>
+                    <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="FsaCompID_Admin">
+                </div>
+            </div>
+            <div class="mb-3 col-lg-6">
+                <div class="input-group input-group-sm">
+                    <label class="input-group-text">MatchType</label>
+                    <select class="form-select" id="matchtypeAdmin" ng-model="Match_TypeAdmin">
+                        <option value="3">One Day</option>
+                        <option value="6">T20</option>
+                        <option value="7">Multi Day</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3 col-lg-6">
+                <div class="input-group input-group-sm">
+                    <label class="input-group-text">Age Category</label>
+                    <select class="form-select" id="AgeAdmin" ng-model="Age_CategoryAdmin">
+                        <option value="U-16">U-16</option>
+                        <option value="U-19">U-19</option>
+                        <option value="U-23">U-23</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Mixed">Mixed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3 col-lg-6">
+                <div class="input-group input-group-sm">
+                    <label class="input-group-text">Gender</label>
+                    <select class="form-select" id="genderAdmin" ng-model="Gender_Admin">
+                        <option value="1">Male</option>
+                        <option value="2">Female</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <div class="col-lg-6">
+                    <button class="btn btn-sm" name="ur-btn" ng-click="InsertCompetition()">Create Competition</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+    <div class="overflow-auto">
+        <table class="table table-bordered">
+            <thead>
+                <tr class="bg-dark text-light">
+                    <th class="text-center">Competition Id</th>
+                    <th class="text-center">Competition Name</th>
+                    <th class="text-center">FSA ID</th>
+                    <th class="text-center">Match Type</th>
+                    <th class="text-center">Age Category</th>
+                    @*<th class="text-center">Gender</th>*@
+                    <th class="text-center">Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="table-primary" ng-repeat="m in ShowCompetition_New | filter:searchText">
+                    <td class="text-center">{{m.CompId}}</td>
+                    <td class="text-center">{{m.Name}}</td>
+                    <td class="text-center">{{m.FSA_CompID}}</td>
+                    <td class="text-center">{{m.MatchType}}</td>
+                    <td class="text-center">{{m.Agecategory}}</td>
+                    @*<td class="text-center">{{m.Gender}}</td>*@
+                    <td class="text-center" data-bs-toggle="modal" data-bs-target="#UserEditModal" ng-click="editInsertComp(m)"><i class="fa-duotone fa-pen"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade" id="UserEditModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">EDIT</h5>
+                    <button type="button" class="btn-close" id="EditModal_close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Competition Id</span>
+                        <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" disabled ng-model="SelectedCompId_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Competition Name</span>
+                        <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedName_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3 col-lg-1">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">FSA ID</span>
+                        <input type="number" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm" ng-model="SelectedFSAId_Admin">
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text">Match Type</label>
+                        <select class="form-select" id="selectmatchtype" ng-model="SelectedMatchType_Admin">
+                            <option value="3">One Day</option>
+                            <option value="6">T20</option>
+                            <option value="7">Multi Day</option>
+                        </select>
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text">Age Category</label>
+                        <select class="form-select" id="selectage" ng-model="SelectedAge_Admin">
+                            <option value="U-16">U-16</option>
+                            <option value="U-19">U-19</option>
+                            <option value="U-23">U-23</option>
+                            <option value="Senior">Senior</option>
+                            <option value="Mixed">Mixed</option>
+                        </select>
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <label class="input-group-text">Gender</label>
+                        <select class="form-select" id="selectgender" ng-model="Selectedgender_Admin">
+                            <option value="1">Male</option>
+                            <option value="2">Female</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <div class="input-group input-group-sm">
+                            <label class="input-group-text">Season</label>
+                            <select class="form-select" ng-model="seasonSelect">
+                                <option ng-repeat="m in $parent.Seasons" value="{{m.Id}}">{{m.Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm" name="ur-btn" ng-click="saveChangesInsertComp()">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
